@@ -150,7 +150,7 @@
         </div>
 
         <a href="https://en.liberapay.com/ruleta/donate" class="button">
-            <p style="font-family: 'Times New Roman'; font-size: 0.9rem; vertical-align: middle;"><img style="vertical-align: middle; margin-right: 8px;" src="https://i.ibb.co/tJk4Vw9/Tuco.webp" alt="Tuco">ooh dá lá 1 euro kk</p>
+            <p style="font-family: 'Times New Roman'; font-size: 0.9rem; vertical-align: middle;">ooh dá lá 1 euro kk<img style="vertical-align: middle; margin-right: 8px;" src="https://i.ibb.co/tJk4Vw9/Tuco.webp" alt="Tuco"></p>
         </a>
 
         <a href="https://en.liberapay.com/ruleta/donate" class="button">SUPPORT</a>
@@ -161,20 +161,20 @@
     <div class="trademark">&copy; 2024 Host by cloudfare. All rights reserved.</div>
 
     <script>
-        // Toggle specific box and prevent event bubbling
+        // Toggle box
         function toggleContent(event, id) {
             event.stopPropagation();
             const box = document.getElementById(id);
             const isVisible = box.style.display === 'block';
             
-            // Close all boxes first
+            // Close all
             document.querySelectorAll('.box').forEach(b => b.style.display = 'none');
             
-            // Toggle clicked one
+            // Toggle
             box.style.display = isVisible ? 'none' : 'block';
         }
 
-        // Close boxes when clicking outside
+        // Close box when clicking outside
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.box')) {
                 document.querySelectorAll('.box').forEach(b => b.style.display = 'none');
