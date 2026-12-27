@@ -64,6 +64,114 @@
         .button.turquoise:hover { border-color: turquoise; color: turquoise; transition: transform 0.1s, color 0.3s, border-color 0.3s;}
         .button.red:hover { border-color: red; color: red; }
 
+        /* SUPPORT horizontal blinds cascade */
+        .support-wrap {
+            position: relative;
+            border: var(--border-style);
+            aspect-ratio: 1.78;
+            font-weight: bold;
+            text-align: center;
+            overflow: hidden;
+            cursor: pointer;
+            perspective: 700px;
+            background-color: var(--bg-color);
+        }
+
+        .support-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center center;
+            z-index: 2;
+            user-select: none;
+        }
+
+        .support-blinds {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            z-index: 3;
+            pointer-events: none;
+            perspective: 700px;
+        }
+
+        .support-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            font-size: 1.05rem;
+            letter-spacing: 0.08em;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.65);
+            transform-origin: top center;
+            transform: rotateX(-92deg);
+            opacity: 0;
+            backface-visibility: hidden;
+            transition:
+                transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.2s ease,
+                background-color 0.15s ease,
+                color 0.15s ease;
+        }
+
+        .support-row:last-child {
+            border-bottom: none;
+        }
+
+        /* Reverse cascade on close */
+        .support-row:nth-child(1) { transition-delay: 0.13s, 0.13s, 0s, 0s; }
+        .support-row:nth-child(2) { transition-delay: 0.065s, 0.065s, 0s, 0s; }
+        .support-row:nth-child(3) { transition-delay: 0s, 0s, 0s, 0s; }
+
+        /* Cascade open top-to-bottom on hover / focus / tap */
+        .support-wrap:hover .support-label,
+        .support-wrap:focus-within .support-label,
+        .support-wrap.open .support-label {
+            opacity: 0;
+            transform: scaleY(0.15);
+            pointer-events: none;
+        }
+
+        .support-wrap:hover .support-blinds,
+        .support-wrap:focus-within .support-blinds,
+        .support-wrap.open .support-blinds {
+            pointer-events: auto;
+        }
+
+        .support-wrap:hover .support-row,
+        .support-wrap:focus-within .support-row,
+        .support-wrap.open .support-row {
+            transform: rotateX(0deg);
+            opacity: 1;
+        }
+
+        .support-wrap:hover .support-row:nth-child(1),
+        .support-wrap:focus-within .support-row:nth-child(1),
+        .support-wrap.open .support-row:nth-child(1) { transition-delay: 0s, 0s, 0s, 0s; }
+
+        .support-wrap:hover .support-row:nth-child(2),
+        .support-wrap:focus-within .support-row:nth-child(2),
+        .support-wrap.open .support-row:nth-child(2) { transition-delay: 0.065s, 0.065s, 0s, 0s; }
+
+        .support-wrap:hover .support-row:nth-child(3),
+        .support-wrap:focus-within .support-row:nth-child(3),
+        .support-wrap.open .support-row:nth-child(3) { transition-delay: 0.13s, 0.13s, 0s, 0s; }
+
+        .support-row:hover,
+        .support-row:focus-visible {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            outline: none;
+        }
+
         .box {
             position: absolute;
             top: 0;
@@ -112,8 +220,19 @@
 				container-type: inline-size;
 				font-size: 8cqi;
 			}
+
+			.support-wrap {
+				container-type: inline-size;
+			}
+
+			.support-label {
+				font-size: 8cqi;
+			}
+
+			.support-row {
+				font-size: 5cqi;
+			}
 		}
-    }
     </style>
 </head>
 <body>
@@ -149,11 +268,18 @@
             <p>That feels like the description of a perfect observational joke too, one that points out something everyone knows is true yet somehow we've never heard expressed before. The result makes people feel good (yeah, laughs!), but it's also, in a small way, an act of empathy that makes people feel less alone.</p>
         </div>
 
-        <a href="https://en.liberapay.com/ruleta/donate" class="button">
-            <p style="font-family: 'Times New Roman'; font-size: 0.9rem; vertical-align: middle;">ooh dá lá 1 euro kk<img style="vertical-align: middle; margin-right: 8px;" src="https://i.ibb.co/tJk4Vw9/Tuco.webp" alt="Tuco"></p>
-        </a>
+        <a href="/shop" class="button">SHOP</a>
 
-        <a href="https://en.liberapay.com/ruleta/donate" class="button">SUPPORT</a>
+        <div class="support-wrap" id="supportBtn" tabindex="0" aria-label="Support options">
+            <div class="support-label">SUPPORT</div>
+            <div class="support-blinds">
+                <a href="/crypto" class="support-row">CRYPTO</a>
+                <!-- Previously on 3rd button; swap to https://paypal.me/ruletz if you prefer direct PayPal -->
+                <a href="https://en.liberapay.com/ruleta/donate" class="support-row" target="_blank" rel="noopener noreferrer">PAYPAL</a>
+                <!-- Channel subscribe link matching the YouTube button -->
+                <a href="https://www.youtube.com/channel/UCIM-WdLKUYMw-csqJXN5CnQ?sub_confirmation=1" class="support-row" target="_blank" rel="noopener noreferrer">SUB</a>
+            </div>
+        </div>
         <a href="/sharkbite" class="button turquoise">SHARKBITE</a>
         <div class="button red" onclick="fetchYoutubeVideo()">YOUTUBE</div>
     </div>
@@ -174,12 +300,26 @@
             box.style.display = isVisible ? 'none' : 'block';
         }
 
-        // Close box when clicking outside
+        // Close box & mobile support blinds when clicking outside
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.box')) {
                 document.querySelectorAll('.box').forEach(b => b.style.display = 'none');
             }
+            const supportBtn = document.getElementById('supportBtn');
+            if (supportBtn && !e.target.closest('#supportBtn')) {
+                supportBtn.classList.remove('open');
+            }
         });
+
+        // Allow tap-to-open on touch devices for SUPPORT blinds
+        const supportBtn = document.getElementById('supportBtn');
+        if (supportBtn) {
+            supportBtn.addEventListener('click', (e) => {
+                if (!e.target.closest('a')) {
+                    supportBtn.classList.toggle('open');
+                }
+            });
+        }
 
         // Optimized YouTube Fetch
         async function fetchYoutubeVideo() {

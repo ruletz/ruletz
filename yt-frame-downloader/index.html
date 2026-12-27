@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-3347967694449901">
+    <link href="/black.ico" rel="icon" type="image/x-icon">
+    <title>yt[frame downloader] — Lossless Video Frame Downloader</title>
+    <style>
+        :root {
+            --yt-bg: #ffffff;
+            --yt-text: #222222;
+            --yt-muted: #666666;
+            --yt-link: #0033cc;
+            --yt-link-hover: #0033cc;
+            --yt-red: #cc181e;
+            --yt-red-bright: #e62117;
+            --yt-border: #cccccc;
+            --yt-border-dark: #999999;
+            --yt-panel: #f4f4f4;
+            --yt-blue-box: #ecf2fa;
+            --yt-blue-border: #c6d9e9;
+            --yt-ok-bg: #eef7ee;
+            --yt-ok-border: #8bc34a;
+            --yt-ok-text: #256029;
+            --yt-err-bg: #fdeeee;
+            --yt-err-border: #e57373;
+            --yt-err-text: #9b1c1c;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0 0 42px;
+            background: var(--yt-bg);
+            color: var(--yt-text);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        a {
+            color: var(--yt-link);
+            text-decoration: none;
+        }
+        a:hover { text-decoration: underline; }
+
+        .page {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 8px 18px 0;
+        }
+
+        /* ========== 2009 YOUTUBE MASTHEAD ========== */
+        .masthead {
+            padding: 14px 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .logo-wrap {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none !important;
+            flex-shrink: 0;
+        }
+
+        .logo-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            color: #222222;
+        }
+
+        .logo-tube {
+            background: linear-gradient(to bottom, #f0382f 0%, #d71e17 50%, #b31217 100%);
+            color: #ffffff;
+            padding: 3px 8px 4px;
+            border-radius: 6px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 1px rgba(0, 0, 0, 0.25);
+            text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+            font-size: 18px;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-sub {
+            font-size: 9px;
+            color: #666666;
+            letter-spacing: 0.02em;
+            margin-top: 2px;
+        }
+
+        .search-form {
+            flex: 1;
+            min-width: 260px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .yt-input {
+            flex: 1;
+            height: 28px;
+            padding: 3px 7px;
+            border: 1px solid #999999;
+            border-top-color: #666666;
+            background: #ffffff;
+            color: #111111;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+            outline: none;
+        }
+
+        .yt-input:focus {
+            border-color: #4d90fe;
+        }
+
+        .util-links {
+            font-size: 11px;
+            color: #666666;
+            white-space: nowrap;
+        }
+
+        .util-links a {
+            font-weight: bold;
+            margin: 0 4px;
+        }
+
+        /* ========== 2009 GLOSSY BUTTONS ========== */
+        .yt-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            height: 28px;
+            padding: 0 11px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            color: #333333;
+            background: linear-gradient(to bottom, #ffffff 0%, #f1f1f1 50%, #dcdcdc 100%);
+            border: 1px solid #999999;
+            border-radius: 3px;
+            box-shadow: inset 0 1px 0 #ffffff, 0 1px 0 rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .yt-btn:hover:not(:disabled) {
+            background: linear-gradient(to bottom, #ffffff 0%, #e8e8e8 50%, #cfcfcf 100%);
+            border-color: #666666;
+            text-decoration: none;
+        }
+
+        .yt-btn:active:not(:disabled) {
+            background: linear-gradient(to bottom, #d5d5d5 0%, #ececec 100%);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .yt-btn:disabled {
+            opacity: 0.48;
+            cursor: not-allowed;
+        }
+
+        .yt-btn-primary {
+            color: #ffffff;
+            background: linear-gradient(to bottom, #ef3a31 0%, #cc181e 55%, #a81014 100%);
+            border-color: #8b0c10;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 1px rgba(0, 0, 0, 0.15);
+            text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+        }
+
+        .yt-btn-primary:hover:not(:disabled) {
+            background: linear-gradient(to bottom, #f74940 0%, #d91c22 55%, #b31217 100%);
+            border-color: #6e080b;
+        }
+
+        .yt-btn-blue {
+            color: #ffffff;
+            background: linear-gradient(to bottom, #4b8df8 0%, #2b6be0 55%, #1d55bd 100%);
+            border-color: #164499;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .yt-btn-blue:hover:not(:disabled) {
+            background: linear-gradient(to bottom, #5a98fb 0%, #3375eb 55%, #225ec9 100%);
+            border-color: #11367a;
+        }
+
+        .yt-btn-sm {
+            height: 23px;
+            padding: 0 8px;
+            font-size: 11px;
+        }
+
+        /* ========== 2009 NAV BAR ========== */
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to bottom, #f8f8f8 0%, #e5e5e5 100%);
+            border: 1px solid #cccccc;
+            border-radius: 3px;
+            padding: 0 10px;
+            height: 34px;
+            margin-bottom: 16px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            align-items: stretch;
+            height: 100%;
+            gap: 2px;
+        }
+
+        .nav-tab {
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            font-weight: bold;
+            font-size: 12px;
+            color: #0033cc;
+            border-right: 1px solid #d4d4d4;
+            cursor: pointer;
+            background: transparent;
+            border-top: none;
+            border-bottom: none;
+            border-left: none;
+            font-family: inherit;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.6);
+            text-decoration: underline;
+        }
+
+        .nav-tab.active {
+            background: #ffffff;
+            color: #222222;
+            border-top: 2px solid var(--yt-red);
+            text-decoration: none;
+        }
+
+        .nav-badge {
+            font-size: 11px;
+            color: #555555;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hd-pill {
+            display: inline-block;
+            background: var(--yt-red);
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 10px;
+            padding: 1px 4px;
+            border-radius: 2px;
+            letter-spacing: 0.04em;
+        }
+
+        /* ========== STATUS ALERT ========== */
+        .status-banner {
+            display: none;
+            padding: 7px 11px;
+            margin-bottom: 10px;
+            border-radius: 3px;
+            border: 1px solid var(--yt-ok-border);
+            background: var(--yt-ok-bg);
+            color: var(--yt-ok-text);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-banner.show { display: block; }
+
+        .status-banner.error {
+            border-color: var(--yt-err-border);
+            background: var(--yt-err-bg);
+            color: var(--yt-err-text);
+        }
+
+        /* ========== WATCH PAGE 2-COLUMN LAYOUT ========== */
+        .watch-title {
+            margin: 0 0 12px;
+            font-size: 19px;
+            font-weight: bold;
+            color: #000000;
+            letter-spacing: -0.01em;
+            word-break: break-word;
+        }
+
+        .watch-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 640px) 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        /* ========== 2009 YOUTUBE PLAYER CHROME ========== */
+        .player-box {
+            border: 1px solid #999999;
+            background: #000000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+        }
+
+        .player-viewport {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000000;
+            overflow: hidden;
+        }
+
+        .player-viewport video,
+        .player-viewport iframe,
+        #ytPlayerHost {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: 0;
+            background: #000000;
+        }
+
+        .player-empty {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            color: #dddddd;
+            background: radial-gradient(circle at center, #222222 0%, #050505 100%);
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .player-empty.dragover {
+            background: radial-gradient(circle at center, #333333 0%, #111111 100%);
+            outline: 2px dashed #e62117;
+            outline-offset: -8px;
+        }
+
+        .upload-icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            opacity: 0.85;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .player-empty:hover .upload-icon-box,
+        .player-empty.dragover .upload-icon-box {
+            opacity: 1;
+            transform: scale(1.04);
+        }
+
+        .player-empty h2 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: #ffffff;
+        }
+
+        .player-empty p {
+            margin: 0;
+            font-size: 12px;
+            color: #bbbbbb;
+            max-width: 440px;
+        }
+
+        /* 2009 Silver Control Bar */
+        .player-chrome {
+            background: linear-gradient(to bottom, #f4f4f4 0%, #dedede 50%, #c8c8c8 100%);
+            border-top: 1px solid #999999;
+            padding: 5px 7px 6px;
+        }
+
+        .scrubber-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .scrubber-wrap input[type="range"] {
+            flex: 1;
+            accent-color: var(--yt-red);
+            height: 6px;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .chrome-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .chrome-group {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+
+        .chrome-btn {
+            height: 22px;
+            padding: 0 7px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            font-weight: bold;
+            color: #222222;
+            background: linear-gradient(to bottom, #ffffff 0%, #e4e4e4 55%, #cccccc 100%);
+            border: 1px solid #888888;
+            border-radius: 2px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .chrome-btn:hover:not(:disabled) {
+            background: linear-gradient(to bottom, #ffffff 0%, #f3f3f3 55%, #dddddd 100%);
+            border-color: #555555;
+        }
+
+        .chrome-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .timecode {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11px;
+            font-weight: bold;
+            color: #222222;
+            background: #eeeeee;
+            border: 1px inset #bbbbbb;
+            padding: 2px 6px;
+        }
+
+        .chrome-select {
+            height: 22px;
+            font-size: 11px;
+            border: 1px solid #888888;
+            background: #ffffff;
+            color: #222222;
+            border-radius: 2px;
+        }
+
+        /* ========== ACTION STRIP BELOW PLAYER ========== */
+        .action-panel {
+            margin-top: 14px;
+            border: 1px solid var(--yt-border);
+            background: linear-gradient(to bottom, #ffffff 0%, #f5f5f5 100%);
+            border-radius: 3px;
+            padding: 12px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .action-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .yt-select {
+            height: 28px;
+            padding: 0 6px;
+            border: 1px solid #999999;
+            border-radius: 3px;
+            background: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            color: #222222;
+        }
+
+        .live-pill {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            background: #fff3cd;
+            border: 1px solid #e0c36c;
+            color: #664d03;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .live-pill.active { display: inline-flex; }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--yt-red);
+            display: inline-block;
+        }
+
+        /* ========== 2009 RIGHT SIDEBAR ========== */
+        .side-box {
+            border: 1px solid var(--yt-border);
+            border-radius: 3px;
+            background: #ffffff;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .side-box.blue {
+            border-color: var(--yt-blue-border);
+            background: var(--yt-blue-box);
+        }
+
+        .side-head {
+            background: linear-gradient(to bottom, #f7f7f7 0%, #e4e4e4 100%);
+            border-bottom: 1px solid var(--yt-border);
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #333333;
+        }
+
+        .side-box.blue .side-head {
+            background: linear-gradient(to bottom, #eaf2fb 0%, #d4e4f7 100%);
+            border-bottom-color: var(--yt-blue-border);
+            color: #1c3f6e;
+        }
+
+        .side-body {
+            padding: 9px 10px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        .info-table td {
+            padding: 3px 0;
+            vertical-align: top;
+        }
+
+        .info-table td:first-child {
+            color: var(--yt-muted);
+            width: 96px;
+            font-weight: bold;
+        }
+
+        .info-table td:last-child {
+            color: #111111;
+            word-break: break-word;
+        }
+
+        .jump-row {
+            display: flex;
+            gap: 5px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .jump-row .yt-input {
+            height: 24px;
+            font-size: 11px;
+        }
+
+        .shortcut-list {
+            margin: 0;
+            padding-left: 16px;
+            font-size: 11px;
+            color: #444444;
+            line-height: 1.7;
+        }
+
+        .shortcut-list kbd {
+            background: #f3f3f3;
+            border: 1px solid #bbbbbb;
+            border-radius: 2px;
+            padding: 0 4px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 10px;
+            color: #111111;
+        }
+
+        .cli-box {
+            margin-top: 8px;
+            background: #ffffff;
+            border: 1px solid #cccccc;
+            padding: 7px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 10.5px;
+            color: #222222;
+            word-break: break-all;
+            line-height: 1.4;
+        }
+
+        /* ========== CAPTURED FRAMES TRAY ========== */
+        .tray-panel {
+            margin-top: 14px;
+            border: 1px solid var(--yt-border);
+            border-radius: 3px;
+            background: #ffffff;
+            display: none;
+        }
+
+        .tray-panel.active { display: block; }
+
+        .tray-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 10px;
+            background: linear-gradient(to bottom, #f7f7f7 0%, #e4e4e4 100%);
+            border-bottom: 1px solid var(--yt-border);
+        }
+
+        .tray-head h3 {
+            margin: 0;
+            font-size: 13px;
+            color: #222222;
+        }
+
+        .tray-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .tray-card {
+            border: 1px solid #cccccc;
+            background: #f9f9f9;
+            padding: 6px;
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .tray-card:hover {
+            border-color: #999999;
+            background: #ffffff;
+        }
+
+        .tray-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background: #000000;
+            border: 1px solid #cccccc;
+            display: block;
+        }
+
+        .tray-meta {
+            font-size: 10.5px;
+            color: #555555;
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .tray-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .tray-actions .yt-btn {
+            flex: 1;
+        }
+
+        /* ========== 2009 FOOTER ========== */
+        .footer {
+            margin-top: 22px;
+            padding-top: 12px;
+            border-top: 1px solid #cccccc;
+            text-align: center;
+            font-size: 11px;
+            color: #666666;
+        }
+
+        .footer-links {
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        @media (max-width: 820px) {
+            .watch-grid { grid-template-columns: 1fr; }
+            .tray-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 500px) {
+            .tray-grid { grid-template-columns: 1fr; }
+            .nav-badge { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 2009 YouTube Masthead -->
+        <header class="masthead">
+            <a href="/" class="logo-wrap" title="Back to ruletz">
+                <span class="logo-row">yt<span class="logo-tube">frame downloader</span></span>
+                <span class="logo-sub">Lossless Max-Quality Video Frame Extractor</span>
+            </a>
+
+            <form class="search-form" id="urlForm">
+                <input
+                    type="text"
+                    class="yt-input"
+                    id="urlInput"
+                    placeholder="Paste YouTube URL (watch / youtu.be / shorts) or direct .mp4 / .webm link..."
+                    autocomplete="off"
+                >
+                <button type="submit" class="yt-btn">Load Video</button>
+                <button type="button" class="yt-btn yt-btn-blue" id="browseFileBtn">Upload File</button>
+                <input type="file" id="fileInput" accept="video/*" hidden>
+            </form>
+
+            <div class="util-links">
+                <a href="/">Home</a> |
+                <a href="/shop">Shop</a> |
+                <a href="/crypto">Crypto</a> |
+                <a href="/AI-voice-crypto-prices">AI Auction</a>
+            </div>
+        </header>
+
+        <!-- 2009 Nav Strip -->
+        <nav class="nav-bar" aria-label="Tool Navigation">
+            <div class="nav-tabs">
+                <button type="button" class="nav-tab active" id="tabDownloader">Video Frame Downloader</button>
+                <button type="button" class="nav-tab" id="tabLocal">Open Local Video</button>
+                <button type="button" class="nav-tab" id="tabCapture">Capture Browser Tab</button>
+            </div>
+            <div class="nav-badge">
+                <span class="hd-pill">HD</span>
+                <span>Lossless PNG · Max Quality</span>
+            </div>
+        </nav>
+
+        <div class="status-banner" id="statusBanner" role="status"></div>
+
+        <h1 class="watch-title" id="watchTitle">Max Quality Video Frame Downloader</h1>
+
+        <!-- 2009 Watch Page 2-Column Grid -->
+        <div class="watch-grid">
+            <!-- Left Column: Player & Actions -->
+            <div>
+                <div class="player-box">
+                    <div class="player-viewport" id="playerViewport">
+                        <div class="player-empty" id="playerEmpty" tabindex="0" role="button" aria-label="Drop a video file or click to browse">
+                            <div class="upload-icon-box" aria-hidden="true">
+                                <svg width="117" height="117" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 3H15V10H19L12 17L5 10H9V3Z" fill="#9a9a9a"/>
+                                    <path d="M4 15V20H20V15H17.5V17.5H6.5V15H4Z" fill="#9a9a9a"/>
+                                </svg>
+                            </div>
+                            <h2>Drop a video file here or click to select</h2>
+                            <p>Or paste a YouTube / direct .mp4 / .webm link above · Lossless native-resolution PNG output</p>
+                        </div>
+                        <video id="videoEl" playsinline muted preload="auto" style="display:none;"></video>
+                        <div id="ytPlayerHost" style="display:none;"></div>
+                    </div>
+
+                    <!-- Classic 2009 Silver Control Bar -->
+                    <div class="player-chrome">
+                        <div class="scrubber-wrap">
+                            <input type="range" id="scrubber" min="0" max="1" step="0.001" value="0" disabled>
+                        </div>
+                        <div class="chrome-row">
+                            <div class="chrome-group">
+                                <button type="button" class="chrome-btn" id="playBtn" disabled title="Play / Pause (Space)">&#9654;</button>
+                                <button type="button" class="chrome-btn" id="firstBtn" disabled title="First frame">|&lt;</button>
+                                <button type="button" class="chrome-btn" id="back5Btn" disabled title="Back 5s">-5s</button>
+                                <button type="button" class="chrome-btn" id="back1Btn" disabled title="Back 1s">-1s</button>
+                                <button type="button" class="chrome-btn" id="prevFrameBtn" disabled title="Step back 1 frame (Left Arrow)">&lt; 1f</button>
+                                <button type="button" class="chrome-btn" id="nextFrameBtn" disabled title="Step forward 1 frame (Right Arrow)">1f &gt;</button>
+                                <button type="button" class="chrome-btn" id="fwd1Btn" disabled title="Forward 1s">+1s</button>
+                                <button type="button" class="chrome-btn" id="fwd5Btn" disabled title="Forward 5s">+5s</button>
+                                <button type="button" class="chrome-btn" id="lastBtn" disabled title="Last frame">&gt;|</button>
+                            </div>
+                            <div class="chrome-group">
+                                <span class="timecode" id="timecode">00:00.000 / 00:00.000</span>
+                                <select id="fpsSelect" class="chrome-select" title="Frame rate for 1f stepping">
+                                    <option value="23.976">23.976 fps</option>
+                                    <option value="24">24 fps</option>
+                                    <option value="25">25 fps</option>
+                                    <option value="29.97">29.97 fps</option>
+                                    <option value="30" selected>30 fps</option>
+                                    <option value="50">50 fps</option>
+                                    <option value="59.94">59.94 fps</option>
+                                    <option value="60">60 fps</option>
+                                    <option value="120">120 fps</option>
+                                </select>
+                                <span class="hd-pill">HQ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Primary Export Bar -->
+                <div class="action-panel">
+                    <div class="action-group">
+                        <button type="button" class="yt-btn yt-btn-primary" id="downloadBtn" disabled>Download Frame (Max Quality)</button>
+                        <button type="button" class="yt-btn" id="trayBtn" disabled>Save to Tray</button>
+                        <button type="button" class="yt-btn" id="copyBtn" disabled>Copy PNG</button>
+                    </div>
+                    <div class="action-group">
+                        <select id="formatSelect" class="yt-select" title="Export image format">
+                            <option value="image/png" selected>PNG (Lossless)</option>
+                            <option value="image/webp">WebP (100%)</option>
+                            <option value="image/jpeg">JPEG (100%)</option>
+                        </select>
+                        <span class="live-pill" id="liveCapturePill">
+                            <span class="live-dot"></span>
+                            <span>Capture Ready</span>
+                            <button type="button" class="yt-btn yt-btn-sm" id="stopCaptureBtn">Stop</button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: 2009 Info & Tools Sidebar -->
+            <aside>
+                <div class="side-box blue">
+                    <div class="side-head">About This Video</div>
+                    <div class="side-body">
+                        <table class="info-table">
+                            <tr>
+                                <td>Source:</td>
+                                <td id="metaSource">No video loaded</td>
+                            </tr>
+                            <tr>
+                                <td>Mode:</td>
+                                <td id="metaMode">—</td>
+                            </tr>
+                            <tr>
+                                <td>Resolution:</td>
+                                <td id="metaRes">—</td>
+                            </tr>
+                            <tr>
+                                <td>Duration:</td>
+                                <td id="metaDur">—</td>
+                            </tr>
+                            <tr>
+                                <td>Est. Frame:</td>
+                                <td id="metaFrame">#0</td>
+                            </tr>
+                        </table>
+
+                        <div class="jump-row">
+                            <input type="text" id="jumpInput" class="yt-input" placeholder="Jump to 01:23.450 or secs">
+                            <button type="button" class="yt-btn yt-btn-sm" id="jumpBtn" disabled>Go</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side-box" id="ytHelpBox" style="display:none;">
+                    <div class="side-head">Online YouTube Frame Capture</div>
+                    <div class="side-body">
+                        <div style="font-size:11.5px; color:#333333; margin-bottom:6px;">
+                            <strong>1.</strong> Play/pause the video on the exact frame (pick highest quality in the YouTube gear menu).<br>
+                            <strong>2.</strong> Click <strong>Download Frame</strong> — approve <em>This Tab</em> once. It auto-crops strictly to the video player and saves a lossless PNG.<br>
+                            <strong>3.</strong> Subsequent clicks grab more frames instantly!
+                        </div>
+                        <div style="font-size:11px; color:#666666; margin-top:8px; padding-top:8px; border-top:1px solid #e0e0e0;">
+                            <strong>Optional native 4K/8K CLI command</strong> (extracts directly from source stream at current timestamp):
+                            <div class="cli-box" id="ytCliOutput"></div>
+                            <div style="margin-top:6px;">
+                                <button type="button" class="yt-btn yt-btn-sm" id="copyCliBtn">Copy CLI Command</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side-box">
+                    <div class="side-head">Keyboard Shortcuts</div>
+                    <div class="side-body">
+                        <ul class="shortcut-list">
+                            <li><kbd>Space</kbd> Play / Pause</li>
+                            <li><kbd>&larr;</kbd> / <kbd>&rarr;</kbd> Step 1 frame</li>
+                            <li><kbd>Shift</kbd> + <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> Jump &plusmn;1s</li>
+                            <li><kbd>D</kbd> Download current frame</li>
+                            <li><kbd>S</kbd> Save frame to tray</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Captured Frames Tray -->
+        <section class="tray-panel" id="trayPanel">
+            <div class="tray-head">
+                <h3>Captured Frames (<span id="trayCount">0</span>)</h3>
+                <div class="action-group">
+                    <button type="button" class="yt-btn yt-btn-sm" id="downloadAllBtn">Download All</button>
+                    <button type="button" class="yt-btn yt-btn-sm" id="clearTrayBtn">Clear</button>
+                </div>
+            </div>
+            <div class="tray-grid" id="trayGrid"></div>
+        </section>
+
+        <!-- Classic 2009 Footer -->
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/shop">Shop</a>
+                <a href="/crypto">Crypto Wallets</a>
+                <a href="/AI-voice-crypto-prices">AI Crypto Auction</a>
+            </div>
+            <div>&copy; 2009 Style · ruletz.com — Max Quality Video Frame Downloader</div>
+        </footer>
+    </div>
+
+    <canvas id="canvas" style="display:none;"></canvas>
+
+    <script>
+        'use strict';
+
+        // DOM references
+        const urlForm = document.getElementById('urlForm');
+        const urlInput = document.getElementById('urlInput');
+        const browseFileBtn = document.getElementById('browseFileBtn');
+        const fileInput = document.getElementById('fileInput');
+        const tabLocal = document.getElementById('tabLocal');
+        const tabCapture = document.getElementById('tabCapture');
+        const statusBanner = document.getElementById('statusBanner');
+        const watchTitle = document.getElementById('watchTitle');
+
+        const playerViewport = document.getElementById('playerViewport');
+        const playerEmpty = document.getElementById('playerEmpty');
+        const videoEl = document.getElementById('videoEl');
+        const ytPlayerHost = document.getElementById('ytPlayerHost');
+
+        const scrubber = document.getElementById('scrubber');
+        const playBtn = document.getElementById('playBtn');
+        const firstBtn = document.getElementById('firstBtn');
+        const back5Btn = document.getElementById('back5Btn');
+        const back1Btn = document.getElementById('back1Btn');
+        const prevFrameBtn = document.getElementById('prevFrameBtn');
+        const nextFrameBtn = document.getElementById('nextFrameBtn');
+        const fwd1Btn = document.getElementById('fwd1Btn');
+        const fwd5Btn = document.getElementById('fwd5Btn');
+        const lastBtn = document.getElementById('lastBtn');
+        const timecode = document.getElementById('timecode');
+        const fpsSelect = document.getElementById('fpsSelect');
+        const jumpInput = document.getElementById('jumpInput');
+        const jumpBtn = document.getElementById('jumpBtn');
+
+        const downloadBtn = document.getElementById('downloadBtn');
+        const trayBtn = document.getElementById('trayBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const formatSelect = document.getElementById('formatSelect');
+        const liveCapturePill = document.getElementById('liveCapturePill');
+        const stopCaptureBtn = document.getElementById('stopCaptureBtn');
+
+        const metaSource = document.getElementById('metaSource');
+        const metaMode = document.getElementById('metaMode');
+        const metaRes = document.getElementById('metaRes');
+        const metaDur = document.getElementById('metaDur');
+        const metaFrame = document.getElementById('metaFrame');
+        const ytHelpBox = document.getElementById('ytHelpBox');
+        const ytCliOutput = document.getElementById('ytCliOutput');
+        const copyCliBtn = document.getElementById('copyCliBtn');
+
+        const trayPanel = document.getElementById('trayPanel');
+        const trayCount = document.getElementById('trayCount');
+        const trayGrid = document.getElementById('trayGrid');
+        const downloadAllBtn = document.getElementById('downloadAllBtn');
+        const clearTrayBtn = document.getElementById('clearTrayBtn');
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d', { alpha: false });
+
+        // State
+        let mode = 'idle'; // 'idle' | 'video' | 'youtube'
+        let currentObjectUrl = null;
+        let currentRemoteOriginalUrl = null;
+        let triedProxyFallback = false;
+        let baseName = 'video';
+        let activeYtId = null;
+
+        // YouTube IFrame API state
+        let ytApiPromise = null;
+        let ytPlayer = null;
+        let ytPollTimer = null;
+
+        // Live Tab / Region Capture state (for online YouTube frame grabbing)
+        let captureStream = null;
+        let captureVideoEl = null;
+        let captureIsCropped = false;
+
+        const capturedFrames = [];
+
+        // ========== UTILITIES ==========
+        function setStatus(msg, isError = false) {
+            if (!msg) {
+                statusBanner.classList.remove('show', 'error');
+                statusBanner.textContent = '';
+                return;
+            }
+            statusBanner.textContent = msg;
+            statusBanner.classList.add('show');
+            statusBanner.classList.toggle('error', isError);
+        }
+
+        function formatTime(sec) {
+            if (!isFinite(sec) || sec < 0) sec = 0;
+            const hrs = Math.floor(sec / 3600);
+            const mins = Math.floor((sec % 3600) / 60);
+            const rem = sec % 60;
+            const s = Math.floor(rem).toString().padStart(2, '0');
+            const ms = Math.round((rem - Math.floor(rem)) * 1000).toString().padStart(3, '0');
+            const m = mins.toString().padStart(2, '0');
+            return hrs > 0 ? `${hrs}:${m}:${s}.${ms}` : `${m}:${s}.${ms}`;
+        }
+
+        function formatCliTime(sec) {
+            if (!isFinite(sec) || sec < 0) sec = 0;
+            const hrs = Math.floor(sec / 3600).toString().padStart(2, '0');
+            const mins = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
+            const rem = (sec % 60).toFixed(3).padStart(6, '0');
+            return `${hrs}:${mins}:${rem}`;
+        }
+
+        function parseTimeInput(raw) {
+            const str = (raw || '').trim();
+            if (!str) return null;
+            if (/^\d+(\.\d+)?$/.test(str)) return parseFloat(str);
+            const parts = str.split(':').map(Number);
+            if (parts.some(isNaN)) return null;
+            if (parts.length === 2) return parts[0] * 60 + parts[1];
+            if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+            return null;
+        }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return `${bytes} B`;
+            if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function resTag(w, h) {
+            const maxDim = Math.max(w, h);
+            if (maxDim >= 7680) return '8K';
+            if (maxDim >= 3840) return '4K';
+            if (maxDim >= 2560) return '1440p';
+            if (maxDim >= 1920) return '1080p';
+            if (maxDim >= 1280) return '720p';
+            return `${h}p`;
+        }
+
+        function getExtension(mime) {
+            if (mime === 'image/jpeg') return 'jpg';
+            if (mime === 'image/webp') return 'webp';
+            return 'png';
+        }
+
+        function extractYouTubeId(rawUrl) {
+            try {
+                const trimmed = rawUrl.trim();
+                if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+                const u = new URL(trimmed);
+                const host = u.hostname.replace(/^www\./, '').toLowerCase();
+                if (host === 'youtu.be') {
+                    const id = u.pathname.slice(1).split('/')[0];
+                    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+                }
+                if (host.endsWith('youtube.com') || host.endsWith('youtube-nocookie.com')) {
+                    const v = u.searchParams.get('v');
+                    if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+                    const m = u.pathname.match(/^\/(?:shorts|embed|live|v)\/([a-zA-Z0-9_-]{11})/);
+                    if (m) return m[1];
+                }
+            } catch {}
+            return null;
+        }
+
+        function setControlsEnabled(enabled) {
+            [
+                scrubber, playBtn, firstBtn, back5Btn, back1Btn,
+                prevFrameBtn, nextFrameBtn, fwd1Btn, fwd5Btn, lastBtn,
+                jumpBtn, downloadBtn, trayBtn, copyBtn
+            ].forEach(el => { el.disabled = !enabled; });
+        }
+
+        function updateYtCli() {
+            if (!activeYtId) return;
+            const cur = getCurrentTime();
+            const ts = formatCliTime(cur);
+            const safeTs = ts.replace(/[:.]/g, '-');
+            const url = `https://www.youtube.com/watch?v=${activeYtId}`;
+            ytCliOutput.textContent = `ffmpeg -ss ${ts} -i "$(yt-dlp -f bestvideo -g '${url}')" -frames:v 1 -q:v 1 "yt_${activeYtId}_${safeTs}.png"`;
+        }
+
+        function getCurrentTime() {
+            if (mode === 'video') return videoEl.currentTime || 0;
+            if (mode === 'youtube' && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+                return ytPlayer.getCurrentTime() || 0;
+            }
+            return 0;
+        }
+
+        function getDuration() {
+            if (mode === 'video') return isFinite(videoEl.duration) ? videoEl.duration : 0;
+            if (mode === 'youtube' && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+                return ytPlayer.getDuration() || 0;
+            }
+            return 0;
+        }
+
+        function updateTimeUI() {
+            const cur = getCurrentTime();
+            const dur = getDuration();
+            const fps = parseFloat(fpsSelect.value) || 30;
+            timecode.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+            metaDur.textContent = dur > 0 ? formatTime(dur) : '—';
+            metaFrame.textContent = `#${Math.round(cur * fps)}`;
+            if (dur > 0) {
+                scrubber.max = dur;
+                scrubber.value = cur;
+            }
+            if (mode === 'youtube') updateYtCli();
+        }
+
+        function triggerDownload(url, filename) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        // ========== CLEANUP HELPERS ==========
+        function stopYtPolling() {
+            if (ytPollTimer) {
+                clearInterval(ytPollTimer);
+                ytPollTimer = null;
+            }
+        }
+
+        function destroyYtPlayer() {
+            stopYtPolling();
+            if (ytPlayer && typeof ytPlayer.destroy === 'function') {
+                try { ytPlayer.destroy(); } catch {}
+            }
+            ytPlayer = null;
+            ytPlayerHost.innerHTML = '';
+            ytPlayerHost.style.display = 'none';
+            ytHelpBox.style.display = 'none';
+            activeYtId = null;
+        }
+
+        function stopLiveCapture() {
+            if (captureStream) {
+                captureStream.getTracks().forEach(t => t.stop());
+                captureStream = null;
+            }
+            if (captureVideoEl) {
+                captureVideoEl.srcObject = null;
+                captureVideoEl = null;
+            }
+            captureIsCropped = false;
+            liveCapturePill.classList.remove('active');
+        }
+
+        stopCaptureBtn.addEventListener('click', () => {
+            stopLiveCapture();
+            setStatus('Live tab capture stopped.');
+        });
+
+        // ========== HTML5 VIDEO LOADER (LOCAL + DIRECT ONLINE URL) ==========
+        function loadHtml5Video(src, labelName, isRemoteUrl = false, isProxied = false) {
+            destroyYtPlayer();
+            if (currentObjectUrl) {
+                URL.revokeObjectURL(currentObjectUrl);
+                currentObjectUrl = null;
+            }
+
+            mode = 'video';
+            playerEmpty.style.display = 'none';
+            videoEl.style.display = 'block';
+
+            if (!isRemoteUrl) {
+                currentObjectUrl = src;
+                currentRemoteOriginalUrl = null;
+                triedProxyFallback = false;
+                videoEl.removeAttribute('crossorigin');
+                metaMode.textContent = 'Local File (Native Lossless)';
+            } else {
+                videoEl.crossOrigin = 'anonymous';
+                metaMode.textContent = isProxied ? 'Online URL (CORS Proxy)' : 'Online Direct URL';
+            }
+
+            baseName = (labelName || 'video')
+                .replace(/\.[^/.]+$/, '')
+                .replace(/[^a-zA-Z0-9_-]+/g, '_')
+                .replace(/^_|_$/g, '') || 'video';
+
+            watchTitle.textContent = labelName || 'Video Frame Downloader';
+            metaSource.textContent = labelName || 'Remote Video';
+            setStatus(isProxied ? 'Retrying via online CORS proxy...' : 'Loading video metadata...');
+            videoEl.src = src;
+            videoEl.load();
+        }
+
+        function handleLocalFile(file) {
+            if (!file) return;
+            if (!file.type.startsWith('video/') && !/\.(mp4|webm|mov|m4v|mkv|ogv|avi)$/i.test(file.name)) {
+                setStatus('Please choose a valid video file.', true);
+                return;
+            }
+            const objUrl = URL.createObjectURL(file);
+            loadHtml5Video(objUrl, file.name, false, false);
+        }
+
+        videoEl.addEventListener('loadedmetadata', () => {
+            const w = videoEl.videoWidth;
+            const h = videoEl.videoHeight;
+            metaRes.textContent = `${w} × ${h} (${resTag(w, h)})`;
+            setControlsEnabled(true);
+            updateTimeUI();
+            setStatus(`Ready! Native resolution locked at ${w} × ${h} (${resTag(w, h)}).`);
+        });
+
+        videoEl.addEventListener('error', () => {
+            if (mode !== 'video') return;
+            // Automatically retry remote URLs through Cloudflare Pages Function CORS proxy
+            if (currentRemoteOriginalUrl && !triedProxyFallback) {
+                triedProxyFallback = true;
+                const proxyUrl = `/api/video-proxy?url=${encodeURIComponent(currentRemoteOriginalUrl)}`;
+                loadHtml5Video(proxyUrl, metaSource.textContent, true, true);
+                return;
+            }
+            setControlsEnabled(false);
+            setStatus('Could not load this video URL. Check that it points directly to a video file (.mp4 / .webm) or paste a YouTube link.', true);
+        });
+
+        videoEl.addEventListener('timeupdate', updateTimeUI);
+        videoEl.addEventListener('seeked', updateTimeUI);
+        videoEl.addEventListener('play', () => { playBtn.innerHTML = '&#10074;&#10074;'; });
+        videoEl.addEventListener('pause', () => { playBtn.innerHTML = '&#9654;'; });
+
+        // ========== YOUTUBE ONLINE PLAYER (IFRAME API) ==========
+        function ensureYouTubeApi() {
+            if (window.YT && window.YT.Player) return Promise.resolve();
+            if (ytApiPromise) return ytApiPromise;
+            ytApiPromise = new Promise((resolve, reject) => {
+                const prev = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = () => {
+                    if (typeof prev === 'function') prev();
+                    resolve();
+                };
+                const tag = document.createElement('script');
+                tag.src = 'https://www.youtube.com/iframe_api';
+                tag.onerror = () => reject(new Error('Failed to load YouTube IFrame API.'));
+                document.head.appendChild(tag);
+            });
+            return ytApiPromise;
+        }
+
+        async function loadYouTubeVideo(videoId, rawUrl) {
+            if (currentObjectUrl) {
+                URL.revokeObjectURL(currentObjectUrl);
+                currentObjectUrl = null;
+            }
+            videoEl.pause();
+            videoEl.removeAttribute('src');
+            videoEl.style.display = 'none';
+            destroyYtPlayer();
+
+            mode = 'youtube';
+            activeYtId = videoId;
+            baseName = `yt_${videoId}`;
+            playerEmpty.style.display = 'none';
+            ytPlayerHost.style.display = 'block';
+            ytHelpBox.style.display = 'block';
+
+            watchTitle.textContent = `YouTube Video (${videoId})`;
+            metaSource.textContent = `youtube.com/watch?v=${videoId}`;
+            metaMode.textContent = 'YouTube Online Player';
+            metaRes.textContent = 'Player Capture (use HD in YouTube player)';
+            setStatus(`Loading YouTube video ${videoId}...`);
+
+            // Parse optional ?t= start time
+            let startSec = 0;
+            try {
+                const u = new URL(rawUrl);
+                const t = u.searchParams.get('t');
+                if (t) {
+                    const parsed = parseInt(t, 10);
+                    if (!isNaN(parsed) && parsed > 0) startSec = parsed;
+                }
+            } catch {}
+
+            try {
+                await ensureYouTubeApi();
+                ytPlayerHost.innerHTML = '<div id="ytInnerPlayer"></div>';
+                ytPlayer = new YT.Player('ytInnerPlayer', {
+                    videoId,
+                    width: '100%',
+                    height: '100%',
+                    playerVars: {
+                        rel: 0,
+                        modestbranding: 1,
+                        iv_load_policy: 3,
+                        playsinline: 1,
+                        start: startSec,
+                    },
+                    events: {
+                        onReady: (ev) => {
+                            setControlsEnabled(true);
+                            const data = ev.target.getVideoData ? ev.target.getVideoData() : null;
+                            if (data && data.title) watchTitle.textContent = data.title;
+                            updateTimeUI();
+                            stopYtPolling();
+                            ytPollTimer = setInterval(updateTimeUI, 150);
+                            setStatus(`YouTube video ${videoId} ready! Pause on any frame and click Download Frame (Max Quality).`);
+                        },
+                        onStateChange: (ev) => {
+                            if (ev.data === YT.PlayerState.PLAYING) {
+                                playBtn.innerHTML = '&#10074;&#10074;';
+                                const data = ev.target.getVideoData ? ev.target.getVideoData() : null;
+                                if (data && data.title) watchTitle.textContent = data.title;
+                            } else {
+                                playBtn.innerHTML = '&#9654;';
+                            }
+                            updateTimeUI();
+                        },
+                        onError: () => {
+                            setStatus('YouTube could not embed this video (the uploader may have disabled embedding). You can still use Capture Browser Tab or the CLI command.', true);
+                        },
+                    },
+                });
+            } catch (err) {
+                setStatus(err.message || 'Could not load YouTube player.', true);
+            }
+        }
+
+        // ========== REGION-CROPPED LIVE CAPTURE FOR YOUTUBE ONLINE ==========
+        async function ensureLiveCaptureStream(forceFreshTab = false) {
+            if (!forceFreshTab && captureStream && captureStream.active && captureVideoEl && captureVideoEl.videoWidth > 0) {
+                return;
+            }
+            stopLiveCapture();
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+                throw new Error('Screen/tab capture is not supported in this browser.');
+            }
+
+            const opts = {
+                video: {
+                    displaySurface: 'browser',
+                    cursor: 'never',
+                },
+                audio: false,
+                preferCurrentTab: !forceFreshTab,
+            };
+
+            const stream = await navigator.mediaDevices.getDisplayMedia(opts);
+            const track = stream.getVideoTracks()[0];
+            captureIsCropped = false;
+
+            // Auto-crop strictly to the 2009 video player viewport when capturing this tab
+            if (!forceFreshTab && track && 'CropTarget' in window && typeof CropTarget.fromElement === 'function' && typeof track.cropTo === 'function') {
+                try {
+                    const cropTarget = await CropTarget.fromElement(playerViewport);
+                    await track.cropTo(cropTarget);
+                    captureIsCropped = true;
+                } catch {
+                    // User may have picked a different tab/window; fall back to full shared surface
+                    captureIsCropped = false;
+                }
+            }
+
+            const capVid = document.createElement('video');
+            capVid.srcObject = stream;
+            capVid.muted = true;
+            await capVid.play();
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+            track.addEventListener('ended', () => {
+                stopLiveCapture();
+            });
+
+            captureStream = stream;
+            captureVideoEl = capVid;
+            liveCapturePill.classList.add('active');
+        }
+
+        // ========== FRAME EXTRACTION CORE ==========
+        async function grabFrameBlob(mime = 'image/png', forceExternalTab = false) {
+            const quality = mime === 'image/png' ? undefined : 1.0;
+            const ext = getExtension(mime);
+
+            if (!forceExternalTab && mode === 'video') {
+                if (!videoEl.videoWidth || !videoEl.videoHeight) {
+                    throw new Error('No video loaded.');
+                }
+                canvas.width = videoEl.videoWidth;
+                canvas.height = videoEl.videoHeight;
+                try {
+                    ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+                } catch {
+                    throw new Error('Canvas tainted by CORS. Try reloading the URL so it routes through the online CORS proxy.');
+                }
+            } else if (!forceExternalTab && mode === 'youtube') {
+                await ensureLiveCaptureStream(false);
+                const w = captureVideoEl.videoWidth;
+                const h = captureVideoEl.videoHeight;
+                if (!w || !h) throw new Error('Captured stream has no frames yet.');
+                canvas.width = w;
+                canvas.height = h;
+                ctx.drawImage(captureVideoEl, 0, 0, w, h);
+                metaRes.textContent = `${w} × ${h} (${resTag(w, h)})${captureIsCropped ? ' · Player Crop' : ''}`;
+            } else {
+                await ensureLiveCaptureStream(true);
+                const w = captureVideoEl.videoWidth;
+                const h = captureVideoEl.videoHeight;
+                if (!w || !h) throw new Error('Captured stream has no frames.');
+                canvas.width = w;
+                canvas.height = h;
+                ctx.drawImage(captureVideoEl, 0, 0, w, h);
+            }
+
+            const blob = await new Promise((resolve, reject) => {
+                canvas.toBlob(b => (b ? resolve(b) : reject(new Error('Failed to encode frame.'))), mime, quality);
+            });
+
+            const cur = getCurrentTime();
+            const safeTime = formatTime(cur).replace(/[:.]/g, '-');
+            const prefix = forceExternalTab ? 'tab_frame' : baseName;
+            return {
+                blob,
+                filename: `${prefix}_${safeTime}_${canvas.width}x${canvas.height}.${ext}`,
+                width: canvas.width,
+                height: canvas.height,
+                timeLabel: forceExternalTab ? 'Tab Capture' : formatTime(cur),
+            };
+        }
+
+        async function downloadCurrentFrame(forceExternalTab = false) {
+            const mime = formatSelect.value;
+            try {
+                const { blob, filename, width, height, timeLabel } = await grabFrameBlob(mime, forceExternalTab);
+                const url = URL.createObjectURL(blob);
+                triggerDownload(url, filename);
+                if (forceExternalTab) {
+                    capturedFrames.unshift({
+                        url,
+                        filename,
+                        timeLabel,
+                        res: `${width}×${height}`,
+                        sizeText: formatBytes(blob.size),
+                    });
+                    renderTray();
+                } else {
+                    setTimeout(() => URL.revokeObjectURL(url), 4000);
+                }
+                setStatus(`Downloaded ${filename} (${width} × ${height}, ${formatBytes(blob.size)})`);
+            } catch (err) {
+                if (err && err.name === 'NotAllowedError') {
+                    setStatus('Frame capture permission was cancelled.');
+                } else {
+                    setStatus(err.message || 'Frame capture failed.', true);
+                }
+            }
+        }
+
+        async function saveToTray() {
+            const mime = formatSelect.value;
+            try {
+                const { blob, filename, width, height, timeLabel } = await grabFrameBlob(mime, false);
+                const url = URL.createObjectURL(blob);
+                capturedFrames.unshift({
+                    url,
+                    filename,
+                    timeLabel,
+                    res: `${width}×${height}`,
+                    sizeText: formatBytes(blob.size),
+                });
+                renderTray();
+                setStatus(`Saved frame at ${timeLabel} (${width} × ${height}) to tray.`);
+            } catch (err) {
+                if (err && err.name === 'NotAllowedError') {
+                    setStatus('Frame capture permission was cancelled.');
+                } else {
+                    setStatus(err.message || 'Failed to save frame.', true);
+                }
+            }
+        }
+
+        async function copyCurrentFrame() {
+            try {
+                if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+                    throw new Error('Clipboard image copy is not supported in this browser.');
+                }
+                const { blob, width, height } = await grabFrameBlob('image/png', false);
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                setStatus(`Copied lossless PNG (${width} × ${height}, ${formatBytes(blob.size)}) to clipboard!`);
+            } catch (err) {
+                if (err && err.name === 'NotAllowedError') {
+                    setStatus('Frame capture permission was cancelled.');
+                } else {
+                    setStatus(err.message || 'Copy failed.', true);
+                }
+            }
+        }
+
+        function renderTray() {
+            trayCount.textContent = capturedFrames.length;
+            trayPanel.classList.toggle('active', capturedFrames.length > 0);
+            trayGrid.innerHTML = '';
+            capturedFrames.forEach((frame, idx) => {
+                const card = document.createElement('div');
+                card.className = 'tray-card';
+                card.innerHTML = `
+                    <img src="${frame.url}" alt="${frame.filename}">
+                    <div class="tray-meta">
+                        <span>${frame.timeLabel}</span>
+                        <span>${frame.res} · ${frame.sizeText}</span>
+                    </div>
+                    <div class="tray-actions">
+                        <button type="button" class="yt-btn yt-btn-sm" data-dl="${idx}">Download</button>
+                        <button type="button" class="yt-btn yt-btn-sm" data-rm="${idx}">Remove</button>
+                    </div>
+                `;
+                card.querySelector('[data-dl]').addEventListener('click', () => triggerDownload(frame.url, frame.filename));
+                card.querySelector('[data-rm]').addEventListener('click', () => {
+                    URL.revokeObjectURL(frame.url);
+                    capturedFrames.splice(idx, 1);
+                    renderTray();
+                });
+                trayGrid.appendChild(card);
+            });
+        }
+
+        // ========== PLAYBACK CONTROLS ==========
+        function seekTo(sec) {
+            const dur = getDuration();
+            const target = Math.max(0, dur > 0 ? Math.min(dur, sec) : sec);
+            if (mode === 'video') {
+                videoEl.pause();
+                videoEl.currentTime = target;
+            } else if (mode === 'youtube' && ytPlayer) {
+                ytPlayer.pauseVideo();
+                ytPlayer.seekTo(target, true);
+            }
+            updateTimeUI();
+        }
+
+        function seekBy(delta) {
+            seekTo(getCurrentTime() + delta);
+        }
+
+        function stepFrame(dir) {
+            const fps = parseFloat(fpsSelect.value) || 30;
+            seekBy(dir * (1 / fps));
+        }
+
+        function togglePlay() {
+            if (mode === 'video') {
+                if (videoEl.paused) videoEl.play();
+                else videoEl.pause();
+            } else if (mode === 'youtube' && ytPlayer) {
+                const st = ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+                if (st === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+                else ytPlayer.playVideo();
+            }
+        }
+
+        // ========== EVENT WIRING ==========
+        urlForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const raw = urlInput.value.trim();
+            if (!raw) {
+                setStatus('Paste a YouTube link or direct .mp4 / .webm URL first.', true);
+                return;
+            }
+            const ytId = extractYouTubeId(raw);
+            if (ytId) {
+                loadYouTubeVideo(ytId, raw);
+                return;
+            }
+            currentRemoteOriginalUrl = raw;
+            triedProxyFallback = false;
+            const guessName = raw.split('/').pop().split('?')[0] || 'remote_video';
+            loadHtml5Video(raw, guessName, true, false);
+        });
+
+        browseFileBtn.addEventListener('click', () => fileInput.click());
+        tabLocal.addEventListener('click', () => fileInput.click());
+        tabCapture.addEventListener('click', () => downloadCurrentFrame(true));
+        playerEmpty.addEventListener('click', () => fileInput.click());
+        playerEmpty.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fileInput.click();
+            }
+        });
+        fileInput.addEventListener('change', (e) => handleLocalFile(e.target.files[0]));
+
+        playerViewport.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            playerEmpty.classList.add('dragover');
+        });
+        playerViewport.addEventListener('dragleave', () => playerEmpty.classList.remove('dragover'));
+        playerViewport.addEventListener('drop', (e) => {
+            e.preventDefault();
+            playerEmpty.classList.remove('dragover');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleLocalFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        scrubber.addEventListener('input', () => {
+            const val = parseFloat(scrubber.value);
+            if (mode === 'video') videoEl.currentTime = val;
+            else if (mode === 'youtube' && ytPlayer) ytPlayer.seekTo(val, true);
+            updateTimeUI();
+        });
+
+        playBtn.addEventListener('click', togglePlay);
+        firstBtn.addEventListener('click', () => seekTo(0));
+        lastBtn.addEventListener('click', () => seekTo(Math.max(0, getDuration() - 0.04)));
+        back5Btn.addEventListener('click', () => seekBy(-5));
+        back1Btn.addEventListener('click', () => seekBy(-1));
+        prevFrameBtn.addEventListener('click', () => stepFrame(-1));
+        nextFrameBtn.addEventListener('click', () => stepFrame(1));
+        fwd1Btn.addEventListener('click', () => seekBy(1));
+        fwd5Btn.addEventListener('click', () => seekBy(5));
+
+        jumpBtn.addEventListener('click', () => {
+            const sec = parseTimeInput(jumpInput.value);
+            if (sec === null) {
+                setStatus('Invalid time format. Try 12.5 or 01:23.450', true);
+                return;
+            }
+            seekTo(sec);
+        });
+
+        downloadBtn.addEventListener('click', () => downloadCurrentFrame(false));
+        trayBtn.addEventListener('click', saveToTray);
+        copyBtn.addEventListener('click', copyCurrentFrame);
+
+        copyCliBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(ytCliOutput.textContent);
+                setStatus('Copied yt-dlp + ffmpeg native-frame command to clipboard!');
+            } catch {
+                setStatus('Could not copy automatically — select the command and copy manually.', true);
+            }
+        });
+
+        downloadAllBtn.addEventListener('click', () => {
+            capturedFrames.forEach((f, i) => {
+                setTimeout(() => triggerDownload(f.url, f.filename), i * 250);
+            });
+        });
+
+        clearTrayBtn.addEventListener('click', () => {
+            capturedFrames.forEach(f => URL.revokeObjectURL(f.url));
+            capturedFrames.length = 0;
+            renderTray();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (mode === 'idle') return;
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+
+            if (e.code === 'Space') {
+                e.preventDefault();
+                togglePlay();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (e.shiftKey) seekBy(-1);
+                else stepFrame(-1);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                if (e.shiftKey) seekBy(1);
+                else stepFrame(1);
+            } else if (e.key.toLowerCase() === 'd') {
+                e.preventDefault();
+                downloadCurrentFrame(false);
+            } else if (e.key.toLowerCase() === 's') {
+                e.preventDefault();
+                saveToTray();
+            }
+        });
+    </script>
+</body>
+</html>

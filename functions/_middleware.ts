@@ -15,7 +15,29 @@ export const onRequest = async (context: {
 }): Promise<Response> => {
   const url = new URL(context.request.url);
   const prefix = HOST_PREFIX[url.hostname.toLowerCase()];
-  if (!prefix) return context.next();
+  if (!prefix) {
+    // Normalize case, en-dash, and earlier alias routes for the new pages
+    let decoded = url.pathname;
+    try {
+      decoded = decodeURIComponent(url.pathname);
+    } catch {}
+    const normalized = decoded.replace(/[\u2013\u2014]/g, '-').replace(/\/+$/, '');
+    const lower = normalized.toLowerCase();
+
+    if (
+      (lower === '/ai-voice-crypto-prices' && normalized !== '/AI-voice-crypto-prices') ||
+      lower === '/ai/voices/crypto/prices' ||
+      lower === '/ai/voices/crypto-prices'
+    ) {
+      return Response.redirect(new URL('/AI-voice-crypto-prices' + url.search, url.origin).toString(), 302);
+    }
+
+    if (lower === '/yt-frame-downaloder' || lower === '/frame') {
+      return Response.redirect(new URL('/yt-frame-downloader' + url.search, url.origin).toString(), 302);
+    }
+
+    return context.next();
+  }
 
   const pathname = url.pathname;
   // Leave Cloudflare's own endpoints and shared root files alone.

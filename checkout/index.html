@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/black.ico" rel="icon" type="image/x-icon">
+    <title>Checkout — ruletz</title>
+    <style>
+        :root {
+            --left-bg: #f7f8fa;
+            --right-bg: #ffffff;
+            --text: #1a1f36;
+            --muted: #697386;
+            --border: #e3e8ee;
+            --accent: #0a2540;
+            --accent-hover: #1d3b5c;
+            --free: #0e7c47;
+            --err: #c92a2a;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: var(--right-bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: minmax(320px, 46%) 1fr;
+            min-height: 100vh;
+        }
+
+        .summary-pane {
+            background: var(--left-bg);
+            border-right: 1px solid var(--border);
+            padding: 44px 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .summary-inner {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .back-link:hover { color: var(--text); }
+
+        .merchant-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .merchant-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: #000000;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .merchant-name {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .hero-total {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 4px 0 24px;
+            color: var(--text);
+        }
+
+        .item-card {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding: 14px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .item-card img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #000000;
+            flex-shrink: 0;
+        }
+
+        .item-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .item-sub {
+            color: var(--muted);
+            font-size: 12.5px;
+        }
+
+        .qty-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2px 8px;
+            background: var(--left-bg);
+        }
+
+        .qty-btn {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 11px;
+            padding: 3px 5px;
+            border-radius: 4px;
+        }
+
+        .qty-btn:hover { background: var(--border); }
+
+        .totals-list {
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 13.5px;
+        }
+
+        .totals-row strong { color: var(--text); }
+
+        .totals-row.grand {
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            margin-top: 4px;
+            font-size: 15px;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .free-tag {
+            color: var(--free);
+            font-weight: 700;
+        }
+
+        .ship-note {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .form-pane {
+            padding: 44px 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .form-inner {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0 0 14px;
+            color: var(--text);
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field.full { grid-column: 1 / -1; }
+
+        .field label {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .field input,
+        .field select {
+            height: 40px;
+            padding: 0 11px;
+            border: 1px solid #d5dbe1;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text);
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+        }
+
+        .provider-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .provider-btn {
+            padding: 10px 12px;
+            border: 1px solid #d5dbe1;
+            border-radius: 6px;
+            background: #ffffff;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .provider-btn:hover { border-color: var(--accent); }
+
+        .provider-btn.selected {
+            border-color: var(--accent);
+            background: #f0f4f8;
+            box-shadow: inset 0 0 0 1px var(--accent);
+        }
+
+        .provider-sub {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .pay-btn {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .pay-btn:hover:not(:disabled) { background: var(--accent-hover); }
+
+        .status-msg {
+            margin-top: 12px;
+            font-size: 13px;
+            min-height: 18px;
+            color: var(--free);
+        }
+
+        .status-msg.error { color: var(--err); }
+
+        .security-foot {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 820px) {
+            .split { grid-template-columns: 1fr; }
+            .summary-pane, .form-pane {
+                padding: 28px 20px;
+                align-items: center;
+                border-right: none;
+            }
+            .summary-pane { border-bottom: 1px solid var(--border); }
+        }
+    </style>
+</head>
+<body>
+    <div class="split">
+        <section class="summary-pane">
+            <div class="summary-inner">
+                <a href="/shop" class="back-link">&larr; Back to shop</a>
+
+                <div class="merchant-row">
+                    <div class="merchant-badge">R</div>
+                    <span class="merchant-name">ruletz</span>
+                </div>
+
+                <div class="hero-total" id="heroTotal">€0.00</div>
+
+                <div class="item-card">
+                    <img id="itemImg" src="" alt="">
+                    <div>
+                        <div class="item-title" id="itemTitle">Loading item...</div>
+                        <div class="item-sub" id="itemUnitPrice">€0.00 / unit</div>
+                        <div class="qty-bar">
+                            <span style="font-size:12px;color:var(--muted);">Qty</span>
+                            <strong id="qtyVal">1</strong>
+                            <button type="button" class="qty-btn" id="qtyUp" aria-label="Increase quantity">&#9650;</button>
+                            <button type="button" class="qty-btn" id="qtyDown" aria-label="Decrease quantity">&#9660;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="totals-list">
+                    <div class="totals-row">
+                        <span>Subtotal</span>
+                        <strong id="sumSubtotal">€0.00</strong>
+                    </div>
+                    <div class="totals-row">
+                        <span>Shipping</span>
+                        <span id="sumShipping">Enter city / postal</span>
+                    </div>
+                    <div class="ship-note" id="shipNote">Enter your delivery city or postal code to calculate shipping.</div>
+                    <div class="totals-row grand">
+                        <span>Total due</span>
+                        <span id="sumTotal">€0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-pane">
+            <div class="form-inner">
+                <form id="checkoutForm" novalidate>
+                    <h2 class="section-title">Delivery details</h2>
+                    <div class="field-grid">
+                        <div class="field full">
+                            <label for="shipEmail">Email</label>
+                            <input type="email" id="shipEmail" placeholder="you@example.com" required>
+                        </div>
+                        <div class="field full">
+                            <label for="shipName">Full name</label>
+                            <input type="text" id="shipName" placeholder="Your full name" required>
+                        </div>
+                        <div class="field full">
+                            <label for="shipAddress">Delivery address</label>
+                            <input type="text" id="shipAddress" placeholder="Street, number, floor" required>
+                        </div>
+                        <div class="field">
+                            <label for="shipCity">City / Locality</label>
+                            <input type="text" id="shipCity" placeholder="City / locality" required>
+                        </div>
+                        <div class="field">
+                            <label for="shipPostal">Postal code</label>
+                            <input type="text" id="shipPostal" placeholder="0000-000" required>
+                        </div>
+                        <div class="field">
+                            <label for="shipCountry">Country</label>
+                            <select id="shipCountry">
+                                <option value="PT" selected>Portugal</option>
+                                <option value="ES">Spain</option>
+                                <option value="FR">France</option>
+                                <option value="DE">Germany</option>
+                                <option value="IT">Italy</option>
+                                <option value="NL">Netherlands</option>
+                                <option value="BE">Belgium</option>
+                                <option value="GB">United Kingdom</option>
+                                <option value="US">United States</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="shipPhone">Phone (optional / MB WAY)</label>
+                            <input type="tel" id="shipPhone" placeholder="+351 9xx xxx xxx">
+                        </div>
+                    </div>
+
+                    <h2 class="section-title">Payment method</h2>
+                    <div class="provider-grid">
+                        <button type="button" class="provider-btn selected" data-provider="stripe">
+                            Card / Stripe
+                            <span class="provider-sub">Temporarily unavailable</span>
+                        </button>
+                        <button type="button" class="provider-btn" data-provider="mbway">
+                            MB WAY
+                            <span class="provider-sub">0% fee · PT phone</span>
+                        </button>
+                        <button type="button" class="provider-btn" data-provider="paypal">
+                            PayPal
+                            <span class="provider-sub">External PayPal link</span>
+                        </button>
+                        <button type="button" class="provider-btn" data-provider="crypto">
+                            Crypto
+                            <span class="provider-sub">0% platform fee</span>
+                        </button>
+                    </div>
+
+                    <button type="submit" class="pay-btn" id="payBtn">Continue to Stripe Checkout</button>
+                    <div class="status-msg" id="statusMsg"></div>
+
+                    <div class="security-foot">
+                        No card numbers are ever collected on this site and no raw delivery addresses are sent over plaintext email.
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        'use strict';
+
+        const CATALOG = {
+            'olx-660241906': {
+                id: 'olx-660241906',
+                title: 'Razer Blade 15 Laptop',
+                price: 1200.00,
+                qtyType: 'unit',
+                weightKg: 2.2,
+                photo: 'https://ireland.apollo.olxcdn.com:443/v1/files/6eno4xcv7kdl-PT/image;s=1000x1000',
+            },
+            'olx-670292231': {
+                id: 'olx-670292231',
+                title: 'Sony NEX 5-T Camera',
+                price: 200.00,
+                qtyType: 'unit',
+                weightKg: 0.7,
+                photo: 'https://ireland.apollo.olxcdn.com:443/v1/files/s45w63tuprhm1-PT/image;s=1000x1000',
+            },
+            'olx-658713969': {
+                id: 'olx-658713969',
+                title: 'Caixa externa M.2 + Disco SSD SATA (111gb)',
+                price: 35.00,
+                qtyType: 'unit',
+                weightKg: 0.3,
+                photo: 'https://ireland.apollo.olxcdn.com:443/v1/files/mad2clz904i13-PT/image;s=1000x1000',
+            },
+            'olx-676087770': {
+                id: 'olx-676087770',
+                title: 'Colher de Madeira pequena (Selada)',
+                price: 2.00,
+                qtyType: 'unit',
+                weightKg: 0.1,
+                photo: 'https://ireland.apollo.olxcdn.com:443/v1/files/8vala6kvkgb93-PT/image;s=1000x1000',
+            },
+        };
+
+        const qs = new URLSearchParams(window.location.search);
+        const product = CATALOG[qs.get('item')] || Object.values(CATALOG)[0];
+        let qty = Math.max(1, Math.min(20, parseInt(qs.get('qty'), 10) || 1));
+        let selectedProvider = 'stripe';
+
+        const heroTotal = document.getElementById('heroTotal');
+        const itemImg = document.getElementById('itemImg');
+        const itemTitle = document.getElementById('itemTitle');
+        const itemUnitPrice = document.getElementById('itemUnitPrice');
+        const qtyVal = document.getElementById('qtyVal');
+        const sumSubtotal = document.getElementById('sumSubtotal');
+        const sumShipping = document.getElementById('sumShipping');
+        const shipNote = document.getElementById('shipNote');
+        const sumTotal = document.getElementById('sumTotal');
+
+        const shipEmail = document.getElementById('shipEmail');
+        const shipName = document.getElementById('shipName');
+        const shipAddress = document.getElementById('shipAddress');
+        const shipCity = document.getElementById('shipCity');
+        const shipPostal = document.getElementById('shipPostal');
+        const shipCountry = document.getElementById('shipCountry');
+        const payBtn = document.getElementById('payBtn');
+        const statusMsg = document.getElementById('statusMsg');
+
+        itemImg.src = product.photo;
+        itemImg.alt = product.title;
+        itemTitle.textContent = product.title;
+        itemUnitPrice.textContent = `€${product.price.toFixed(2)} / ${product.qtyType}`;
+
+        function formatEur(v) { return `€${v.toFixed(2)}`; }
+        function normalizeText(str) {
+            return (str || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function estimateShipping(cityRaw, postalRaw, country, weightKg) {
+            const city = normalizeText(cityRaw);
+            const postal = (postalRaw || '').replace(/\s+/g, '');
+            const cp4Match = postal.match(/^(\d{4})/);
+            const cp4 = cp4Match ? parseInt(cp4Match[1], 10) : null;
+
+            const isFreeCity = /\bmassama\b/.test(city) || /\bqueluz\b/.test(city) || /\bcacem\b/.test(city);
+            const isFreePostal = country === 'PT' && (cp4 === 2745 || cp4 === 2735 || cp4 === 2749);
+            if (country === 'PT' && (isFreeCity || isFreePostal)) {
+                return { cost: 0, isFree: true, reason: 'Free local delivery.' };
+            }
+
+            const extraKg = Math.ceil(Math.max(0, weightKg - 2));
+            if (country !== 'PT') {
+                if (country === 'ES') return { cost: 7.90 + extraKg * 1.5, isFree: false, reason: 'Iberian tracked shipping.' };
+                if (['FR', 'DE', 'IT', 'NL', 'BE'].includes(country)) return { cost: 12.90 + extraKg * 1.5, isFree: false, reason: 'EU tracked shipping.' };
+                return { cost: 16.90 + extraKg * 2.5, isFree: false, reason: 'International tracked shipping.' };
+            }
+            if (cp4 !== null && cp4 >= 9000 && cp4 <= 9999) {
+                return { cost: 9.90 + extraKg * 1.5, isFree: false, reason: 'Portugal Islands (Madeira / Açores).' };
+            }
+            const lisbon = ['lisboa', 'sintra', 'amadora', 'oeiras', 'cascais', 'loures', 'odivelas', 'almada', 'seixal', 'barreiro'];
+            if (lisbon.some(k => city.includes(k)) || (cp4 !== null && ((cp4 >= 1000 && cp4 <= 1999) || (cp4 >= 2600 && cp4 <= 2899)))) {
+                return { cost: 3.90 + extraKg * 0.5, isFree: false, reason: 'Greater Lisbon tracked shipping.' };
+            }
+            if (city || cp4 !== null) {
+                return { cost: 5.50 + extraKg * 1.0, isFree: false, reason: 'Portugal Continental tracked shipping.' };
+            }
+            return { cost: null, isFree: false, reason: 'Enter your delivery city or postal code to calculate shipping.' };
+        }
+
+        function setStatus(msg, isError = false) {
+            statusMsg.textContent = msg;
+            statusMsg.classList.toggle('error', isError);
+        }
+
+        function updateTotals() {
+            qtyVal.textContent = qty;
+            const subtotal = product.price * qty;
+            const shipping = estimateShipping(shipCity.value, shipPostal.value, shipCountry.value, product.weightKg * qty);
+            sumSubtotal.textContent = formatEur(subtotal);
+            shipNote.textContent = shipping.reason;
+
+            if (shipping.cost === null) {
+                sumShipping.textContent = 'Enter city / postal';
+                sumShipping.className = '';
+                sumTotal.textContent = formatEur(subtotal);
+                heroTotal.textContent = formatEur(subtotal);
+                return { subtotal, shippingCost: 0, total: subtotal, shipping };
+            }
+
+            if (shipping.isFree) {
+                sumShipping.textContent = 'FREE (€0.00)';
+                sumShipping.className = 'free-tag';
+            } else {
+                sumShipping.textContent = formatEur(shipping.cost);
+                sumShipping.className = '';
+            }
+            const total = subtotal + shipping.cost;
+            sumTotal.textContent = formatEur(total);
+            heroTotal.textContent = formatEur(total);
+            return { subtotal, shippingCost: shipping.cost, total, shipping };
+        }
+
+        document.getElementById('qtyUp').addEventListener('click', () => { qty = Math.min(20, qty + 1); updateTotals(); });
+        document.getElementById('qtyDown').addEventListener('click', () => { qty = Math.max(1, qty - 1); updateTotals(); });
+        [shipCity, shipPostal, shipCountry].forEach(el => {
+            el.addEventListener('input', updateTotals);
+            el.addEventListener('change', updateTotals);
+        });
+
+        const btnLabels = {
+            stripe: 'Continue to Stripe Checkout',
+            mbway: 'Confirm MB WAY Order',
+            paypal: 'Continue to PayPal',
+            crypto: 'Continue to Crypto Payment',
+        };
+
+        document.querySelectorAll('.provider-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.provider-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedProvider = btn.dataset.provider;
+                payBtn.textContent = btnLabels[selectedProvider];
+                setStatus('');
+            });
+        });
+
+        document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (selectedProvider === 'stripe') {
+                window.location.href = `/checkout/unavailable?item=${encodeURIComponent(product.id)}&qty=${encodeURIComponent(qty)}`;
+                return;
+            }
+
+            if (!shipEmail.value.trim() || !shipName.value.trim() || !shipAddress.value.trim() || !shipCity.value.trim() || !shipPostal.value.trim()) {
+                setStatus('Please complete all required delivery fields.', true);
+                return;
+            }
+
+            const { total } = updateTotals();
+
+            if (selectedProvider === 'paypal') {
+                window.open(`https://paypal.me/ruletz/${total.toFixed(2)}EUR`, '_blank', 'noopener,noreferrer');
+                setStatus(`Opened external PayPal checkout for ${formatEur(total)}.`);
+            } else if (selectedProvider === 'crypto') {
+                window.location.href = `/crypto?amount=${encodeURIComponent(total.toFixed(2))}`;
+            } else if (selectedProvider === 'mbway') {
+                const ref = 'ORD-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+                setStatus(`Order ${ref} ready (${formatEur(total)}) — 0% fee via MB WAY.`);
+            }
+        });
+
+        updateTotals();
+    </script>
+</body>
+</html>
