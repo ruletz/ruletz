@@ -19,6 +19,8 @@ interface OrderInput {
   shippingLabel?: string;
   total?: number;
   provider?: string;
+  subject?: string;
+  message?: string;
   name?: string;
   email?: string;
   phone?: string;
@@ -62,6 +64,8 @@ export const onRequestPost = async (context: {
     shippingLabel: order.shippingLabel || '',
     total: Number(order.total || 0),
     provider: (order.provider || '').toUpperCase(),
+    subject: (order.subject || '').slice(0, 200),
+    message: (order.message || '').slice(0, 2000),
     customer: {
       name: order.name.trim(),
       email: order.email.trim(),
