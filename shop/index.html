@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-3347967694449901">
+    <link href="/black.ico" rel="icon" type="image/x-icon">
+    <title>ruletz — shop</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --muted-color: #9a9a9a;
+            --frame-rest: rgba(255, 255, 255, 0.28);
+            --frame-hover: #ffffff;
+            --border-dashed: 2px dashed #ffffff;
+            --free-color: #4ade80;
+            --error-color: #f87171;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 28px 20px 64px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .top-rule {
+            width: 100%;
+            max-width: 1000px;
+            border: none;
+            border-top: var(--border-dashed);
+            margin: 0 0 28px;
+        }
+
+        .section {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: var(--border-dashed);
+            padding-bottom: 10px;
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .section-heading span {
+            font-size: 0.8rem;
+            color: var(--muted-color);
+            letter-spacing: 0.06em;
+        }
+
+        .divider {
+            width: 100%;
+            max-width: 1000px;
+            height: 0;
+            border: none;
+            margin: 64px 0 44px;
+        }
+
+        /* 2 big columns inside 1000px */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            outline: none;
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border: 2px solid var(--frame-rest);
+            background-color: #070707;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .card:hover .photo-frame,
+        .card:focus-visible .photo-frame {
+            border-color: var(--frame-hover);
+            box-shadow: 0 0 0 1px #ffffff;
+        }
+
+        .card:hover .photo-frame img { transform: scale(1.025); }
+        .card:active .photo-frame { transform: scale(0.99); }
+
+        .card-line1 {
+            margin-top: 14px;
+            font-size: 1.12rem;
+            font-weight: bold;
+            letter-spacing: 0.02em;
+            line-height: 1.25;
+        }
+
+        .card-line2 {
+            margin-top: 5px;
+            font-size: 0.96rem;
+            color: var(--muted-color);
+            line-height: 1.3;
+        }
+
+        .card-line2 .price {
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .qty-controls {
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 4px 10px;
+            background: #050505;
+        }
+
+        .card:hover .qty-controls { border-color: rgba(255, 255, 255, 0.65); }
+
+        .qty-arrows {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .qty-arrow {
+            background: transparent;
+            border: none;
+            color: var(--muted-color);
+            font-size: 10px;
+            line-height: 1;
+            padding: 2px 5px;
+            cursor: pointer;
+            transition: color 0.15s ease, background-color 0.15s ease;
+            user-select: none;
+        }
+
+        .qty-arrow:hover {
+            color: #000000;
+            background-color: #ffffff;
+        }
+
+        .qty-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.96rem;
+            min-width: 24px;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .qty-unit-mini {
+            font-size: 0.8rem;
+            color: var(--muted-color);
+        }
+
+        .affiliate-tag {
+            margin-top: 8px;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted-color);
+        }
+
+        .card:hover .affiliate-tag { color: var(--text-color); }
+
+        .disclosure {
+            margin-top: 24px;
+            font-size: 0.76rem;
+            color: var(--muted-color);
+            text-align: center;
+            opacity: 0.75;
+        }
+
+        .back-links {
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 52px;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            font-size: 0.85rem;
+        }
+
+        .back-links a {
+            color: var(--muted-color);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+            padding-bottom: 2px;
+        }
+
+        .back-links a:hover {
+            color: #ffffff;
+            border-bottom-color: #ffffff;
+        }
+
+        /* ========== VERTICAL ORDER MESSAGE POP-OUT ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: #060606;
+            border: var(--border-dashed);
+            width: 100%;
+            max-width: 560px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 24px;
+            position: relative;
+        }
+
+        .modal-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            gap: 10px;
+        }
+
+        .modal-kicker {
+            font-size: 0.76rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted-color);
+        }
+
+        .modal-top-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: #000000;
+            color: var(--muted-color);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 4px 8px;
+            font-size: 0.72rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            font-size: 1rem;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .modal-product {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+        }
+
+        .modal-product img {
+            width: 66px;
+            height: 66px;
+            object-fit: cover;
+            border: 1px solid #ffffff;
+            flex-shrink: 0;
+        }
+
+        .modal-product h3 {
+            margin: 0 0 4px;
+            font-size: 1.08rem;
+        }
+
+        .modal-product p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--muted-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 12px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-field.full { grid-column: 1 / -1; }
+
+        .form-field label {
+            font-size: 0.73rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted-color);
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 8px 10px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .form-field textarea {
+            resize: vertical;
+            min-height: 112px;
+            line-height: 1.45;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.8rem;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus { border-color: #ffffff; }
+
+        .modal-qty-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-qty-row input {
+            width: 74px;
+            text-align: center;
+        }
+
+        .modal-qty-row .qty-arrows {
+            flex-direction: row;
+            gap: 4px;
+        }
+
+        .modal-qty-row .qty-arrow {
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 9px;
+            color: #ffffff;
+        }
+
+        .shipping-box {
+            margin-top: 14px;
+            border: 1px dashed rgba(255, 255, 255, 0.4);
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .shipping-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .shipping-row.total {
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding-top: 7px;
+            margin-top: 2px;
+            font-size: 1.02rem;
+            font-weight: bold;
+        }
+
+        .free-badge {
+            color: var(--free-color);
+            font-weight: bold;
+        }
+
+        .shipping-reason {
+            font-size: 0.76rem;
+            color: var(--muted-color);
+        }
+
+        .checkout-status {
+            margin-top: 12px;
+            font-size: 0.84rem;
+            min-height: 18px;
+            color: var(--free-color);
+            line-height: 1.4;
+        }
+
+        .checkout-status.error { color: var(--error-color); }
+
+        .modal-actions {
+            margin-top: 14px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #ffffff;
+            color: #000000;
+            border: 2px solid #ffffff;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.15s ease;
+        }
+
+        .btn-primary:hover:not(:disabled) { opacity: 0.88; }
+        .btn-primary:disabled { opacity: 0.5; cursor: wait; }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 2px dashed rgba(255, 255, 255, 0.5);
+            padding: 12px 14px;
+            font-size: 0.86rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover { border-color: #ffffff; }
+
+        @media (max-width: 720px) {
+            .grid { grid-template-columns: 1fr; gap: 28px; }
+        }
+
+        @media (max-width: 520px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <hr class="top-rule">
+
+    <main class="section">
+        <div class="grid" id="shopGrid"></div>
+    </main>
+
+    <hr class="divider">
+
+    <section class="section">
+        <div class="section-heading">
+            <h2>Affiliate Picks</h2>
+            <span>External partner links</span>
+        </div>
+        <div class="grid" id="affiliateGrid"></div>
+        <div class="disclosure">
+            Some links in Affiliate Picks are affiliate links — buying through them may earn a small commission at no extra cost to you.
+        </div>
+    </section>
+
+    <nav class="back-links">
+        <a href="/">← Home</a>
+        <a href="/crypto">Crypto Wallets</a>
+        <a href="/AI-voice-crypto-prices">Crypto Prices</a>
+        <a href="/yt-frame-downloader">Video Frame Tool</a>
+    </nav>
+
+    <!-- Vertical Order Message Pop-Out -->
+    <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <div class="modal-top-bar">
+                <span class="modal-kicker" id="kickerText">Contact / Order Message</span>
+                <div class="modal-top-right">
+                    <button type="button" class="lang-btn" data-lang="pt">PT</button>
+                    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                    <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+                </div>
+            </div>
+
+            <div class="modal-product">
+                <img id="modalImg" src="" alt="">
+                <div>
+                    <h3 id="modalTitle">Product</h3>
+                    <p id="modalUnitPrice">€0.00 / unit</p>
+                </div>
+            </div>
+
+            <form id="checkoutForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-field full">
+                        <label for="shipQty" data-i18n="qty">Quantity</label>
+                        <div class="modal-qty-row">
+                            <input type="number" id="shipQty" min="1" max="20" step="1" value="1" required>
+                            <div class="qty-arrows">
+                                <button type="button" class="qty-arrow" id="modalQtyUp" aria-label="Increase quantity">&#9650;</button>
+                                <button type="button" class="qty-arrow" id="modalQtyDown" aria-label="Decrease quantity">&#9660;</button>
+                            </div>
+                            <span class="qty-unit-mini" id="modalQtyType">unit</span>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="shipName" data-i18n="name">Full Name *</label>
+                        <input type="text" id="shipName" placeholder="Your name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="shipEmail">Email *</label>
+                        <input type="email" id="shipEmail" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="shipPhone" data-i18n="phone">Phone / MB WAY</label>
+                        <input type="tel" id="shipPhone" placeholder="+351 9xx xxx xxx">
+                    </div>
+                    <div class="form-field">
+                        <label for="payMethod" data-i18n="payPref">Preferred Payment</label>
+                        <select id="payMethod">
+                            <option value="MB WAY" selected>MB WAY (0% fee)</option>
+                            <option value="Bank Transfer / IBAN">Bank Transfer / IBAN (0%)</option>
+                            <option value="Crypto">Crypto (/crypto)</option>
+                            <option value="Cash on local delivery">Cash (Local Delivery)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="shipAddress" data-i18n="address">Delivery Address *</label>
+                        <input type="text" id="shipAddress" placeholder="Street, number, floor..." required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="shipCity" data-i18n="city">City / Locality *</label>
+                        <input type="text" id="shipCity" placeholder="City / locality" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="shipPostal" data-i18n="postal">Postal Code *</label>
+                        <input type="text" id="shipPostal" placeholder="0000-000" required>
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="shipCountry" data-i18n="country">Country</label>
+                        <select id="shipCountry">
+                            <option value="PT" selected>Portugal</option>
+                            <option value="ES">Espanha / Spain</option>
+                            <option value="FR">França / France</option>
+                            <option value="DE">Alemanha / Germany</option>
+                            <option value="GB">Reino Unido / UK</option>
+                            <option value="US">Estados Unidos / US</option>
+                            <option value="OTHER">Outro / Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="msgSubject" data-i18n="subject">Subject (Auto)</label>
+                        <input type="text" id="msgSubject" readonly>
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="msgBody" data-i18n="message">Message to Seller (Auto-filled — you can add notes)</label>
+                        <textarea id="msgBody"></textarea>
+                    </div>
+                </div>
+
+                <div class="shipping-box">
+                    <div class="shipping-row">
+                        <span>Subtotal (<span id="sumQtyLabel">1 unit</span>)</span>
+                        <span id="sumSubtotal">€0.00</span>
+                    </div>
+                    <div class="shipping-row">
+                        <span data-i18n="estShip">Estimated Shipping</span>
+                        <span id="sumShipping">Enter city / postal</span>
+                    </div>
+                    <div class="shipping-reason" id="shippingReason">
+                        Enter your city or postal code to calculate shipping.
+                    </div>
+                    <div class="shipping-row total">
+                        <span>Total</span>
+                        <span id="sumTotal">€0.00</span>
+                    </div>
+                </div>
+
+                <div class="checkout-status" id="checkoutStatus"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="copyOrderBtn" data-i18n="copyBtn">Copy Message</button>
+                    <button type="submit" class="btn-primary" id="paySubmitBtn" data-i18n="sendBtn">Send Order Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        'use strict';
+
+        function makePlaceholder(label, sub) {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+                    <rect width="600" height="600" fill="#080808"/>
+                    <rect x="28" y="28" width="544" height="544" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="12 8"/>
+                    <text x="300" y="290" text-anchor="middle" fill="#fff" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="36" letter-spacing="2">${label}</text>
+                    <text x="300" y="332" text-anchor="middle" fill="#888" font-family="monospace" font-size="16" letter-spacing="2">${sub}</text>
+                </svg>
+            `.trim();
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // Real listings from https://www.olx.pt/ads/user/pc3FB/
+        const PRODUCTS = [
+            {
+                id: 'olx-660241906',
+                title: 'Razer Blade 15 Laptop',
+                price: 1200.00,
+                qtyType: 'unit',
+                qtyTypePlural: 'units',
+                weightKg: 2.2,
+                photo: 'https://ireland.apollo.olxcdn.com:443/v1/files/6eno4xcv7kdl-PT/image;s=1000x1000',
+            },
+            {
+                id: 'olx-670292231',
+                title: 'Sony NEX 5-T Camera',
+                price: 200.00,
+                qtyType: 'unit',
+                qtyTypePlural: 'units',
+                weightKg: 0.7,
+                photo: 'https://ireland.apollo.olxcdn.com:443/v1/files/s45w63tuprhm1-PT/image;s=1000x1000',
+            },
+            {
+                id: 'olx-658713969',
+                title: 'Caixa externa M.2 + Disco SSD SATA (111gb)',
+                price: 35.00,
+                qtyType: 'unit',
+                qtyTypePlural: 'units',
+                weightKg: 0.3,
+                photo: 'https://ireland.apollo.olxcdn.com:443/v1/files/mad2clz904i13-PT/image;s=1000x1000',
+            },
+            {
+                id: 'olx-676087770',
+                title: 'Colher de Madeira pequena (Selada)',
+                price: 2.00,
+                qtyType: 'unit',
+                qtyTypePlural: 'units',
+                weightKg: 0.1,
+                photo: 'https://ireland.apollo.olxcdn.com:443/v1/files/8vala6kvkgb93-PT/image;s=1000x1000',
+            },
+        ];
+
+        const AFFILIATE_PRODUCTS = [
+            {
+                title: 'Affiliate Pick #1',
+                price: '€29.99',
+                store: 'Partner Store',
+                photo: makePlaceholder('AFFILIATE 1', 'EXTERNAL LINK'),
+                url: 'https://www.amazon.es/',
+            },
+            {
+                title: 'Affiliate Pick #2',
+                price: '€49.00',
+                store: 'Partner Store',
+                photo: makePlaceholder('AFFILIATE 2', 'EXTERNAL LINK'),
+                url: 'https://www.amazon.es/',
+            },
+        ];
+
+        const I18N = {
+            en: {
+                kicker: 'Contact / Order Message — I will reply with payment details',
+                qty: 'Quantity',
+                name: 'Full Name *',
+                phone: 'Phone / MB WAY',
+                payPref: 'Preferred Payment',
+                address: 'Delivery Address *',
+                city: 'City / Locality *',
+                postal: 'Postal Code *',
+                country: 'Country',
+                subject: 'Subject (Auto)',
+                message: 'Message to Seller (Auto-filled — add notes if needed)',
+                estShip: 'Estimated Shipping',
+                copyBtn: 'Copy Message',
+                sendBtn: 'Send Order Message',
+                free: 'FREE (€0.00)',
+                freeLocal: 'Free local delivery.',
+                enterCity: 'Enter your city or postal code to calculate shipping.',
+                enterCityShort: 'Enter city / postal',
+                missing: 'Please fill in your name, email, delivery address, city, and postal code.',
+                copied: 'Order message copied to clipboard.',
+                sending: 'Sending order message...',
+                sentOk: (ref) => `Order message ${ref} received! I will contact you shortly with the payment details.`,
+                sentLocal: 'Message copied! Bind ORDERS_KV in Cloudflare Pages to receive order messages automatically.',
+            },
+            pt: {
+                kicker: 'Contacto / Pedido de Encomenda — Responderei com os dados de pagamento',
+                qty: 'Quantidade',
+                name: 'Nome Completo *',
+                phone: 'Telemóvel / MB WAY',
+                payPref: 'Pagamento Preferido',
+                address: 'Morada de Entrega *',
+                city: 'Localidade / Cidade *',
+                postal: 'Código Postal *',
+                country: 'País',
+                subject: 'Assunto (Automático)',
+                message: 'Mensagem para o Vendedor (Preenchida automaticamente)',
+                estShip: 'Envio Estimado',
+                copyBtn: 'Copiar Mensagem',
+                sendBtn: 'Enviar Pedido',
+                free: 'GRÁTIS (€0.00)',
+                freeLocal: 'Entrega local gratuita.',
+                enterCity: 'Introduza a localidade ou código postal para calcular o envio.',
+                enterCityShort: 'Introduza localidade',
+                missing: 'Preencha nome, email, morada de entrega, localidade e código postal.',
+                copied: 'Mensagem de encomenda copiada.',
+                sending: 'A enviar pedido...',
+                sentOk: (ref) => `Pedido ${ref} recebido! Entrarei em contacto em breve com os dados de pagamento.`,
+                sentLocal: 'Mensagem copiada! Associe ORDERS_KV na Cloudflare Pages para receber pedidos automaticamente.',
+            },
+        };
+
+        let lang = (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+        function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+
+        const selectedQty = Object.fromEntries(PRODUCTS.map(p => [p.id, 1]));
+        let activeProduct = null;
+        let userEditedMessage = false;
+
+        function formatEur(val) { return `€${val.toFixed(2)}`; }
+        function unitLabel(product, qty) { return qty === 1 ? product.qtyType : (product.qtyTypePlural || product.qtyType); }
+        function normalizeText(str) {
+            return (str || '').toString().trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function estimateShipping(cityRaw, postalRaw, country, totalWeightKg) {
+            const city = normalizeText(cityRaw);
+            const postal = (postalRaw || '').replace(/\s+/g, '');
+            const cp4Match = postal.match(/^(\d{4})/);
+            const cp4 = cp4Match ? parseInt(cp4Match[1], 10) : null;
+
+            const isFreeCity = /\bmassama\b/.test(city) || /\bqueluz\b/.test(city) || /\bcacem\b/.test(city);
+            const isFreePostal = country === 'PT' && (cp4 === 2745 || cp4 === 2735 || cp4 === 2749);
+            if (country === 'PT' && (isFreeCity || isFreePostal)) {
+                return { cost: 0, isFree: true, reason: t('freeLocal') };
+            }
+
+            const extraKg = Math.ceil(Math.max(0, totalWeightKg - 2));
+            if (country !== 'PT') {
+                if (country === 'ES') return { cost: 7.90 + extraKg * 1.5, isFree: false, reason: 'Iberian tracked shipping.' };
+                if (['FR', 'DE', 'IT', 'NL', 'BE'].includes(country)) return { cost: 12.90 + extraKg * 1.5, isFree: false, reason: 'EU tracked shipping.' };
+                return { cost: 16.90 + extraKg * 2.5, isFree: false, reason: 'International tracked shipping.' };
+            }
+            if (cp4 !== null && cp4 >= 9000 && cp4 <= 9999) {
+                return { cost: 9.90 + extraKg * 1.5, isFree: false, reason: 'Portugal Islands (Madeira / Açores).' };
+            }
+            const lisbon = ['lisboa', 'sintra', 'amadora', 'oeiras', 'cascais', 'loures', 'odivelas', 'almada', 'seixal', 'barreiro'];
+            if (lisbon.some(k => city.includes(k)) || (cp4 !== null && ((cp4 >= 1000 && cp4 <= 1999) || (cp4 >= 2600 && cp4 <= 2899)))) {
+                return { cost: 3.90 + extraKg * 0.5, isFree: false, reason: 'Greater Lisbon tracked shipping.' };
+            }
+            if (city || cp4 !== null) {
+                return { cost: 5.50 + extraKg * 1.0, isFree: false, reason: 'Portugal Continental tracked shipping.' };
+            }
+            return { cost: null, isFree: false, reason: t('enterCity') };
+        }
+
+        const shopGrid = document.getElementById('shopGrid');
+        PRODUCTS.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', `${product.title}, ${formatEur(product.price)} per ${product.qtyType}`);
+
+            card.innerHTML = `
+                <div class="photo-frame">
+                    <img src="${product.photo}" alt="${product.title}" loading="lazy">
+                </div>
+                <div class="card-line1">${product.title}</div>
+                <div class="card-line2">
+                    <span class="price">${formatEur(product.price)}</span> / ${product.qtyType}
+                </div>
+                <div class="qty-controls" title="Adjust quantity">
+                    <span class="qty-value" data-qty-for="${product.id}">${selectedQty[product.id]}</span>
+                    <span class="qty-unit-mini" data-unit-for="${product.id}">${product.qtyType}</span>
+                    <div class="qty-arrows">
+                        <button type="button" class="qty-arrow" data-action="up" data-id="${product.id}" aria-label="Increase ${product.title} quantity">&#9650;</button>
+                        <button type="button" class="qty-arrow" data-action="down" data-id="${product.id}" aria-label="Decrease ${product.title} quantity">&#9660;</button>
+                    </div>
+                </div>
+            `;
+
+            card.querySelectorAll('.qty-arrow').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const dir = btn.dataset.action === 'up' ? 1 : -1;
+                    const next = Math.max(1, Math.min(20, selectedQty[product.id] + dir));
+                    selectedQty[product.id] = next;
+                    card.querySelector(`[data-qty-for="${product.id}"]`).textContent = next;
+                    card.querySelector(`[data-unit-for="${product.id}"]`).textContent = unitLabel(product, next);
+                });
+            });
+
+            card.addEventListener('click', () => openCheckout(product));
+            card.addEventListener('keydown', (e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.qty-arrow')) {
+                    e.preventDefault();
+                    openCheckout(product);
+                }
+            });
+
+            shopGrid.appendChild(card);
+        });
+
+        const affiliateGrid = document.getElementById('affiliateGrid');
+        AFFILIATE_PRODUCTS.forEach(item => {
+            const link = document.createElement('a');
+            link.className = 'card';
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer sponsored';
+            link.innerHTML = `
+                <div class="photo-frame">
+                    <img src="${item.photo}" alt="${item.title}" loading="lazy">
+                </div>
+                <div class="card-line1">${item.title}</div>
+                <div class="card-line2">
+                    <span class="price">${item.price}</span> · ${item.store}
+                </div>
+                <div class="affiliate-tag">Open offer ↗</div>
+            `;
+            affiliateGrid.appendChild(link);
+        });
+
+        // Modal Elements
+        const modal = document.getElementById('checkoutModal');
+        const kickerText = document.getElementById('kickerText');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalUnitPrice = document.getElementById('modalUnitPrice');
+        const shipQty = document.getElementById('shipQty');
+        const modalQtyType = document.getElementById('modalQtyType');
+        const shipName = document.getElementById('shipName');
+        const shipEmail = document.getElementById('shipEmail');
+        const shipPhone = document.getElementById('shipPhone');
+        const payMethod = document.getElementById('payMethod');
+        const shipCountry = document.getElementById('shipCountry');
+        const shipAddress = document.getElementById('shipAddress');
+        const shipCity = document.getElementById('shipCity');
+        const shipPostal = document.getElementById('shipPostal');
+        const msgSubject = document.getElementById('msgSubject');
+        const msgBody = document.getElementById('msgBody');
+        const sumQtyLabel = document.getElementById('sumQtyLabel');
+        const sumSubtotal = document.getElementById('sumSubtotal');
+        const sumShipping = document.getElementById('sumShipping');
+        const shippingReason = document.getElementById('shippingReason');
+        const sumTotal = document.getElementById('sumTotal');
+        const checkoutStatus = document.getElementById('checkoutStatus');
+        const paySubmitBtn = document.getElementById('paySubmitBtn');
+
+        function applyLang(next) {
+            lang = next === 'pt' ? 'pt' : 'en';
+            document.documentElement.lang = lang;
+            kickerText.textContent = t('kicker');
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+            if (activeProduct) updateTotals();
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+        msgBody.addEventListener('input', () => { userEditedMessage = true; });
+
+        function setStatus(msg, isError = false) {
+            checkoutStatus.textContent = msg;
+            checkoutStatus.classList.toggle('error', isError);
+        }
+
+        function buildPresetMessage(totals) {
+            const shipStr = totals.shipping.isFree
+                ? t('free')
+                : (totals.shipping.cost !== null ? formatEur(totals.shippingCost) : 'TBD');
+            if (lang === 'pt') {
+                return [
+                    `Olá! Gostaria de encomendar:`,
+                    `- Artigo: ${activeProduct.title} (x${totals.qty})`,
+                    `- Total estimado: ${formatEur(totals.total)} (Envio: ${shipStr})`,
+                    `- Pagamento preferido: ${payMethod.value}`,
+                    ``,
+                    `Morada de entrega:`,
+                    `${shipName.value.trim() || '[O meu nome]'}`,
+                    `${shipAddress.value.trim() || '[Morada]'}`,
+                    `${shipPostal.value.trim() || '[Código Postal]'} ${shipCity.value.trim() || '[Localidade]'} (${shipCountry.value})`,
+                    shipPhone.value.trim() ? `Telemóvel / MB WAY: ${shipPhone.value.trim()}` : '',
+                ].filter(Boolean).join('\n');
+            }
+            return [
+                `Hi! I would like to order:`,
+                `- Item: ${activeProduct.title} (x${totals.qty})`,
+                `- Estimated total: ${formatEur(totals.total)} (Shipping: ${shipStr})`,
+                `- Preferred payment: ${payMethod.value}`,
+                ``,
+                `Delivery address:`,
+                `${shipName.value.trim() || '[My name]'}`,
+                `${shipAddress.value.trim() || '[Delivery address]'}`,
+                `${shipPostal.value.trim() || '[Postal code]'} ${shipCity.value.trim() || '[City]'} (${shipCountry.value})`,
+                shipPhone.value.trim() ? `Phone / MB WAY: ${shipPhone.value.trim()}` : '',
+            ].filter(Boolean).join('\n');
+        }
+
+        function updateTotals() {
+            if (!activeProduct) return { qty: 1, subtotal: 0, shippingCost: 0, total: 0, shipping: { cost: null, isFree: false, reason: '' } };
+            const qty = Math.max(1, Math.min(20, parseInt(shipQty.value, 10) || 1));
+            const subtotal = activeProduct.price * qty;
+            const shipping = estimateShipping(shipCity.value, shipPostal.value, shipCountry.value, (activeProduct.weightKg || 0.25) * qty);
+
+            modalQtyType.textContent = unitLabel(activeProduct, qty);
+            sumQtyLabel.textContent = `${qty} ${unitLabel(activeProduct, qty)}`;
+            sumSubtotal.textContent = formatEur(subtotal);
+            shippingReason.textContent = shipping.reason;
+
+            let total = subtotal;
+            if (shipping.cost === null) {
+                sumShipping.textContent = t('enterCityShort');
+                sumShipping.classList.remove('free-badge');
+                sumTotal.textContent = `${formatEur(subtotal)} + ship`;
+            } else if (shipping.isFree) {
+                sumShipping.textContent = t('free');
+                sumShipping.classList.add('free-badge');
+                sumTotal.textContent = formatEur(subtotal);
+            } else {
+                sumShipping.textContent = formatEur(shipping.cost);
+                sumShipping.classList.remove('free-badge');
+                total = subtotal + shipping.cost;
+                sumTotal.textContent = formatEur(total);
+            }
+
+            const totals = { qty, subtotal, shippingCost: shipping.cost || 0, total, shipping };
+            msgSubject.value = `${lang === 'pt' ? 'Encomenda' : 'Order'}: ${activeProduct.title} (x${qty}) — ${formatEur(total)}`;
+            if (!userEditedMessage) {
+                msgBody.value = buildPresetMessage(totals);
+            }
+            return totals;
+        }
+
+        function openCheckout(product) {
+            activeProduct = product;
+            userEditedMessage = false;
+            modalImg.src = product.photo;
+            modalImg.alt = product.title;
+            modalTitle.textContent = product.title;
+            modalUnitPrice.textContent = `${formatEur(product.price)} / ${product.qtyType}`;
+            shipQty.value = selectedQty[product.id] || 1;
+            setStatus('');
+            updateTotals();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckout() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        modalCloseBtn.addEventListener('click', closeCheckout);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeCheckout(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) closeCheckout();
+        });
+
+        document.getElementById('modalQtyUp').addEventListener('click', () => {
+            shipQty.value = Math.min(20, Math.max(1, (parseInt(shipQty.value, 10) || 1) + 1));
+            if (activeProduct) {
+                selectedQty[activeProduct.id] = parseInt(shipQty.value, 10);
+                const el = document.querySelector(`[data-qty-for="${activeProduct.id}"]`);
+                const u = document.querySelector(`[data-unit-for="${activeProduct.id}"]`);
+                if (el) el.textContent = shipQty.value;
+                if (u) u.textContent = unitLabel(activeProduct, parseInt(shipQty.value, 10));
+            }
+            updateTotals();
+        });
+
+        document.getElementById('modalQtyDown').addEventListener('click', () => {
+            shipQty.value = Math.max(1, (parseInt(shipQty.value, 10) || 1) - 1);
+            if (activeProduct) {
+                selectedQty[activeProduct.id] = parseInt(shipQty.value, 10);
+                const el = document.querySelector(`[data-qty-for="${activeProduct.id}"]`);
+                const u = document.querySelector(`[data-unit-for="${activeProduct.id}"]`);
+                if (el) el.textContent = shipQty.value;
+                if (u) u.textContent = unitLabel(activeProduct, parseInt(shipQty.value, 10));
+            }
+            updateTotals();
+        });
+
+        [shipQty, shipName, shipPhone, payMethod, shipAddress, shipCity, shipPostal, shipCountry].forEach(el => {
+            el.addEventListener('input', updateTotals);
+            el.addEventListener('change', updateTotals);
+        });
+
+        document.getElementById('copyOrderBtn').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(`${msgSubject.value}\n\n${msgBody.value}`);
+                setStatus(t('copied'));
+            } catch {
+                setStatus('Could not copy automatically.', true);
+            }
+        });
+
+        document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!activeProduct) return;
+
+            if (!shipName.value.trim() || !shipEmail.value.trim() || !shipAddress.value.trim() || !shipCity.value.trim() || !shipPostal.value.trim()) {
+                setStatus(t('missing'), true);
+                return;
+            }
+
+            const totals = updateTotals();
+            paySubmitBtn.disabled = true;
+            setStatus(t('sending'));
+
+            let savedRef = '';
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        productId: activeProduct.id,
+                        productTitle: activeProduct.title,
+                        quantity: totals.qty,
+                        unitPrice: activeProduct.price,
+                        subtotal: totals.subtotal,
+                        shippingCost: totals.shippingCost,
+                        shippingLabel: totals.shipping.reason,
+                        total: totals.total,
+                        provider: payMethod.value,
+                        subject: msgSubject.value,
+                        message: msgBody.value,
+                        name: shipName.value.trim(),
+                        email: shipEmail.value.trim(),
+                        phone: shipPhone.value.trim(),
+                        address: shipAddress.value.trim(),
+                        city: shipCity.value.trim(),
+                        postalCode: shipPostal.value.trim(),
+                        country: shipCountry.value,
+                    }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.orderId) savedRef = data.orderId;
+            } catch {}
+
+            if (savedRef) {
+                setStatus(I18N[lang].sentOk(savedRef));
+            } else {
+                try { await navigator.clipboard.writeText(`${msgSubject.value}\n\n${msgBody.value}`); } catch {}
+                setStatus(t('sentLocal'));
+            }
+
+            if (payMethod.value === 'Crypto') {
+                window.location.href = `/crypto?amount=${encodeURIComponent(totals.total.toFixed(2))}`;
+            }
+
+            paySubmitBtn.disabled = false;
+        });
+
+        applyLang(lang);
+    </script>
+</body>
+</html>
