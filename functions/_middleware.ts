@@ -6,7 +6,7 @@ const HOST_PREFIX: Record<string, string> = {
   'sharkbite.ruletz.com': '/sharkbite',
 };
 
-const SHARED_FILES = new Set(['/black.ico', '/favicon.ico', '/robots.txt', '/sitemap.txt']);
+const SHARED_FILES = new Set(['/black.ico', '/favicon.ico', '/robots.txt', '/sitemap.txt', '/sitemap.xml']);
 
 const ERROR_LABELS: Record<number, string> = {
   400: 'BAD REQUEST',
