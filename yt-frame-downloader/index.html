@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-adsense-account" content="ca-pub-3347967694449901">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3347967694449901" crossorigin="anonymous"></script>
     <link href="/black.ico" rel="icon" type="image/x-icon">
     <title>yt[frame downloader] — Lossless Video Frame Downloader</title>
     <style>
@@ -520,6 +521,26 @@
             display: inline-block;
         }
 
+        /* Horizontal Ad Banner under Download Buttons */
+        .ad-banner-slot {
+            margin-top: 14px;
+            border: 1px solid var(--yt-border);
+            border-radius: 3px;
+            background: #fafafa;
+            padding: 8px;
+            min-height: 98px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .ad-banner-label {
+            font-size: 10px;
+            color: #888888;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
         /* ========== 2009 RIGHT SIDEBAR ========== */
         .side-box {
             border: 1px solid var(--yt-border);
@@ -843,6 +864,20 @@
                             <button type="button" class="yt-btn yt-btn-sm" id="stopCaptureBtn">Stop</button>
                         </span>
                     </div>
+                </div>
+
+                <!-- Horizontal AdSense Banner -->
+                <div class="ad-banner-slot" aria-label="Advertisement">
+                    <div class="ad-banner-label">Advertisement</div>
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3347967694449901"
+                         data-ad-slot="8915999894"
+                         data-ad-format="horizontal"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
                 </div>
             </div>
 
