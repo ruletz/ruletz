@@ -9,4 +9,5 @@ https://ruletz.com/sharkbite
 https://ruletz.com/time-zone/
 https://everyhourbeep.ruletz.com
 https://cryptocompare.ruletz.com
+https://cryptocompare.ruletz.com/sources/
 https://sharkbite.ruletz.com
