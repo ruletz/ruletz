@@ -394,8 +394,7 @@
                         <th data-col="13" onclick="sortTable(13)">Price</th>
                         <th data-col="14" onclick="sortTable(14)">Price Discrepancy</th>
                         <th data-col="15" onclick="sortTable(15)">Corrected Price</th>
-                        <th data-col="16" onclick="sortTable(16)" title="Original relative score formula">Original Score</th>
-                        <th data-col="17" onclick="sortTable(17)" title="0–100 multiplier score with diminishing returns: TPS heavier on max up to 300k (tapers 300k–5M), finality tapers under 1s, security tapers beyond safe (>=70/100), USD fees, energy, lower-weight availability multiplier">Score</th>
+                        <th data-col="16" onclick="sortTable(16)" title="Relative 0–100 score: normalized against dataset min/max first (with Protection also weighted internally across 10 threats), then weighted with diminishing returns">Score</th>
                     </tr>
                 </thead>
                 <tbody id="cryptoTableBody"></tbody>
@@ -4992,20 +4991,23 @@
         function parseFinality(value) {
             if (typeof value !== 'string') return null;
             const s = value.toLowerCase();
-            if (s.includes('instant')) return 1;
             const hm = s.match(/(\d+(?:\.\d+)?)\s*h\s*(\d+(?:\.\d+)?)\s*m\b/);
             if (hm) return parseFloat(hm[1]) * 3600 + parseFloat(hm[2]) * 60;
             const ms = s.match(/(\d+(?:\.\d+)?)\s*m\s*(\d+(?:\.\d+)?)\s*s\b/);
             if (ms) return parseFloat(ms[1]) * 60 + parseFloat(ms[2]);
             const m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*(?:[-–]\s*(\d[\d,]*(?:\.\d+)?)\s*)?(min|minute|sec|second|hour|hr|day|h\b|m\b|s\b|d\b)/);
-            if (!m) return null;
-            const n = parseFloat(((m[2] || m[1]).replace(/,/g, '')));
-            if (!Number.isFinite(n)) return null;
-            const unit = m[3];
-            if (unit.startsWith('day') || unit === 'd') return n * 86400;
-            if (unit.startsWith('min') || unit === 'm') return n * 60;
-            if (unit.startsWith('h')) return n * 3600;
-            return n;
+            if (m) {
+                const n = parseFloat(((m[2] || m[1]).replace(/,/g, '')));
+                if (Number.isFinite(n)) {
+                    const unit = m[3];
+                    if (unit.startsWith('day') || unit === 'd') return n * 86400;
+                    if (unit.startsWith('min') || unit === 'm') return n * 60;
+                    if (unit.startsWith('h')) return n * 3600;
+                    return n;
+                }
+            }
+            if (s.includes('instant')) return 1;
+            return null;
         }
         function parseFees(value) {
             if (typeof value !== 'string') return null;
@@ -5021,8 +5023,8 @@
         }
         function parseEnergy(value) {
             if (typeof value !== 'string') return null;
-            const m = value.match(/\d*\.?\d+/);
-            return m ? parseFloat(m[0]) : null;
+            const m = value.match(/\d[\d,]*(?:\.\d+)?/);
+            return m ? parseFloat(m[0].replace(/,/g, '')) : null;
         }
 
         const parsedData = data.map(item => ({
@@ -5039,103 +5041,86 @@
             }
         }));
 
-        const maxValues = {
-            tps: Math.max(...parsedData.map(item => item._m.maxTheoreticalTps).filter(val => val !== null && val !== undefined)),
-            fees: Math.max(...parsedData.map(item => item._m.fees).filter(val => val !== null && val !== undefined)),
-            finality: Math.max(...parsedData.map(item => item._m.finality).filter(val => val !== null && val !== undefined)),
-            faultTolerance: Math.max(...parsedData.map(item => item._m.faultTolerance).filter(val => val !== null && val !== undefined)),
-            accessibilityScore: Math.max(...parsedData.map(item => item._m.accessibility).filter(val => val !== null && val !== undefined)),
-            protectedAgainstAttacks: Math.max(...parsedData.map(item => item._m.protection).filter(val => val !== null && val !== undefined)),
-            energy: Math.max(...parsedData.map(item => item._m.energy).filter(val => val !== null && val !== undefined))
+        function boundsOf(key) {
+            const vals = parsedData.map(item => item._m[key]).filter(v => Number.isFinite(v) && v > 0);
+            return { min: Math.min(...vals), max: Math.max(...vals) };
+        }
+        const bounds = {
+            tps: boundsOf('tps'),
+            maxTheoreticalTps: boundsOf('maxTheoreticalTps'),
+            fees: boundsOf('fees'),
+            energy: boundsOf('energy'),
+            finality: boundsOf('finality'),
+            faultTolerance: boundsOf('faultTolerance'),
+            accessibility: boundsOf('accessibility'),
+            protection: boundsOf('protection')
         };
 
-        function calculateScore(item) {
-            const getScore = (value, maxValue) => {
-                if (value === null || value === undefined || value <= 0) return 0;
-
-                // Handle Infinity or non-finite maxValue by setting it to 1.
-                if (maxValue === Infinity || !isFinite(maxValue)) {
-                    maxValue = 1;
-                }
-
-                // Calculate the score as value / maxValue.
-                return value / maxValue;
-            };
-
-            // Calculate individual scores
-            const tpsScore = getScore(item._m.tps, maxValues.tps);
-            const feesScore = getScore(item._m.fees, maxValues.fees);
-            const finalityScore = getScore(item._m.finality, maxValues.finality);
-            const faultToleranceScore = getScore(item._m.faultTolerance, maxValues.faultTolerance);
-            const accessibilityScore = getScore(item._m.accessibility, maxValues.accessibilityScore);
-            const protectionScore = getScore(item._m.protection, maxValues.protectedAgainstAttacks);
-            const energyScore = getScore(item._m.energy, maxValues.energy);
-
-            const totalScore = tpsScore + finalityScore - faultToleranceScore + accessibilityScore + protectionScore - feesScore - energyScore;
-
-            return {
-                ...item,
-                score: totalScore,
-            };
-        }
-
-        // Ideal-currency multiplier score (0–100) with diminishing returns:
-        // - TPS heavier on Max Theoretical (65/35); climbs steeply to 300,000 TPS (0.90), less heavy 300k..5M (0.90..1.00)
-        // - Finality climbs steeply down to 1s (0.92), less heavy under 1s (0.92..1.00)
-        // - Security climbs steeply up to "safe" (70/100 -> 0.85), less heavy beyond safe (0.85..1.00) + safety multiplier
-        // - Uniform USD fees & kWh/tx energy (lower is better)
-        // - Accessibility weighted lower (5% base + 0.90..1.00 availability multiplier)
+        // Relative-first (value/max or [min,max] relative) -> weighted score (0–100):
+        // - Every metric is first normalized relative to the dataset's live min/max
+        //   (Protection is also internally weighted across the 10 attack vectors before value/max).
+        // - Diminishing returns applied on top:
+        //   * TPS heavier on Max Theoretical (65/35); tapers past 300k toward max(5M, datasetMax)
+        //   * Finality tapers under 1s down to dataset min
+        //   * Security tapers beyond safe (70/100 relative to dataset max) + safety multiplier
+        //   * Accessibility weighted lower (5% base + 0.90..1.00 availability multiplier)
         function clamp01(v) { return Math.max(0, Math.min(1, v)); }
-        function tpsCurve(v) {
-            if (v <= 0) return 0;
-            if (v <= 300000) return 0.90 * clamp01(Math.log10(v + 1) / Math.log10(300001));
-            return clamp01(0.90 + 0.10 * clamp01(Math.log10(v / 300000) / Math.log10(5000000 / 300000)));
+        function relTps(v, b) {
+            if (!Number.isFinite(v) || v <= 0) return 0.15;
+            const hi = Math.max(b.max, 5000000);
+            const knee = Math.min(300000, hi);
+            if (v <= knee) {
+                return v >= b.min ? 0.90 * clamp01(Math.log10(v / b.min + 1) / Math.log10(knee / b.min + 1)) : 0;
+            }
+            return clamp01(0.90 + 0.10 * clamp01(Math.log10(v / knee) / Math.log10(hi / knee)));
         }
         function scoreThroughput(tps, maxTheo) {
             const live = Number.isFinite(tps) ? tps : maxTheo;
             const peak = Number.isFinite(maxTheo) ? maxTheo : tps;
             if (!Number.isFinite(live) || !Number.isFinite(peak)) return 0.15;
-            return clamp01(0.35 * tpsCurve(live) + 0.65 * tpsCurve(peak));
+            return clamp01(0.35 * relTps(live, bounds.tps) + 0.65 * relTps(peak, bounds.maxTheoreticalTps));
         }
         function scoreFinality(finS) {
-            if (!Number.isFinite(finS) || finS < 0) return 0.20;
-            if (finS <= 1.0) return clamp01(0.92 + 0.08 * clamp01((1.0 - finS) / 0.90));
-            if (finS <= 60.0) return clamp01(0.92 - 0.47 * (Math.log10(finS) / Math.log10(60.0)));
-            return clamp01(0.45 * (1.0 - clamp01(Math.log10(finS / 60.0) / Math.log10(432000.0 / 60.0))));
+            if (!Number.isFinite(finS) || finS <= 0) return 0.20;
+            const mn = bounds.finality.min;
+            const mx = bounds.finality.max;
+            if (finS <= 1.0) {
+                return clamp01(0.92 + 0.08 * clamp01((1.0 - finS) / Math.max(1.0 - mn, 1e-6)));
+            }
+            return clamp01(0.92 * (1.0 - clamp01(Math.log10(finS / 1.0) / Math.log10(mx / 1.0))));
+        }
+        function scoreLowerBetter(v, b) {
+            if (!Number.isFinite(v) || v < 0) return 0.25;
+            if (v <= b.min) return 1.0;
+            return clamp01(1.0 - clamp01(Math.log10(v / b.min) / Math.log10(b.max / b.min)));
         }
         function scoreSecurity(prot, fault) {
-            const p = Number.isFinite(prot) ? prot : 0.35;
-            const f = Number.isFinite(fault) ? clamp01(fault / 51.0) : 0.25;
-            const s = 0.85 * p + 0.15 * f;
-            if (s < 0.70) return 0.85 * Math.pow(s / 0.70, 1.4);
-            return clamp01(0.85 + 0.15 * Math.sqrt((s - 0.70) / 0.30));
+            const p = Number.isFinite(prot) ? clamp01(prot / bounds.protection.max) : 0.35;
+            const f = Number.isFinite(fault) ? clamp01(fault / bounds.faultTolerance.max) : 0.25;
+            const s = clamp01(0.85 * p + 0.15 * f);
+            const safe = 0.70 / bounds.protection.max;
+            if (s < safe) return 0.85 * Math.pow(s / safe, 1.4);
+            return clamp01(0.85 + 0.15 * Math.sqrt((s - safe) / Math.max(1.0 - safe, 1e-6)));
         }
-        function scoreFees(feeUsd) {
-            if (!Number.isFinite(feeUsd) || feeUsd < 0) return 0.25;
-            return clamp01(1.0 - clamp01(Math.log10(feeUsd / 0.000005 + 1) / Math.log10(5.0 / 0.000005 + 1)));
-        }
-        function scoreEnergy(kwh) {
-            if (!Number.isFinite(kwh) || kwh < 0) return 0.25;
-            return clamp01(1.0 - clamp01(Math.log10(kwh / 0.000005 + 1) / Math.log10(100.0 / 0.000005 + 1)));
-        }
-        function calculateFixedScore(item) {
+        function calculateScore(item) {
             const m = item._m;
             const tSc = scoreThroughput(m.tps, m.maxTheoreticalTps);
             const fSc = scoreFinality(m.finality);
             const sSc = scoreSecurity(m.protection, m.faultTolerance);
-            const cSc = scoreFees(m.fees);
-            const eSc = scoreEnergy(m.energy);
-            const aSc = Number.isFinite(m.accessibility) ? clamp01(m.accessibility) : 0.35;
+            const cSc = scoreLowerBetter(m.fees, bounds.fees);
+            const eSc = scoreLowerBetter(m.energy, bounds.energy);
+            const aSc = Number.isFinite(m.accessibility) ? clamp01(m.accessibility / bounds.accessibility.max) : 0.35;
             const core = 0.25 * tSc + 0.21 * fSc + 0.27 * sSc + 0.13 * cSc + 0.09 * eSc + 0.05 * aSc;
             const safetyMult = 0.72 + 0.28 * sSc;
             const availMult = 0.90 + 0.10 * aSc;
-            return { ...item, fixedScore: 100 * core * safetyMult * availMult };
+            return { ...item, score: 100 * core * safetyMult * availMult };
         }
 
-        const processedData = parsedData.map(item => calculateFixedScore(calculateScore(item)));
+        const processedData = parsedData.map(calculateScore);
+        const avgScore = processedData.reduce((acc, it) => acc + it.score, 0) / Math.max(processedData.length, 1);
 
         let feedByCode = new Map();
-        let currentSort = { columnIndex: 17, direction: 'desc' };
+        let currentSort = { columnIndex: 16, direction: 'desc' };
 
         function slugify(value) {
             return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -5227,7 +5212,7 @@
 
             const tr = document.createElement('tr');
             tr.className = 'detail-row';
-            tr.innerHTML = `<td colspan="18" class="detail-cell"><div class="detail-box">
+            tr.innerHTML = `<td colspan="17" class="detail-cell"><div class="detail-box">
                 <div class="detail-head">
                     <div class="detail-title">
                         <span>${escHtml(item.name)}</span>
@@ -5271,13 +5256,11 @@
                 const feedItem = ticker ? feedByCode.get(ticker) : null;
                 const price = feedItem?.price ?? item.price;
                 const priceValue = Number(price);
-                const technicalScore = item.score;
-                const correctedValue = Number.isFinite(priceValue) && Number.isFinite(technicalScore)
-                    ? priceValue * technicalScore
+                const scoreRatio = Number.isFinite(item.score) && avgScore > 0 ? item.score / avgScore : NaN;
+                const correctedValue = Number.isFinite(priceValue) && Number.isFinite(scoreRatio)
+                    ? priceValue * scoreRatio
                     : NaN;
-                const discrepancy = Number.isFinite(priceValue) && Number.isFinite(correctedValue)
-                    ? (correctedValue - priceValue) / priceValue
-                    : NaN;
+                const discrepancy = Number.isFinite(scoreRatio) ? scoreRatio - 1 : NaN;
                 const sourceUrl = item.whitepaper && item.whitepaper !== 'N/A' ? item.whitepaper : '';
                 const priceDisplay = price !== 'N/A' ? fmtPrice(priceValue) : '—';
                 const discrepancyDisplay = Number.isFinite(discrepancy)
@@ -5305,8 +5288,7 @@
                     <td class="price-cell" data-sort="${numAttr(priceValue)}">${priceDisplay}</td>
                     <td class="divergency-cell num" data-sort="${numAttr(discrepancy)}">${discrepancyDisplay}</td>
                     <td class="price-cell ${discrepancy < 0 ? 'negative' : 'positive'}" data-sort="${numAttr(correctedValue)}">${Number.isFinite(correctedValue) ? fmtPrice(correctedValue) : '—'}</td>
-                    <td class="num score" data-sort="${numAttr(item.score)}">${item.score.toFixed(1)}</td>
-                    <td class="num" data-sort="${numAttr(item.fixedScore)}"><span class="score-pill ${item.fixedScore >= 72 ? 'score-hi' : (item.fixedScore >= 52 ? 'score-mid' : 'score-lo')}">${item.fixedScore.toFixed(1)}</span></td>
+                    <td class="num" data-sort="${numAttr(item.score)}"><span class="score-pill ${item.score >= 72 ? 'score-hi' : (item.score >= 52 ? 'score-mid' : 'score-lo')}">${item.score.toFixed(1)}</span></td>
                 </tr>`;
             }).join('');
             applyFilter();
@@ -5400,7 +5382,7 @@
                 const row = e.target.closest('tr.asset-row');
                 if (row) toggleRowDetail(row);
             });
-            processedData.sort((a, b) => b.fixedScore - a.fixedScore);
+            processedData.sort((a, b) => b.score - a.score);
             buildRows();
             loadFeedAndRender();
         }
@@ -5409,7 +5391,7 @@
         } catch (error) {
             console.error(error);
             const tb = document.getElementById('cryptoTableBody');
-            if (tb) tb.innerHTML = '<tr><td colspan="18">Table error: ' + String(error && error.message || error) + '</td></tr>';
+            if (tb) tb.innerHTML = '<tr><td colspan="17">Table error: ' + String(error && error.message || error) + '</td></tr>';
         }
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3347967694449901" crossorigin="anonymous"></script>

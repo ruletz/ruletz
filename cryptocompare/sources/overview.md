@@ -8,39 +8,53 @@ Interactive comparison: [../index.html](../) · Per-asset sources: [index.html](
 
 ## What Each Metric Means
 
-**Cryptocurrency:** Asset and ticker symbol. Host-chain tokens (ERC-20, SPL, TRC-20, Jettons) inherit their settlement layer's consensus metrics while being evaluated independently on contract controls and accessibility. Fraudulent or unverifiable projects are delisted rather than mixed with technical specifications.
+**Cryptocurrency**  
+Asset and ticker symbol. Host-chain tokens (ERC-20, SPL, TRC-20, Jettons) inherit their settlement layer's consensus metrics while being evaluated independently on contract controls and accessibility. Fraudulent or unverifiable projects are delisted rather than mixed with technical specifications.
 
-**TPS:** Demonstrated or maximum recorded network throughput in transactions per second (or stated operational capacity where peak telemetry is unpublished), measuring what the chain can actually handle rather than idle 1-hour demand.
+**TPS**  
+Demonstrated or maximum recorded network throughput in transactions per second (or stated operational capacity where peak telemetry is unpublished), measuring what the chain can actually handle rather than idle 1-hour demand.
 
-**Max Theoretical TPS:** Upper architectural or benchmark throughput ceiling under ideal conditions (sharding, parallel execution, or lab stress tests). Weighted heavier than current peak (65% vs 35%), rising steeply up to **300,000 TPS** (0.90) and tapering with **diminishing returns from 300,000 to 5,000,000 TPS** (0.90 to 1.00).
+**Max Theoretical TPS**  
+Upper architectural or benchmark throughput ceiling under ideal conditions (sharding, parallel execution, or lab stress tests). Weighted heavier than current peak (65% vs 35%), rising steeply up to **300,000 TPS** (0.90) and tapering with **diminishing returns from 300,000 to 5,000,000 TPS** (0.90 to 1.00).
 
-**Fees ($):** Typical cost to execute a standard transfer, standardized into **USD per transaction** at 30 Dec 2026 reference prices so all networks share a single unit (percentage-based payment processors are evaluated on a standard $100 transfer baseline, with native gas/fee formulas preserved in tooltips and per-asset notes).
+**Fees ($)**  
+Typical cost to execute a standard transfer, standardized into **USD per transaction** at 30 Dec 2026 reference prices so all networks share a single unit (percentage-based payment processors are evaluated on a standard $100 transfer baseline, with native gas/fee formulas preserved in tooltips and per-asset notes).
 
-**Energy (kWh/tx):** Electricity consumed per transaction in kilowatt-hours, sourced from CCRI MiCA marginal sustainability disclosures (Dec 2026) and network power estimates.
+**Energy (kWh/tx)**  
+Electricity consumed per transaction in kilowatt-hours, sourced from CCRI MiCA marginal sustainability disclosures (Dec 2026) and network power estimates.
 
-**Finality (s):** Time in seconds until a transaction is settled/realised. On blockchains, settlement and irreversibility coincide; on fiat card networks, interbank/merchant settlement takes 1–5 business days while chargeback reversals remain open for 120–180 days. Scoring rises steeply down to **1 second** (0.92 at 1 s) and tapers with **diminishing returns under 1 second** (0.92 to 1.00).
+**Finality (s)**  
+Time in seconds until a transaction is settled/realised. On blockchains, settlement and irreversibility coincide; on fiat card networks, interbank/merchant settlement takes 1–5 business days while chargeback reversals remain open for 120–180 days. Scoring rises steeply down to **1 second** (0.92 at 1 s) and tapers with **diminishing returns under 1 second** (0.92 to 1.00).
 
-**Fault Tolerance:** Maximum share of adversarial hashpower, stake, or validator quorum the consensus protocol can withstand before safety or liveness breaks (e.g., 51% for PoW, 33% for BFT PoS, 20% of UNL for XRPL).
+**Fault Tolerance**  
+Maximum share of adversarial hashpower, stake, or validator quorum the consensus protocol can withstand before safety or liveness breaks (e.g., 51% for PoW, 33% for BFT PoS, 20% of UNL for XRPL).
 
-**Validators / Hashrate:** Active consensus security base protecting the ledger — total mining hashrate for Proof-of-Work networks, active validator or stake-pool count for Proof-of-Stake chains, or sequencer + L1 settlement for rollups.
+**Validators / Hashrate**  
+Active consensus security base protecting the ledger — total mining hashrate for Proof-of-Work networks, active validator or stake-pool count for Proof-of-Stake chains, or sequencer + L1 settlement for rollups.
 
-**Accessibility (`0.00–1.00`):** Ecosystem availability across six pillars — Major Exchanges top 25 by volume (25%), Popular Wallets top 20 (20%), Significant DeFi top 30 by TVL or fiat merchant reach (20%), Established Standards (15%), Major Bridge Protocols (10%), and Transaction Cost Parity (10%). Weighted lower in the final score and applied primarily as an availability multiplier (`0.90 + 0.10 × A`).
+**Accessibility (`0.00–1.00`)**  
+Ecosystem availability across six pillars — Major Exchanges top 25 by volume (25%), Popular Wallets top 20 (20%), Significant DeFi top 30 by TVL or fiat merchant reach (20%), Established Standards (15%), Major Bridge Protocols (10%), and Transaction Cost Parity (10%). Weighted lower in the final score and applied primarily as an availability multiplier (`0.90 + 0.10 × A`).
 
-**Protection (`X out of 100`):** Purely technical protocol security across 10 empirically weighted threat vectors calibrated from Chainalysis/Immunefi loss data, OWASP Smart Contract risks, and NIST FIPS 203–205 post-quantum timelines (with PQC weighted at 2/100). Scoring rises steeply up to the **safe threshold (70/100 → 0.85)** and tapers with **diminishing returns beyond safe** (0.85 to 1.00), paired with a global safety multiplier (`0.72 + 0.28 × S`).
+**Protection (`X out of 100`)**  
+Purely technical protocol security across 10 empirically weighted threat vectors calibrated from Chainalysis/Immunefi loss data, OWASP Smart Contract risks, and NIST FIPS 203–205 post-quantum timelines (with PQC weighted at 2/100). Scoring rises steeply up to the **safe threshold (70/100 → 0.85)** and tapers with **diminishing returns beyond safe** (0.85 to 1.00), paired with a global safety multiplier (`0.72 + 0.28 × S`).
 
-**Source:** Direct link to the protocol's primary whitepaper, yellow paper, technical specification, or official network rulebook.
+**Source**  
+Direct link to the protocol's primary whitepaper, yellow paper, technical specification, or official network rulebook.
 
-**Comment:** Concise summary of consensus architecture, execution model, recent protocol upgrades, or host-chain relationship.
+**Comment**  
+Concise summary of consensus architecture, execution model, recent protocol upgrades, or host-chain relationship.
 
-**Price:** Live USD market quote (updated from the price feed, falling back to the 30 Dec 2026 reference snapshot; public equity share price for Visa, Mastercard, PayPal, and American Express).
+**Price**  
+Live USD market quote (updated from the price feed, falling back to the 30 Dec 2026 reference snapshot; public equity share price for Visa, Mastercard, PayPal, and American Express).
 
-**Price Discrepancy:** Percentage difference between Corrected Price and current market Price (`(Corrected Price − Price) / Price`). Not financial advice.
+**Price Discrepancy**  
+Percentage difference between Corrected Price and current market Price (`(Score / AvgScore) − 1`). Not financial advice.
 
-**Corrected Price:** Experimental relative-valuation indicator multiplying current Price by the legacy Original Score (`Corrected Price = Price × Original Score`). Not financial advice.
+**Corrected Price**  
+Experimental relative-valuation indicator scaling current market Price by the asset's Score relative to the dataset average (`Corrected Price = Price × (Score / AvgScore)`). Not financial advice.
 
-**Original Score:** Legacy linear relative benchmark (`tps/maxTps + finality/maxFinality - faultTolerance/maxFaultTolerance + accessibility/maxAccessibility + protection/maxProtection - fees/maxFees - energy/maxEnergy`).
-
-**Score (`0–100`):** Ideal-currency multiplier score: `Core = 0.25*TPS_maxHeavy + 0.21*Finality_sub1s + 0.27*Security_beyondSafe + 0.13*Fees_USD + 0.09*Energy_kWh + 0.05*Accessibility`, multiplied by `SafetyMult (0.72 + 0.28*Security)` and `AvailMult (0.90 + 0.10*Accessibility)`.
+**Score (`0–100`)**  
+Relative-first weighted score. Every metric is first normalized strictly relative to the dataset's observed `min` and `max` (`value / max` for higher-is-better metrics; `[min, max]` relative for lower-is-better metrics), with **Protection** also weighted internally across the 10 empirical attack vectors before `protection / max(protection)`. Those relative scores are then weighted with diminishing returns (`25%` TPS heavier on max theoretical and tapering past `300k → 5M`, `21%` Finality tapering under `1 s`, `27%` Security tapering beyond safe `70/100`, `13%` Fees in USD, `9%` Energy, `5%` Accessibility) and multiplied by `SafetyMult (0.72 + 0.28 × Security)` and `AvailMult (0.90 + 0.10 × Accessibility)`.
 
 ---
 
