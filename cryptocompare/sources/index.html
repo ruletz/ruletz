@@ -141,9 +141,9 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 </section>
 <section class="asset-source" id="asset-solana-sol">
 <h3>Solana (SOL)</h3>
-<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>High-throughput L1 using PoS plus Proof of History for ordering; Alpenglow consensus activated 21 Oct 2026, cutting finality to ~0.15s (~150 ms). 65k TPS is design capacity; live user activity is ~2k TPS.</p>
+<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>High-throughput PoS L1 running Agave &amp; Firedancer (mainnet Dec 2025; &gt;1M TPS lab ingestion, ~65k mainnet block-limit ceiling) and Alpenglow consensus (21 Oct 2026: Votor/Rotor ~150 ms finality).</p>
 <p class="metric-p"><strong>TPS</strong><br>11,015 max recorded (1,974 observed (1h)). Measures demonstrated / max recorded network capacity rather than idle 1-hour demand (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
-<p class="metric-p"><strong>Max Theoretical TPS</strong><br>65,000. Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
+<p class="metric-p"><strong>Max Theoretical TPS</strong><br>65,000 (mainnet block limit; Firedancer lab ingestion &gt;1M TPS). Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
 <p class="metric-p"><strong>Fees ($)</strong><br>$0.0003 (5,000 lamports / ~0.000005 SOL base signature fee + optional priority fee). Standardized to USD per transfer at 30 Dec 2026 reference prices ($100 baseline for percentage-fee payment rails).</p>
 <p class="metric-p"><strong>Energy (kWh/tx)</strong><br>0.00001 kWh/tx (CCRI marginal); ~0.00051 allocated. Per-transaction electricity consumption based on <a href="https://legal.bit2me.com/en/support/solutions/articles/35000299186-mica-sustainability-disclosure" target="_blank" rel="noopener">CCRI MiCA sustainability disclosure (7 Dec 2026)</a> / network power estimates.</p>
 <p class="metric-p"><strong>Finality (s)</strong><br>~0.15 sec (~150 ms; Alpenglow, since 21 Oct 2026). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
@@ -164,7 +164,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://solana.com/solana-whitepaper.pdf" target="_blank" rel="noopener">https://solana.com/solana-whitepaper.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $60.3100 USD (<a href="https://www.coingecko.com/en/search?query=Solana%20%28SOL%29" target="_blank" rel="noopener">CoinGecko — Solana (SOL)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 66.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $60.3100 USD (<a href="https://www.coingecko.com/en/search?query=Solana%20%28SOL%29" target="_blank" rel="noopener">CoinGecko — Solana (SOL)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 66.0/100.</p>
 </section>
 <section class="asset-source" id="asset-binance-coin-bnb">
 <h3>Binance Coin (BNB)</h3>
@@ -303,12 +303,12 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 </section>
 <section class="asset-source" id="asset-gram-gram">
 <h3>Gram (GRAM)</h3>
-<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>Native token of The Open Network (TON). Toncoin was renamed Gram (GRAM) 1:1 on 15 Jun 2026 after an 81.22% community vote; the chain remains TON. Catchain 2.0 (Apr 2026) brought ~0.4s blocks and sub-second finality.</p>
+<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>PoW-mined Jetton token on TON (The Open Network). TON deployed Catchain 2.0 in Apr 2026, slashing block times to ~400 ms and finality from ~10 s to ~0.6–0.8 s with dynamic sharding.</p>
 <p class="metric-p"><strong>TPS</strong><br>1,542 max recorded (73.5 observed (1h)). Measures demonstrated / max recorded network capacity rather than idle 1-hour demand (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
 <p class="metric-p"><strong>Max Theoretical TPS</strong><br>104,715. Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
 <p class="metric-p"><strong>Fees ($)</strong><br>$0.00027 (~0.00039 GRAM simple transfer; ~0.001 GRAM jetton transfer). Standardized to USD per transfer at 30 Dec 2026 reference prices ($100 baseline for percentage-fee payment rails).</p>
 <p class="metric-p"><strong>Energy (kWh/tx)</strong><br>0.00005 kWh/tx (CCRI). Per-transaction electricity consumption based on <a href="https://legal.bit2me.com/en/support/solutions/articles/35000299186-mica-sustainability-disclosure" target="_blank" rel="noopener">CCRI MiCA sustainability disclosure (7 Dec 2026)</a> / network power estimates.</p>
-<p class="metric-p"><strong>Finality (s)</strong><br>~0.8-1 sec (Catchain 2.0; block ~0.4s). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
+<p class="metric-p"><strong>Finality (s)</strong><br>~0.7 sec (TON Catchain 2.0 Apr 2026: ~400 ms blocks, 0.6-0.8 s finality). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
 <p class="metric-p"><strong>Fault Tolerance</strong><br>33%. Maximum adversarial hashpower, stake, or quorum share tolerated before consensus safety or liveness fails.</p>
 <p class="metric-p"><strong>Validators / Hashrate</strong><br>377 validators. Active consensus security base securing block production and settlement.</p>
 <p class="metric-p"><strong>Accessibility (0.71 / 1.00)</strong><br>Weighted 6-pillar ecosystem reach — Major Exchanges (25%): 85%; Popular Wallets (20%): 75%; Significant DeFi / Reach (20%): 50%; Established Standards (15%): 70%; Major Bridges (10%): 50%; Cost Parity (10%): 90%.</p>
@@ -326,7 +326,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.ton.org/" target="_blank" rel="noopener">https://docs.ton.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.6908 USD (<a href="https://www.coingecko.com/en/search?query=Gram%20%28GRAM%29" target="_blank" rel="noopener">CoinGecko — Gram (GRAM)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 61.5/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.6908 USD (<a href="https://www.coingecko.com/en/search?query=Gram%20%28GRAM%29" target="_blank" rel="noopener">CoinGecko — Gram (GRAM)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 62.0/100.</p>
 </section>
 <section class="asset-source" id="asset-avalanche-avax">
 <h3>Avalanche (AVAX)</h3>
@@ -515,7 +515,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.sui.io/" target="_blank" rel="noopener">https://docs.sui.io/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.562 USD (<a href="https://www.coingecko.com/en/search?query=Sui%20%28SUI%29" target="_blank" rel="noopener">CoinGecko — Sui (SUI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 76.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.562 USD (<a href="https://www.coingecko.com/en/search?query=Sui%20%28SUI%29" target="_blank" rel="noopener">CoinGecko — Sui (SUI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 75.9/100.</p>
 </section>
 <section class="asset-source" id="asset-litecoin-ltc">
 <h3>Litecoin (LTC)</h3>
@@ -596,7 +596,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://aptos.dev/" target="_blank" rel="noopener">https://aptos.dev/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.3335 USD (<a href="https://www.coingecko.com/en/search?query=Aptos%20%28APT%29" target="_blank" rel="noopener">CoinGecko — Aptos (APT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 76.4/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.3335 USD (<a href="https://www.coingecko.com/en/search?query=Aptos%20%28APT%29" target="_blank" rel="noopener">CoinGecko — Aptos (APT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 76.3/100.</p>
 </section>
 <section class="asset-source" id="asset-internet-computer-icp">
 <h3>Internet Computer (ICP)</h3>
@@ -704,7 +704,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://know.rendernetwork.com/" target="_blank" rel="noopener">https://know.rendernetwork.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1.0080 USD (<a href="https://www.coingecko.com/en/search?query=Render%20%28RENDER%29" target="_blank" rel="noopener">CoinGecko — Render (RENDER)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 61.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1.0080 USD (<a href="https://www.coingecko.com/en/search?query=Render%20%28RENDER%29" target="_blank" rel="noopener">CoinGecko — Render (RENDER)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 61.0/100.</p>
 </section>
 <section class="asset-source" id="asset-ethereum-classic-etc">
 <h3>Ethereum Classic (ETC)</h3>
@@ -1244,7 +1244,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.helium.com/" target="_blank" rel="noopener">https://docs.helium.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1669 USD (<a href="https://www.coingecko.com/en/search?query=Helium%20%28HNT%29" target="_blank" rel="noopener">CoinGecko — Helium (HNT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 59.8/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1669 USD (<a href="https://www.coingecko.com/en/search?query=Helium%20%28HNT%29" target="_blank" rel="noopener">CoinGecko — Helium (HNT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 59.7/100.</p>
 </section>
 <section class="asset-source" id="asset-kucoin-token-kcs">
 <h3>KuCoin Token (KCS)</h3>
@@ -1352,7 +1352,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.iota.org/" target="_blank" rel="noopener">https://docs.iota.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02311 USD (<a href="https://www.coingecko.com/en/search?query=IOTA%20%28MIOTA%29" target="_blank" rel="noopener">CoinGecko — IOTA (MIOTA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 60.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02311 USD (<a href="https://www.coingecko.com/en/search?query=IOTA%20%28MIOTA%29" target="_blank" rel="noopener">CoinGecko — IOTA (MIOTA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 59.9/100.</p>
 </section>
 <section class="asset-source" id="asset-zcash-zec">
 <h3>Zcash (ZEC)</h3>
@@ -1514,7 +1514,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://goatchan.xyz/" target="_blank" rel="noopener">https://goatchan.xyz/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.009962 USD (<a href="https://www.coingecko.com/en/search?query=Goatseus%20Maximus%20%28GOAT%29" target="_blank" rel="noopener">CoinGecko — Goatseus Maximus (GOAT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 62.8/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.009962 USD (<a href="https://www.coingecko.com/en/search?query=Goatseus%20Maximus%20%28GOAT%29" target="_blank" rel="noopener">CoinGecko — Goatseus Maximus (GOAT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 62.7/100.</p>
 </section>
 <section class="asset-source" id="asset-artificial-inu-ai">
 <h3>Artificial Inu (AI)</h3>
@@ -1676,16 +1676,16 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://bonkcoin.com/BONK-Paper.pdf" target="_blank" rel="noopener">https://bonkcoin.com/BONK-Paper.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.01e-06 USD (<a href="https://www.coingecko.com/en/search?query=Bonk%20%28BONK%29" target="_blank" rel="noopener">CoinGecko — Bonk (BONK)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 64.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.01e-06 USD (<a href="https://www.coingecko.com/en/search?query=Bonk%20%28BONK%29" target="_blank" rel="noopener">CoinGecko — Bonk (BONK)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 64.1/100.</p>
 </section>
 <section class="asset-source" id="asset-sei-sei">
 <h3>Sei (SEI)</h3>
-<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>High-performance EVM L1 undergoing the Sei Giga overhaul: Autobahn multi-proposer consensus, Ares pipelined execution, Eidos FlatKV, Sedna encrypted mempool (MEV protection), and SIP-3 EVM-only transition targeting 5 Gigagas/s (200k+ TPS) and sub-400 ms finality.</p>
+<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>High-performance EVM L1 undergoing the Sei Giga overhaul: Autobahn multi-proposer &amp; Hermes prefix consensus (n=5f+1, ~68 ms median / ~101 ms p95 finality at 100k TPS eliminating leader-crash tail latency), Ares async execution, Eidos FlatKV, Sedna encrypted mempool, and SIP-3 EVM-only transition (200k+ TPS / 5 Gigagas/s).</p>
 <p class="metric-p"><strong>TPS</strong><br>295.2 max recorded (0.54 observed (1h)). Measures demonstrated / max recorded network capacity rather than idle 1-hour demand (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
-<p class="metric-p"><strong>Max Theoretical TPS</strong><br>200,000+ (Sei Giga: 5 Gigagas/s, Autobahn multi-proposer). Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
+<p class="metric-p"><strong>Max Theoretical TPS</strong><br>200,000+ (Sei Giga: 5 Gigagas/s, Autobahn/Hermes consensus). Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
 <p class="metric-p"><strong>Fees ($)</strong><br>$0.00004 (SEI gas typical transfer). Standardized to USD per transfer at 30 Dec 2026 reference prices ($100 baseline for percentage-fee payment rails).</p>
 <p class="metric-p"><strong>Energy (kWh/tx)</strong><br>~0.0001 kWh/tx (est.). Estimated electricity per transaction.</p>
-<p class="metric-p"><strong>Finality (s)</strong><br>~0.35 sec (Sei Giga; &lt;400 ms launch, targeting &lt;100 ms). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
+<p class="metric-p"><strong>Finality (s)</strong><br>~0.068 sec (Hermes prefix consensus median at 100k TPS; ~101 ms p95; &lt;400 ms Autobahn launch). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
 <p class="metric-p"><strong>Fault Tolerance</strong><br>33%. Maximum adversarial hashpower, stake, or quorum share tolerated before consensus safety or liveness fails.</p>
 <p class="metric-p"><strong>Validators / Hashrate</strong><br>40 active validators. Active consensus security base securing block production and settlement.</p>
 <p class="metric-p"><strong>Accessibility (0.81 / 1.00)</strong><br>Weighted 6-pillar ecosystem reach — Major Exchanges (25%): 90%; Popular Wallets (20%): 80%; Significant DeFi / Reach (20%): 60%; Established Standards (15%): 90%; Major Bridges (10%): 70%; Cost Parity (10%): 95%.</p>
@@ -1703,7 +1703,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.sei.io/" target="_blank" rel="noopener">https://docs.sei.io/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02989 USD (<a href="https://www.coingecko.com/en/search?query=Sei%20%28SEI%29" target="_blank" rel="noopener">CoinGecko — Sei (SEI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 70.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02989 USD (<a href="https://www.coingecko.com/en/search?query=Sei%20%28SEI%29" target="_blank" rel="noopener">CoinGecko — Sei (SEI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 70.6/100.</p>
 </section>
 <section class="asset-source" id="asset-zilliqa-zil">
 <h3>Zilliqa (ZIL)</h3>
@@ -1761,9 +1761,9 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 </section>
 <section class="asset-source" id="asset-radix-xrd">
 <h3>Radix (XRD)</h3>
-<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>Radix Babylon mainnet runs Cerberus as a single unsharded HotStuff instance (~50 DeFi TPS); sharding arrives with Xi&#x27;an (no release date). 500k+ TPS was a Jan 2026 128-shard test.</p>
+<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>Asset-oriented Scrypto L1 currently running unsharded Babylon on mainnet; after the 2026 Foundation transition, community-led hyperscale-rs (HotStuff-2 dynamic sharding, 500k–800k TPS in 128-shard tests) is the leading production candidate for Xi&#x27;an.</p>
 <p class="metric-p"><strong>TPS</strong><br>50 mainnet DeFi capacity (unsharded). Measures demonstrated / max recorded network capacity rather than idle 1-hour demand (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
-<p class="metric-p"><strong>Max Theoretical TPS</strong><br>500,000 (Hyperscale test Jan 2026; Xi&#x27;an pending). Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
+<p class="metric-p"><strong>Max Theoretical TPS</strong><br>800,000 (hyperscale-rs Xi&#x27;an 128-shard test peak; unsharded Babylon live on mainnet). Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
 <p class="metric-p"><strong>Fees ($)</strong><br>$0.0001 (~0.25 XRD median transfer, 50% burned). Standardized to USD per transfer at 30 Dec 2026 reference prices ($100 baseline for percentage-fee payment rails).</p>
 <p class="metric-p"><strong>Energy (kWh/tx)</strong><br>~0.0005 kWh/tx (est.). Per-transaction electricity consumption based on <a href="https://legal.bit2me.com/en/support/solutions/articles/35000299186-mica-sustainability-disclosure" target="_blank" rel="noopener">CCRI MiCA sustainability disclosure (7 Dec 2026)</a> / network power estimates.</p>
 <p class="metric-p"><strong>Finality (s)</strong><br>~1-5 sec (Cerberus/HotStuff). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
@@ -1784,16 +1784,16 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.radixdlt.com/whitepapers" target="_blank" rel="noopener">https://www.radixdlt.com/whitepapers</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.0003819 USD (<a href="https://www.coingecko.com/en/search?query=Radix%20%28XRD%29" target="_blank" rel="noopener">CoinGecko — Radix (XRD)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 69.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.0003819 USD (<a href="https://www.coingecko.com/en/search?query=Radix%20%28XRD%29" target="_blank" rel="noopener">CoinGecko — Radix (XRD)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 69.4/100.</p>
 </section>
 <section class="asset-source" id="asset-dogs-dogs">
 <h3>DOGS (DOGS)</h3>
-<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>DOGS is a TON memecoin launched Aug 2024 via a massive Telegram airdrop in the Dogs mini-app, with 550B max supply (not an Animal Farm BSC token). Host TON/Gram metrics shown.</p>
+<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>Telegram-native meme Jetton on TON. Inherits TON&#x27;s Apr 2026 Catchain 2.0 upgrade (~400 ms blocks, ~0.6–0.8 s finality) and dynamic shardchain scaling.</p>
 <p class="metric-p"><strong>TPS</strong><br>1,542 max recorded (73.5 observed (1h)). Measures demonstrated / max recorded network capacity rather than idle 1-hour demand (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
 <p class="metric-p"><strong>Max Theoretical TPS</strong><br>104,715. Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
 <p class="metric-p"><strong>Fees ($)</strong><br>$0.00069 (~0.001 GRAM Jetton transfer on TON). Standardized to USD per transfer at 30 Dec 2026 reference prices ($100 baseline for percentage-fee payment rails).</p>
 <p class="metric-p"><strong>Energy (kWh/tx)</strong><br>0.00005 kWh/tx (CCRI). Per-transaction electricity consumption based on <a href="https://legal.bit2me.com/en/support/solutions/articles/35000299186-mica-sustainability-disclosure" target="_blank" rel="noopener">CCRI MiCA sustainability disclosure (7 Dec 2026)</a> / network power estimates.</p>
-<p class="metric-p"><strong>Finality (s)</strong><br>~0.8-1 sec (Catchain 2.0; block ~0.4s). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
+<p class="metric-p"><strong>Finality (s)</strong><br>~0.7 sec (TON Catchain 2.0 Apr 2026: ~400 ms blocks, 0.6-0.8 s finality). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
 <p class="metric-p"><strong>Fault Tolerance</strong><br>33%. Maximum adversarial hashpower, stake, or quorum share tolerated before consensus safety or liveness fails.</p>
 <p class="metric-p"><strong>Validators / Hashrate</strong><br>377 validators. Active consensus security base securing block production and settlement.</p>
 <p class="metric-p"><strong>Accessibility (0.66 / 1.00)</strong><br>Weighted 6-pillar ecosystem reach — Major Exchanges (25%): 85%; Popular Wallets (20%): 75%; Significant DeFi / Reach (20%): 30%; Established Standards (15%): 75%; Major Bridges (10%): 35%; Cost Parity (10%): 90%.</p>
@@ -1811,7 +1811,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br>No public whitepaper URL (N/A).</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.254e-05 USD (<a href="https://www.coingecko.com/en/search?query=DOGS%20%28DOGS%29" target="_blank" rel="noopener">CoinGecko — DOGS (DOGS)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 60.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.254e-05 USD (<a href="https://www.coingecko.com/en/search?query=DOGS%20%28DOGS%29" target="_blank" rel="noopener">CoinGecko — DOGS (DOGS)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 60.7/100.</p>
 </section>
 <section class="asset-source" id="asset-paypal">
 <h3>PayPal</h3>
@@ -2004,12 +2004,12 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 </section>
 <section class="asset-source" id="asset-monad-mon">
 <h3>Monad (MON)</h3>
-<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>EVM-compatible L1 launched Nov 2025 with MonadBFT consensus and parallel execution. 300ms blocks and 600ms finality since Jul 2026; 10k TPS is design capacity (recent usage ~63 TPS).</p>
+<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>Parallel-EVM L1 (MonadDB, ~10,000 TPS) launched mainnet Nov 2025; upgraded via MONAD_NINE (Mar 2026), MIP-12 (Jul 2026: cut blocks to 300 ms and finality to 600 ms), and MONAD_TEN (Sep 2026: page-ified storage).</p>
 <p class="metric-p"><strong>TPS</strong><br>103 daily avg peak (10,000+ design capacity). Measures demonstrated / max recorded network capacity rather than idle 1-hour demand (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
 <p class="metric-p"><strong>Max Theoretical TPS</strong><br>10,000+ (design). Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
 <p class="metric-p"><strong>Fees ($)</strong><br>$0.00002 (100 gwei/gas minimum base fee in MON). Standardized to USD per transfer at 30 Dec 2026 reference prices ($100 baseline for percentage-fee payment rails).</p>
 <p class="metric-p"><strong>Energy (kWh/tx)</strong><br>~0.0001 kWh/tx (est.). Per-transaction electricity consumption based on <a href="https://legal.bit2me.com/en/support/solutions/articles/35000299186-mica-sustainability-disclosure" target="_blank" rel="noopener">CCRI MiCA sustainability disclosure (7 Dec 2026)</a> / network power estimates.</p>
-<p class="metric-p"><strong>Finality (s)</strong><br>0.6 sec deterministic (0.3s speculative; block 300ms). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
+<p class="metric-p"><strong>Finality (s)</strong><br>0.6 sec (MIP-12 Jul 2026: 300 ms blocks, 600 ms deterministic MonadBFT finality). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
 <p class="metric-p"><strong>Fault Tolerance</strong><br>33%. Maximum adversarial hashpower, stake, or quorum share tolerated before consensus safety or liveness fails.</p>
 <p class="metric-p"><strong>Validators / Hashrate</strong><br>~196 active validators (cap 200). Active consensus security base securing block production and settlement.</p>
 <p class="metric-p"><strong>Accessibility (0.83 / 1.00)</strong><br>Weighted 6-pillar ecosystem reach — Major Exchanges (25%): 85%; Popular Wallets (20%): 85%; Significant DeFi / Reach (20%): 70%; Established Standards (15%): 95%; Major Bridges (10%): 70%; Cost Parity (10%): 95%.</p>
@@ -2027,7 +2027,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.monad.xyz/" target="_blank" rel="noopener">https://docs.monad.xyz/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.009351 USD (<a href="https://www.coingecko.com/en/search?query=Monad%20%28MON%29" target="_blank" rel="noopener">CoinGecko — Monad (MON)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 61.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.009351 USD (<a href="https://www.coingecko.com/en/search?query=Monad%20%28MON%29" target="_blank" rel="noopener">CoinGecko — Monad (MON)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 61.0/100.</p>
 </section>
 <section class="asset-source" id="asset-polyhedra-network-zkj">
 <h3>Polyhedra Network (ZKJ)</h3>
@@ -2135,7 +2135,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://hyperliquid.gitbook.io/hyperliquid-docs/" target="_blank" rel="noopener">https://hyperliquid.gitbook.io/hyperliquid-docs/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $65.6700 USD (<a href="https://www.coingecko.com/en/search?query=Hyperliquid%20%28HYPE%29" target="_blank" rel="noopener">CoinGecko — Hyperliquid (HYPE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 69.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $65.6700 USD (<a href="https://www.coingecko.com/en/search?query=Hyperliquid%20%28HYPE%29" target="_blank" rel="noopener">CoinGecko — Hyperliquid (HYPE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 69.8/100.</p>
 </section>
 <section class="asset-source" id="asset-dai-dai">
 <h3>Dai (DAI)</h3>
@@ -2220,7 +2220,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 </section>
 <section class="asset-source" id="asset-bittensor-tao">
 <h3>Bittensor (TAO)</h3>
-<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>Decentralized AI network: 144 subnets reward machine-learning work with TAO. Subtensor produces blocks every 12s with GRANDPA finality (~24s); consensus uses a permissioned PoA authority set while Yuma consensus scores subnets. Fees go to block producers since v601 (Dec 2026).</p>
+<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>Decentralized AI network (Subtensor Substrate L1, ~12 s blocks, Yuma Consensus). Deployed dTAO subnet AMM pools (Feb 2025), Root Reborn (mid-2026), and late-2026 post-quantum key transitions.</p>
 <p class="metric-p"><strong>TPS</strong><br>Not published (~1.2 observed). Measures demonstrated / max recorded network capacity rather than idle 1-hour demand (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
 <p class="metric-p"><strong>Max Theoretical TPS</strong><br>Not published. Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
 <p class="metric-p"><strong>Fees ($)</strong><br>$0.02 (~0.000129 TAO extrinsic weight + length fee). Standardized to USD per transfer at 30 Dec 2026 reference prices ($100 baseline for percentage-fee payment rails).</p>
@@ -2229,7 +2229,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <p class="metric-p"><strong>Fault Tolerance</strong><br>33%. Maximum adversarial hashpower, stake, or quorum share tolerated before consensus safety or liveness fails.</p>
 <p class="metric-p"><strong>Validators / Hashrate</strong><br>957 validators (subnets); PoA authority set for consensus. Active consensus security base securing block production and settlement.</p>
 <p class="metric-p"><strong>Accessibility (0.63 / 1.00)</strong><br>Weighted 6-pillar ecosystem reach — Major Exchanges (25%): 85%; Popular Wallets (20%): 65%; Significant DeFi / Reach (20%): 30%; Established Standards (15%): 70%; Major Bridges (10%): 40%; Cost Parity (10%): 85%.</p>
-<p class="metric-p"><strong>Protection (67 out of 100 — How Bittensor (TAO) Answers the 10 Technical Threats)</strong><br>Subtensor GRANDPA finality (~24s), but block-production consensus still relies on a permissioned PoA authority set (5/12, 10/18) and experienced a 2024 halt/key incident.</p>
+<p class="metric-p"><strong>Protection (68 out of 100 — How Bittensor (TAO) Answers the 10 Technical Threats)</strong><br>Subtensor GRANDPA finality (~24s), but block-production consensus still relies on a permissioned PoA authority set (5/12, 10/18) and experienced a 2024 halt/key incident.</p>
 <ol class="threats-ol">
 <li><strong>Access Control, Admin Keys &amp; Freeze Resistance (10/18):</strong> Network governance and validator/masternode admission involve foundation, council, or operator controls that reduce pure keyless censorship resistance.</li>
 <li><strong>Smart-Contract / VM &amp; Logic Surface (12/16):</strong> Exposes a general-purpose Turing-complete smart-contract VM (EVM/CosmWasm/Wasm), carrying standard reentrancy, access-control, and composable DeFi logic risk.</li>
@@ -2240,10 +2240,10 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Native Settlement vs. Bridge / Custodial Exposure (6/6):</strong> Settles natively on its own Layer-1 ledger (or immutable host L1) without requiring lock-and-mint bridges or external custodians for core transfers.</li>
 <li><strong>MEV &amp; Ordering Manipulation Resistance (3/4):</strong> Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.</li>
 <li><strong>Client Diversity &amp; Classical Cryptography (2/4):</strong> Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.</li>
-<li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
+<li><strong>Post-Quantum Readiness (NIST PQC) (1/2):</strong> Late-2026 Subtensor upgrades initiated post-quantum key transitions on Bittensor, though full end-to-end NIST PQC migration across all legacy accounts and wallets remains in progress.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.bittensor.com/" target="_blank" rel="noopener">https://docs.bittensor.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $155.2900 USD (<a href="https://www.coingecko.com/en/search?query=Bittensor%20%28TAO%29" target="_blank" rel="noopener">CoinGecko — Bittensor (TAO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 43.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $155.2900 USD (<a href="https://www.coingecko.com/en/search?query=Bittensor%20%28TAO%29" target="_blank" rel="noopener">CoinGecko — Bittensor (TAO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.4/100.</p>
 </section>
 <section class="asset-source" id="asset-cronos-cro">
 <h3>Cronos (CRO)</h3>
@@ -2270,7 +2270,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://whitepaper.cronos.org/" target="_blank" rel="noopener">https://whitepaper.cronos.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.03161 USD (<a href="https://www.coingecko.com/en/search?query=Cronos%20%28CRO%29" target="_blank" rel="noopener">CoinGecko — Cronos (CRO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 55.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.03161 USD (<a href="https://www.coingecko.com/en/search?query=Cronos%20%28CRO%29" target="_blank" rel="noopener">CoinGecko — Cronos (CRO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 55.8/100.</p>
 </section>
 <section class="asset-source" id="asset-quant-qnt">
 <h3>Quant (QNT)</h3>
@@ -2432,7 +2432,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.jup.ag/" target="_blank" rel="noopener">https://docs.jup.ag/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1951 USD (<a href="https://www.coingecko.com/en/search?query=Jupiter%20%28JUP%29" target="_blank" rel="noopener">CoinGecko — Jupiter (JUP)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 62.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1951 USD (<a href="https://www.coingecko.com/en/search?query=Jupiter%20%28JUP%29" target="_blank" rel="noopener">CoinGecko — Jupiter (JUP)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 62.1/100.</p>
 </section>
 <section class="asset-source" id="asset-mantle-mnt">
 <h3>Mantle (MNT)</h3>
