@@ -4555,5 +4555,54 @@
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
     ]
+  },
+  {
+    "logo": "logos/alipay.svg",
+    "name": "Alipay",
+    "tps": "544,000 peak recorded (Singles' Day on OceanBase Multi-Paxos)",
+    "maxTheoreticalTps": "544,000+ (horizontally sharded OceanBase distributed SQL)",
+    "fees": "$0.60 (on $100 domestic merchant payment: ~0.55%-0.60% Mainland China QR/merchant rate; 1.5%-3.0% cross-border via Antom)",
+    "energy": "N/A (centralized)",
+    "finality": "1-2 sec (internal Alipay OceanBase wallet ledger; T+1 to T+4 merchant bank settlement; 7-15d dispute / 30-60d resolution window)",
+    "faultTolerance": "N/A (centralized)",
+    "validatorsHashrate": "N/A (centralized)",
+    "whitepaper": "https://global.alipay.com/docs/ac/platform/overview",
+    "comment": "Ant Group centralized super-app & payment network (1B+ users, Alipay+ global merchant rail); recorded 544,000 peak payment TPS on Singles' Day using OceanBase Multi-Paxos distributed SQL. Privately held (price N/A).",
+    "protectedAgainstAttacks": "48 out of 100",
+    "accessibilityScore": "0.73",
+    "price": "N/A",
+    "securityNote": "Centralized Ant Group / OceanBase rail: 9/9 enterprise multi-DC Multi-Paxos uptime and no public smart-contract surface, but 0/18 on freeze/censorship resistance, 3/14 on finality due to operator clawback/dispute reversals, and 1/12 single-operator control.",
+    "accessibilityBreakdown": [
+      65,
+      90,
+      60,
+      85,
+      50,
+      85
+    ],
+    "protectionBreakdown": [
+      0,
+      13,
+      11,
+      3,
+      1,
+      9,
+      5,
+      4,
+      2,
+      0
+    ],
+    "protectionAnswers": [
+      "Alipay is a centralized permissioned rail operated by Ant Group: the operator and regulators hold full administrative authority to freeze accounts, block merchants, hold balances, and censor transactions.",
+      "Does not expose a public user-programmable smart-contract VM, avoiding public reentrancy or flash-loan exploits, though closed backend APIs and payment-gateway integrations remain attack targets.",
+      "No decentralized public consensus exists to 51%-attack; ledger integrity relies on Ant Group's internal Multi-Paxos OceanBase clusters, enterprise HSMs, and physically redundant datacenters rather than public stake.",
+      "Internal OceanBase wallet ledger updates in 1–2s (merchant bank payouts settle T+1 to T+4); native wallet transfers lack 180-day card chargebacks, but remain subject to Ant Group dispute holds (7–15d defense / 30–60d resolution) and unilateral operator reversals (3/14).",
+      "Operated by a single corporate entity (Ant Group); Sybil attacks are prevented via KYC/regulatory permissioning rather than decentralized consensus, scoring 1/12 on operator decentralization.",
+      "Enterprise geo-redundant active-active datacenters running OceanBase Multi-Paxos (RPO = 0, proven at 544,000 peak TPS during Singles' Day) deliver near-99.999% payment-switch availability.",
+      "Settles natively across regulated banking/clearing rails and Alipay+ partner wallets without crypto cross-chain bridges, with minor counterparty exposure across correspondent and acquiring banks.",
+      "Fixed-price retail payment authorization has no public mempool or AMM slippage pool, preventing blockchain-style sandwich and front-running attacks (4/4).",
+      "Uses standard TLS/HSM/SM2/RSA enterprise cryptography and open-sourced OceanBase SQL engine, but payment ledger operation remains closed-source and centrally verified by Ant Group.",
+      "Relies on classical public-key cryptography (RSA/ECDSA/SM2/TLS) without active public NIST PQC settlement signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ]
   }
 ]

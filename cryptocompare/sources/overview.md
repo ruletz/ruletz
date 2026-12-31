@@ -1,6 +1,6 @@
 # Overview
 
-Crypto Technical Comparison — metric definitions, empirically weighted technical security methodology, and delisting log (93 active assets, 30 Dec 2026 snapshot).
+Crypto Technical Comparison — metric definitions, empirically weighted technical security methodology, and delisting log (94 active assets, 30 Dec 2026 snapshot).
 
 Interactive comparison: [../index.html](../) · Per-asset sources: [index.html](./) · Machine-readable dataset: [data.json](./data.json).
 

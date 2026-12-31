@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><link href="/black.ico" rel="icon" type="image/x-icon"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Methodology, scoring formula, per-asset sources and fact-check for the Crypto Technical Comparison (30 Dec 2026 snapshot, 93 active assets)."><link rel="canonical" href="https://cryptocompare.ruletz.com/sources/"><title>Sources — Crypto Technical Comparison</title>
+<html lang="en"><head><meta charset="UTF-8"><link href="/black.ico" rel="icon" type="image/x-icon"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Methodology, scoring formula, per-asset sources and fact-check for the Crypto Technical Comparison (30 Dec 2026 snapshot, 94 active assets)."><link rel="canonical" href="https://cryptocompare.ruletz.com/sources/"><title>Sources — Crypto Technical Comparison</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#ffffff;color:#111111;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.55;padding:28px 18px 60px}
@@ -37,7 +37,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 .threats-ol{margin:5px 0 8px;padding-left:22px}
 .threats-ol li{font-size:13px;line-height:1.5;margin:3px 0;color:#111111}
 </style></head><body><div class="wrap">
-<header><div><h1>Sources</h1><p class="muted">Crypto Technical Comparison · Last updated 30 December 2026 · 93 active assets</p></div><nav><a class="pill" href="../">← Back to comparison</a><a class="pill" href="overview.md">Overview</a></nav></header>
+<header><div><h1>Sources</h1><p class="muted">Crypto Technical Comparison · Last updated 30 December 2026 · 94 active assets</p></div><nav><a class="pill" href="../">← Back to comparison</a><a class="pill" href="overview.md">Overview</a></nav></header>
 <div class="card"><h2>Overview</h2>
 <p class="muted">Each column in the comparison table is defined below (click any row in the main table to inspect its full breakdown):</p>
 <p class="metric-p"><strong>Cryptocurrency</strong><br>Asset and ticker symbol. Host-chain tokens (ERC-20 on Ethereum, SPL on Solana, TRC-20 on TRON, Jettons on TON) inherit their settlement layer's consensus metrics while being evaluated independently on contract controls and accessibility. Fraudulent or unverifiable projects are delisted rather than mixed with technical specifications.</p>
@@ -58,7 +58,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <p class="metric-p"><strong>Corrected Price</strong><br>Experimental relative-valuation indicator scaling current market Price by the asset's Score relative to the dataset average (<code>Price × (Score / AvgScore)</code>). Not financial advice.</p>
 <p class="metric-p"><strong>Score (0–100)</strong><br>Relative-first weighted score. Every metric is first normalized strictly relative to the dataset's live <code>min</code> and <code>max</code> (<code>value / max</code> for higher-is-better; <code>[min, max]</code> relative for lower-is-better), with <strong>Protection</strong> also weighted internally across the 10 empirical attack vectors before <code>protection / max(protection)</code>. Those relative values are then weighted with diminishing returns (28% TPS linear to 300k then tapering 300k → 5M, 20% Finality tapering under 1 s, 26% Security tapering beyond safe 70/100, 12% Fees in USD, 9% Energy, 5% Accessibility) and multiplied by <code>SafetyMult (0.72 + 0.28 × Security)</code> and <code>AvailMult (0.90 + 0.10 × Accessibility)</code>.</p>
 </div>
-<div class="card"><h2>Per-asset sources (93 active assets)</h2><section class="asset-source" id="asset-bitcoin-btc">
+<div class="card"><h2>Per-asset sources (94 active assets)</h2><section class="asset-source" id="asset-bitcoin-btc">
 <h3>Bitcoin (BTC)</h3>
 <p class="metric-p"><strong>Comment / Architecture Overview</strong><br>First cryptocurrency (2009); proof-of-work, 21 million cap, ~10-minute blocks. Settlement is probabilistic; six confirmations is the usual convention.</p>
 <p class="metric-p"><strong>TPS</strong><br>13.5 max recorded (~7-10 typical capacity). Measures demonstrated / max recorded network capacity rather than idle 1-hour demand (sources: <a href="https://chainspect.app/dashboard" target="_blank" rel="noopener">Chainspect</a>, <a href="https://openchainbench.com/benchmarks/l1-finality" target="_blank" rel="noopener">OpenChainBench</a>, and official protocol telemetry (Dec 2026)).</p>
@@ -1920,6 +1920,33 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.skrill.com/en/footer/terms-conditions/skrillaccounttermsofuse/" target="_blank" rel="noopener">https://www.skrill.com/en/footer/terms-conditions/skrillaccounttermsofuse/</a>.</p>
 <p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: N/A (privately held subsidiary of Paysafe (no standalone public stock quote; N/A)). Score (0–100): 26.8/100.</p>
+</section>
+<section class="asset-source" id="asset-alipay">
+<h3>Alipay</h3>
+<p class="metric-p"><strong>Comment / Architecture Overview</strong><br>Ant Group centralized super-app &amp; payment network (1B+ users, Alipay+ global merchant rail); recorded 544,000 peak payment TPS on Singles&#x27; Day using OceanBase Multi-Paxos distributed SQL. Privately held (price N/A).</p>
+<p class="metric-p"><strong>TPS</strong><br>544,000 peak recorded (Singles&#x27; Day on OceanBase Multi-Paxos). Measures demonstrated / max recorded network capacity rather than idle 1-hour demand (sources: Ant Group / OceanBase Singles' Day telemetry).</p>
+<p class="metric-p"><strong>Max Theoretical TPS</strong><br>544,000+ (horizontally sharded OceanBase distributed SQL). Upper protocol design or lab-benchmark ceiling under ideal conditions.</p>
+<p class="metric-p"><strong>Fees ($)</strong><br>$0.60 (on $100 domestic merchant payment: ~0.55%-0.60% Mainland China QR/merchant rate; 1.5%-3.0% cross-border via Antom). Standardized to USD per transfer at 30 Dec 2026 reference prices ($100 baseline for percentage-fee payment rails).</p>
+<p class="metric-p"><strong>Energy (kWh/tx)</strong><br>N/A (centralized). Per-transaction electricity consumption not publicly disclosed for centralized datacenter rail.</p>
+<p class="metric-p"><strong>Finality (s)</strong><br>1-2 sec (internal Alipay OceanBase wallet ledger; T+1 to T+4 merchant bank settlement; 7-15d dispute / 30-60d resolution window). Time until a transaction is settled/realised on the ledger or recipient bank account (sources: Alipay / Antom merchant settlement rules).</p>
+<p class="metric-p"><strong>Fault Tolerance</strong><br>N/A (centralized). Internal Multi-Paxos datacenter replication rather than permissionless public consensus.</p>
+<p class="metric-p"><strong>Validators / Hashrate</strong><br>N/A (centralized). Operated by Ant Group's centralized infrastructure.</p>
+<p class="metric-p"><strong>Accessibility (0.73 / 1.00)</strong><br>Weighted 6-pillar ecosystem reach — Major Exchanges (25%): 65%; Popular Wallets (20%): 90%; Significant DeFi / Reach (20%): 60%; Established Standards (15%): 85%; Major Bridges (10%): 50%; Cost Parity (10%): 85%.</p>
+<p class="metric-p"><strong>Protection (48 out of 100 — How Alipay Answers the 10 Technical Threats)</strong><br>Centralized Ant Group / OceanBase rail: 9/9 enterprise multi-DC Multi-Paxos uptime and no public smart-contract surface, but 0/18 on freeze/censorship resistance, 3/14 on finality due to operator clawback/dispute reversals, and 1/12 single-operator control.</p>
+<ol class="threats-ol">
+<li><strong>Access Control, Admin Keys &amp; Freeze Resistance (0/18):</strong> Alipay is a centralized permissioned rail operated by Ant Group: the operator and regulators hold full administrative authority to freeze accounts, block merchants, hold balances, and censor transactions.</li>
+<li><strong>Smart-Contract / VM &amp; Logic Surface (13/16):</strong> Does not expose a public user-programmable smart-contract VM, avoiding public reentrancy or flash-loan exploits, though closed backend APIs and payment-gateway integrations remain attack targets.</li>
+<li><strong>51% / Majority Consensus Cost (11/15):</strong> No decentralized public consensus exists to 51%-attack; ledger integrity relies on Ant Group&#x27;s internal Multi-Paxos OceanBase clusters, enterprise HSMs, and physically redundant datacenters rather than public stake.</li>
+<li><strong>Finality, Double-Spend &amp; Reversal Resistance (3/14):</strong> Internal OceanBase wallet ledger updates in 1–2s (merchant bank payouts settle T+1 to T+4); native wallet transfers lack 180-day card chargebacks, but remain subject to Ant Group dispute holds (7–15d defense / 30–60d resolution) and unilateral operator reversals (3/14).</li>
+<li><strong>Validator / Sequencer Decentralization &amp; Sybil (1/12):</strong> Operated by a single corporate entity (Ant Group); Sybil attacks are prevented via KYC/regulatory permissioning rather than decentralized consensus, scoring 1/12 on operator decentralization.</li>
+<li><strong>Network DoS / Spam, Eclipse/BGP &amp; Uptime (9/9):</strong> Enterprise geo-redundant active-active datacenters running OceanBase Multi-Paxos (RPO = 0, proven at 544,000 peak TPS during Singles&#x27; Day) deliver near-99.999% payment-switch availability.</li>
+<li><strong>Native Settlement vs. Bridge / Custodial Exposure (5/6):</strong> Settles natively across regulated banking/clearing rails and Alipay+ partner wallets without crypto cross-chain bridges, with minor counterparty exposure across correspondent and acquiring banks.</li>
+<li><strong>MEV &amp; Ordering Manipulation Resistance (4/4):</strong> Fixed-price retail payment authorization has no public mempool or AMM slippage pool, preventing blockchain-style sandwich and front-running attacks (4/4).</li>
+<li><strong>Client Diversity &amp; Classical Cryptography (2/4):</strong> Uses standard TLS/HSM/SM2/RSA enterprise cryptography and open-sourced OceanBase SQL engine, but payment ledger operation remains closed-source and centrally verified by Ant Group.</li>
+<li><strong>Post-Quantum Readiness (NIST PQC) (0/2):</strong> Relies on classical public-key cryptography (RSA/ECDSA/SM2/TLS) without active public NIST PQC settlement signatures; exposed on a 10–15 year (2030s CRQC) horizon.</li>
+</ol>
+<p class="metric-p"><strong>Primary Source</strong><br><a href="https://global.alipay.com/docs/ac/platform/overview" target="_blank" rel="noopener">https://global.alipay.com/docs/ac/platform/overview</a>.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: N/A (privately held Ant Group). Score (0–100): 50.9/100.</p>
 </section>
 <section class="asset-source" id="asset-american-express">
 <h3>American Express</h3>
