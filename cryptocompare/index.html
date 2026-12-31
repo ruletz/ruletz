@@ -5066,19 +5066,19 @@
         //   * Accessibility weighted lower (5% base + 0.90..1.00 availability multiplier)
         function clamp01(v) { return Math.max(0, Math.min(1, v)); }
         function relTps(v, b) {
-            if (!Number.isFinite(v) || v <= 0) return 0.15;
+            if (!Number.isFinite(v) || v <= 0) return 0;
             const hi = Math.max(b.max, 5000000);
-            const knee = Math.min(300000, hi);
+            const knee = 300000;
             if (v <= knee) {
-                return v >= b.min ? 0.90 * clamp01(Math.log10(v / b.min + 1) / Math.log10(knee / b.min + 1)) : 0;
+                return 0.90 * clamp01(v / knee);
             }
-            return clamp01(0.90 + 0.10 * clamp01(Math.log10(v / knee) / Math.log10(hi / knee)));
+            return clamp01(0.90 + 0.10 * clamp01((v - knee) / (hi - knee)));
         }
         function scoreThroughput(tps, maxTheo) {
             const live = Number.isFinite(tps) ? tps : maxTheo;
             const peak = Number.isFinite(maxTheo) ? maxTheo : tps;
-            if (!Number.isFinite(live) || !Number.isFinite(peak)) return 0.15;
-            return clamp01(0.35 * relTps(live, bounds.tps) + 0.65 * relTps(peak, bounds.maxTheoreticalTps));
+            if (!Number.isFinite(live) || !Number.isFinite(peak)) return 0;
+            return clamp01(0.30 * relTps(live, bounds.tps) + 0.70 * relTps(peak, bounds.maxTheoreticalTps));
         }
         function scoreFinality(finS) {
             if (!Number.isFinite(finS) || finS <= 0) return 0.20;
@@ -5110,7 +5110,7 @@
             const cSc = scoreLowerBetter(m.fees, bounds.fees);
             const eSc = scoreLowerBetter(m.energy, bounds.energy);
             const aSc = Number.isFinite(m.accessibility) ? clamp01(m.accessibility / bounds.accessibility.max) : 0.35;
-            const core = 0.25 * tSc + 0.21 * fSc + 0.27 * sSc + 0.13 * cSc + 0.09 * eSc + 0.05 * aSc;
+            const core = 0.28 * tSc + 0.20 * fSc + 0.26 * sSc + 0.12 * cSc + 0.09 * eSc + 0.05 * aSc;
             const safetyMult = 0.72 + 0.28 * sSc;
             const availMult = 0.90 + 0.10 * aSc;
             return { ...item, score: 100 * core * safetyMult * availMult };

@@ -15,7 +15,7 @@ Asset and ticker symbol. Host-chain tokens (ERC-20, SPL, TRC-20, Jettons) inheri
 Demonstrated or maximum recorded network throughput in transactions per second (or stated operational capacity where peak telemetry is unpublished), measuring what the chain can actually handle rather than idle 1-hour demand.
 
 **Max Theoretical TPS**  
-Upper architectural or benchmark throughput ceiling under ideal conditions (sharding, parallel execution, or lab stress tests). Weighted heavier than current peak (65% vs 35%), rising steeply up to **300,000 TPS** (0.90) and tapering with **diminishing returns from 300,000 to 5,000,000 TPS** (0.90 to 1.00).
+Upper architectural or benchmark throughput ceiling under ideal conditions (sharding, parallel execution, or lab stress tests). Weighted heavier than current peak (70% vs 30%), scaling **linearly (`value / 300,000`)** up to global-demand **300,000 TPS** (0.90) so chains unable to handle global demand are not inflated by a log curve, then tapering with **diminishing returns from 300,000 to 5,000,000 TPS** (0.90 to 1.00).
 
 **Fees ($)**  
 Typical cost to execute a standard transfer, standardized into **USD per transaction** at 30 Dec 2026 reference prices so all networks share a single unit (percentage-based payment processors are evaluated on a standard $100 transfer baseline, with native gas/fee formulas preserved in tooltips and per-asset notes).
@@ -54,7 +54,7 @@ Percentage difference between Corrected Price and current market Price (`(Score 
 Experimental relative-valuation indicator scaling current market Price by the asset's Score relative to the dataset average (`Corrected Price = Price × (Score / AvgScore)`). Not financial advice.
 
 **Score (`0–100`)**  
-Relative-first weighted score. Every metric is first normalized strictly relative to the dataset's observed `min` and `max` (`value / max` for higher-is-better metrics; `[min, max]` relative for lower-is-better metrics), with **Protection** also weighted internally across the 10 empirical attack vectors before `protection / max(protection)`. Those relative scores are then weighted with diminishing returns (`25%` TPS heavier on max theoretical and tapering past `300k → 5M`, `21%` Finality tapering under `1 s`, `27%` Security tapering beyond safe `70/100`, `13%` Fees in USD, `9%` Energy, `5%` Accessibility) and multiplied by `SafetyMult (0.72 + 0.28 × Security)` and `AvailMult (0.90 + 0.10 × Accessibility)`.
+Relative-first weighted score. Every metric is first normalized strictly relative to the dataset's observed `min` and `max` (`value / max` for higher-is-better metrics; `[min, max]` relative for lower-is-better metrics), with **Protection** also weighted internally across the 10 empirical attack vectors before `protection / max(protection)`. Those relative scores are then weighted with diminishing returns (`28%` TPS linear to `300k` then tapering `300k → 5M`, `20%` Finality tapering under `1 s`, `26%` Security tapering beyond safe `70/100`, `12%` Fees in USD, `9%` Energy, `5%` Accessibility) and multiplied by `SafetyMult (0.72 + 0.28 × Security)` and `AvailMult (0.90 + 0.10 × Accessibility)`.
 
 ---
 
