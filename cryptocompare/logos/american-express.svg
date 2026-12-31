@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#016fd0"/>
+  <text x="32" y="30" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="14" fill="#ffffff">AMEX</text>
+  <rect x="14" y="36" width="36" height="3" rx="1.5" fill="#ffffff" opacity="0.85"/>
+</svg>

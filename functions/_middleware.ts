@@ -86,6 +86,10 @@ export const onRequest = async (context: {
       return Response.redirect(new URL('/yt-frame-downloader' + url.search, url.origin).toString(), 302);
     }
 
+    if (lower === '/support/crypto') {
+      return Response.redirect(new URL('/crypto' + url.search, url.origin).toString(), 302);
+    }
+
     const res = await context.next();
     if (shouldRenderHtmlError(context.request, res)) {
       return renderStampError(res.status);
