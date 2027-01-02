@@ -40,6 +40,9 @@ Ecosystem availability across six pillars — Major Exchanges top 25 by volume (
 **Protection (`X out of 100`)**  
 Purely technical protocol security across 10 empirically weighted threat vectors calibrated from Chainalysis/Immunefi loss data, OWASP Smart Contract risks, and NIST FIPS 203–205 post-quantum timelines (with PQC weighted at 2/100). Scoring rises steeply up to the **safe threshold (70/100 → 0.85)** and tapers with **diminishing returns beyond safe** (0.85 to 1.00), paired with a global safety multiplier (`0.72 + 0.28 × S`).
 
+**Privacy (`X out of 100`)**  
+Common-sense 6-item privacy score applied equally to every crypto and fiat rail: **Sender / Graph Unlinkability (`25`)**, **Receiver / Address Unlinkability (`25`)**, **Amount & Balance Confidentiality (`25`)**, **Default Privacy Enforcement (`10`)**, **KYC-Free & No-Operator Surveillance (`10`)**, and **Network & IP Metadata Obfuscation (`5`)**. Weighted as a core pillar (`16%`) in `Score`, rising linearly up to standard privacy (`75/100 → 0.88`) and tapering with diminishing returns above `75/100` (`0.88 → 1.00`).
+
 **Source**  
 Direct link to the protocol's primary whitepaper, yellow paper, technical specification, or official network rulebook.
 
@@ -56,7 +59,7 @@ Percentage difference between Corrected Price and current market Price (`(Score 
 Experimental relative-valuation indicator scaling current market Price by the asset's Score relative to the dataset average (`Corrected Price = Price × (Score / AvgScore)`). Not financial advice.
 
 **Score (`0–100`)**  
-Relative-first weighted score. Every metric is first normalized strictly relative to the dataset's observed `min` and `max` (`value / max` for higher-is-better metrics; `[min, max]` relative for lower-is-better metrics), with **Protection** also weighted internally across the 10 empirical attack vectors before `protection / max(protection)`. Those relative scores are then weighted with diminishing returns (`28%` TPS linear to `300k` then tapering `300k → 5M`, `20%` Finality tapering under `1 s`, `26%` Security tapering beyond safe `70/100`, `12%` Fees in USD, `9%` Energy, `5%` Accessibility) and multiplied by `SafetyMult (0.72 + 0.28 × Security)` and `AvailMult (0.90 + 0.10 × Accessibility)`.
+Relative-first weighted score. Every metric is first normalized strictly relative to the dataset's observed `min` and `max` (`value / max` for higher-is-better metrics; `[min, max]` relative for lower-is-better metrics), with **Protection** and **Privacy** also weighted internally across their respective 10-vector and 6-vector models before `value / max`. Those relative scores are then weighted with diminishing returns (`23%` TPS linear to `300k` then tapering `300k → 5M`, `22%` Security tapering beyond safe `70/100`, `17%` Finality tapering under `1 s`, `16%` Privacy tapering beyond standard `75/100`, `10%` Fees in USD, `7%` Energy, `5%` Accessibility) and multiplied by `SafetyMult (0.72 + 0.28 × Security)` and `AvailMult (0.90 + 0.10 × Accessibility)`.
 
 ---
 

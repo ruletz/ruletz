@@ -389,12 +389,13 @@
                         <th data-col="8" onclick="sortTable(8)">Validators / Hashrate</th>
                         <th data-col="9" onclick="sortTable(9)" title="Weighted 0–1 score: Exchanges 25%, Wallets 20%, DeFi 20%, Standards 15%, Bridges 10%, Cost Parity 10%">Accessibility</th>
                         <th data-col="10" onclick="sortTable(10)" title="Empirically weighted 10-vector technical security score out of 100 (click any row for vector breakdown)">Protection</th>
-                        <th data-col="11" onclick="sortTable(11)">Source</th>
-                        <th data-col="12" onclick="sortTable(12)">Comment</th>
-                        <th data-col="13" onclick="sortTable(13)">Price</th>
-                        <th data-col="14" onclick="sortTable(14)">Price Discrepancy</th>
-                        <th data-col="15" onclick="sortTable(15)">Corrected Price</th>
-                        <th data-col="16" onclick="sortTable(16)" title="Relative 0–100 score: normalized against dataset min/max first (with Protection also weighted internally across 10 threats), then weighted with diminishing returns">Score</th>
+                        <th data-col="11" onclick="sortTable(11)" title="6-vector common-sense privacy score out of 100: Sender (25), Receiver (25), Balance (25), Default (10), KYC-Free (10), Network/IP (5) — click any row for breakdown">Privacy</th>
+                        <th data-col="12" onclick="sortTable(12)">Source</th>
+                        <th data-col="13" onclick="sortTable(13)">Comment</th>
+                        <th data-col="14" onclick="sortTable(14)">Price</th>
+                        <th data-col="15" onclick="sortTable(15)">Price Discrepancy</th>
+                        <th data-col="16" onclick="sortTable(16)">Corrected Price</th>
+                        <th data-col="17" onclick="sortTable(17)" title="Relative 0–100 score: normalized against dataset min/max first (with Protection & Privacy also weighted internally), then weighted with diminishing returns">Score</th>
                     </tr>
                 </thead>
                 <tbody id="cryptoTableBody"></tbody>
@@ -413,6 +414,14 @@
     <script>
         const TECH_VECTORS = [{"key": "access", "name": "Access Control, Admin Keys & Freeze Resistance", "max": 18, "desc": "Absence of privileged mint/pause/blacklist/upgrade admin keys or single-operator freeze/censorship power (~40–50% of all crypto losses stem from key & access-control compromises — Chainalysis/Immunefi)."}, {"key": "vm", "name": "Smart-Contract / VM & Logic Surface", "max": 16, "desc": "Simplicity and battle-tested safety of execution logic (~89% of on-chain DeFi code exploits target smart-contract/protocol logic & oracle dependencies — Immunefi/OWASP)."}, {"key": "consensus", "name": "51% / Majority Consensus Cost", "max": 15, "desc": "Economic hashpower or staked-capital cost (plus slashing) required to hijack consensus and rewrite ledger state."}, {"key": "finality", "name": "Finality, Double-Spend & Reversal Resistance", "max": 14, "desc": "Technical irreversibility once settled: deterministic BFT finality or deep PoW work vs. shallow reorg windows or 120–180d chargeback clawbacks."}, {"key": "decent", "name": "Validator / Sequencer Decentralization & Sybil", "max": 12, "desc": "Permissionless node participation and Nakamoto distribution vs. single L2 sequencers, small PoA/DPoS committees, or single corporate switches."}, {"key": "network", "name": "Network DoS / Spam, Eclipse/BGP & Uptime", "max": 9, "desc": "Resilience against P2P flooding, eclipse/routing attacks, zero-fee spam exhaustion, and unplanned mainnet halts."}, {"key": "bridge", "name": "Native Settlement vs. Bridge / Custodial Exposure", "max": 6, "desc": "Direct native L1 settlement vs. reliance on cross-chain lock-and-mint bridges, multisig relayers, or off-chain custodians."}, {"key": "mev", "name": "MEV & Ordering Manipulation Resistance", "max": 4, "desc": "Resistance to front-running, sandwich attacks, and toxic block-builder ordering extraction."}, {"key": "clients", "name": "Client Diversity & Classical Cryptography", "max": 4, "desc": "Multiple independent consensus/execution node implementations (mitigating monoculture bugs) and battle-tested classical primitives."}, {"key": "pqc", "name": "Post-Quantum Readiness (NIST PQC)", "max": 2, "desc": "Mainnet post-quantum cryptography readiness. Weighted at 2% (0% of historical losses; CRQC estimated 10–15 yrs out in the 2030s, per NIST FIPS 203–205 transition timeline)."}];
         const ACC_PILLARS = ['Exchanges (25%)','Wallets (20%)','DeFi/Reach (20%)','Standards (15%)','Bridges (10%)','Cost Parity (10%)'];
+        const PRIVACY_VECTORS = [
+            { name: 'Sender / Graph Unlinkability', max: 25, desc: 'Cryptographic protection of the sender and transaction graph against public and operator chain analysis.' },
+            { name: 'Receiver / Address Unlinkability', max: 25, desc: 'One-time stealth or shielded recipient addresses preventing observers from linking incoming payments.' },
+            { name: 'Amount & Balance Confidentiality', max: 25, desc: 'Cryptographic hiding of transfer amounts and wallet balances from both public observers and network operators.' },
+            { name: 'Default Privacy Enforcement', max: 10, desc: 'Whether privacy is mandatory/on-by-default across all transactions rather than opt-in.' },
+            { name: 'KYC-Free & No-Operator Surveillance', max: 10, desc: 'Permissionless key generation with zero protocol KYC/biometrics and no central operator logging identities.' },
+            { name: 'Network & IP Metadata Obfuscation', max: 5, desc: 'Dandelion++, native Tor/I2P P2P broadcast, or private/encrypted mempool dissemination.' }
+        ];
         const data = [
   {
     "logo": "logos/bitcoin-btc.png",
@@ -461,6 +470,24 @@
       "Simple UTXO transfer semantics without native AMM pools leave virtually no sandwich or DEX front-running surface on L1.",
       "Uses battle-tested secp256k1 ECDSA, BIP-340 Schnorr, and SHA-256 primitives, but ~97%+ of listening nodes run Bitcoin Core (with minority Knots/btcd/libbitcoin nodes), leaving single-client consensus-bug exposure.",
       "No mainnet post-quantum signatures deployed yet; legacy P2PK and reused addresses expose raw secp256k1 public keys on-chain against a future 2030s CRQC."
+    ],
+    "privacyBreakdown": [
+      9,
+      10,
+      3,
+      0,
+      10,
+      4
+    ],
+    "privacyScore": "36 out of 100",
+    "privacyNote": "Transparent UTXO L1 (public amounts and ledger graph), strengthened by HD fresh-address rotation, BIP-352 Silent Payments, CoinJoin/PayJoin v2, keyless no-KYC, and native Tor/I2P node support.",
+    "privacyAnswers": [
+      "All UTXO inputs/outputs are permanently public on-chain, though opt-in CoinJoin and PayJoin v2 break common-input-ownership clustering.",
+      "HD wallets rotate fresh receive addresses per payment, and BIP-352 Silent Payments enable non-interactive stealth receiving in supporting wallets.",
+      "All transfer amounts and UTXO values are permanently plaintext on L1 (minimal Lightning off-chain payment hiding earns 3/25).",
+      "No protocol-default on-chain privacy; every L1 transaction is transparent by default (0/10).",
+      "Purely permissionless PoW protocol with zero KYC or operator surveillance (10/10).",
+      "Mature native Tor v3 and I2P support in Bitcoin Core and major wallets protects node and broadcast IP metadata (4/5)."
     ]
   },
   {
@@ -510,6 +537,24 @@
       "Public mempool and composable DeFi pools create intense sandwiching, arbitrage, and Proposer-Builder Separation (PBS) block-builder concentration.",
       "Industry-best multi-client diversity across 4+ execution clients (Geth, Nethermind, Besu, Erigon/Reth) and 5+ consensus clients (Lighthouse, Prysm, Teku, Nimbus, Lodestar), preventing single-client consensus splits.",
       "ECDSA and BLS12-381 remain pre-quantum; EIP-7702/account-abstraction and The Splurge roadmap lay groundwork for hash/lattice PQC migration, not yet active on mainnet."
+    ],
+    "privacyBreakdown": [
+      10,
+      11,
+      10,
+      1,
+      10,
+      2
+    ],
+    "privacyScore": "44 out of 100",
+    "privacyNote": "Transparent persistent-account L1 by default, augmented by finalized ERC-5564 stealth addresses, Railgun ZK DeFi privacy, and 0xbow Privacy Pools (opt-in smart-contract privacy).",
+    "privacyAnswers": [
+      "Default L1 accounts are persistent and fully public, but mature opt-in ZK pools (Railgun, 0xbow Privacy Pools) allow cryptographic sender unlinkability.",
+      "Finalized ERC-5564 / ERC-6538 stealth-address standards (Umbra, Fluidkey) and ZK pools enable unlinkable receiving, though unused by default.",
+      "Default ETH/ERC-20 balances are plaintext on-chain; opt-in ZK pools (Railgun) hide shielded balances and DeFi interactions.",
+      "Strictly opt-in smart-contract / wallet tooling; vast majority of Ethereum transactions remain fully public (1/10).",
+      "Permissionless PoS L1 with zero protocol-level KYC or operator surveillance.",
+      "Public mempool and centralized RPC providers (Infura/Alchemy) expose IP metadata unless using self-hosted nodes or Tor/VPN."
     ]
   },
   {
@@ -559,6 +604,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -608,6 +671,24 @@
       "High-frequency DEX orderflow attracts intense sandwich/arbitrage MEV and Jito block-engine ordering dynamics.",
       "Operates two independent mainnet validator codebases — Anza Agave (Rust) and Jump Firedancer (C/C++) — alongside standard Ed25519 and SHA-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      16,
+      2,
+      9,
+      2
+    ],
+    "privacyScore": "37 out of 100",
+    "privacyNote": "Token-2022 Confidential Transfers / Confidential Balances (ElGamal + ZK proofs) restored on mainnet in Jun 2026 — encrypts token amounts and balances while keeping addresses/graph public and supporting optional mint auditor keys.",
+    "privacyAnswers": [
+      "Sender accounts and transaction graphs remain fully transparent on-chain even when using Token-2022 Confidential Transfers.",
+      "Recipient token accounts remain publicly visible on-chain without protocol-level stealth addresses.",
+      "Token-2022 Confidential Transfers (restored Jun 2026) encrypt token balances and transfer amounts with ElGamal + ZK proofs (optional global mint auditor key supported; native SOL transfers remain plaintext).",
+      "Opt-in Token-2022 extension rather than default L1 privacy (2/10).",
+      "Permissionless PoS L1 with no protocol KYC, with optional mint-level compliance auditor keys (9/10).",
+      "Centralized RPC providers and leader forwarding expose user IP metadata unless masked externally."
     ]
   },
   {
@@ -657,6 +738,24 @@
       "Post-Maxwell/Fermi builder and mempool protections cut malicious sandwich MEV by ~95%, though 45-validator PoSA leader ordering remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      8,
+      2
+    ],
+    "privacyScore": "18 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless wallet creation without protocol KYC, though council/exchange-backed governance and RPC infrastructure increase metadata centralization (8/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -706,6 +805,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      5,
+      1
+    ],
+    "privacyScore": "14 out of 100",
+    "privacyNote": "Transparent public token ledger with centralized issuer/exchange freeze/blacklist controls and heavy KYC/compliance monitoring at mint, redemption, and CEX rails.",
+    "privacyAnswers": [
+      "Persistent public host-chain addresses expose full sender history to chain-analysis firms and issuer compliance monitoring.",
+      "Persistent public recipient addresses expose all incoming balances and transfers.",
+      "All token balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No default privacy (0/10).",
+      "Self-custody transfers don't require on-chain KYC, but centralized issuer/exchange freeze/blacklist keys and mandatory KYC at mint/redemption limit surveillance resistance (5/10).",
+      "Public RPC endpoints and CEX gateways expose IP metadata (1/5)."
     ]
   },
   {
@@ -755,6 +872,24 @@
       "UTXO/storage transfer architecture without native on-chain AMM pools leaves minimal toxic MEV or sandwiching incentive (4/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "27 out of 100",
+    "privacyNote": "Transparent UTXO PoW ledger: fresh HD address rotation avoids persistent single-account history and requires zero KYC, but all amounts and UTXO graphs are permanently public.",
+    "privacyAnswers": [
+      "All UTXO inputs and transaction graphs are permanently public on-chain; lack of mature CoinJoin liquidity limits graph unlinkability.",
+      "HD wallets rotate fresh UTXO receive addresses per payment, avoiding a single persistent account address.",
+      "All transfer amounts and UTXO values are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless PoW network with zero protocol KYC or operator surveillance (10/10).",
+      "Standard P2P mempool broadcast without native Dandelion++ or Tor-by-default (2/5)."
     ]
   },
   {
@@ -804,6 +939,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      10,
+      10,
+      9,
+      1,
+      10,
+      2
+    ],
+    "privacyScore": "42 out of 100",
+    "privacyNote": "Transparent eUTXO L1 with fresh address rotation, paired with the Midnight ZK data-protection partner chain (mainnet 2026) for opt-in shielded smart contracts.",
+    "privacyAnswers": [
+      "eUTXO model supports fresh change addresses (though shared staking keys link addresses in most wallets); Midnight partner chain adds opt-in ZK sender privacy.",
+      "Fresh UTXO receive addresses reduce naive linkability (when staking keys aren't reused), plus Midnight ZK shielded addresses.",
+      "L1 ADA amounts are plaintext; Midnight partner chain provides opt-in ZK confidential state and transfers.",
+      "Opt-in partner chain rather than default L1 ADA privacy (1/10).",
+      "Permissionless PoS L1 with zero protocol KYC.",
+      "Standard P2P/RPC broadcast without native Dandelion++ or Tor-by-default."
     ]
   },
   {
@@ -853,6 +1006,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -902,6 +1073,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -951,6 +1140,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -1000,6 +1207,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -1049,6 +1274,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -1098,6 +1341,24 @@
       "UTXO/storage transfer architecture without native on-chain AMM pools leaves minimal toxic MEV or sandwiching incentive (4/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      12,
+      10,
+      5,
+      2,
+      10,
+      3
+    ],
+    "privacyScore": "42 out of 100",
+    "privacyNote": "Mature non-custodial CashFusion multi-party UTXO mixing (Electron Cash) breaks common-input-ownership heuristics across dozens of participants, though amounts remain plaintext on-chain.",
+    "privacyAnswers": [
+      "CashFusion fuses UTXOs across dozens of participants to defeat common-input-ownership chain analysis; unmixed transfers remain transparent UTXOs.",
+      "Fresh HD UTXO outputs combined with CashFusion obfuscate recipient linkage.",
+      "All UTXO values remain plaintext on-chain (CashFusion only obfuscates graph links, not amounts).",
+      "Opt-in wallet-level mixing (Electron Cash) rather than protocol-default privacy (2/10).",
+      "Permissionless PoW network with zero protocol KYC or operator surveillance.",
+      "CashFusion servers run over Tor by default in Electron Cash; base L1 broadcast is standard P2P."
     ]
   },
   {
@@ -1147,6 +1408,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -1196,6 +1475,24 @@
       "Nightshade 3.0 Private TEE Shards enable confidential execution that shields orderflow from classic public-mempool sandwich MEV.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      9,
+      8,
+      12,
+      2,
+      10,
+      2
+    ],
+    "privacyScore": "43 out of 100",
+    "privacyNote": "Transparent public account shards by default, enhanced by Nightshade 3.0 Private TEE Shards for isolated confidential state and execution interoperable with public NEAR.",
+    "privacyAnswers": [
+      "Public NEAR shards expose human-readable account graphs; Private TEE Shards shield internal execution from public observers (trusting TEE hardware).",
+      "Public named accounts are easily linkable; Private TEE Shards conceal internal recipients within confidential shards.",
+      "Public balances are plaintext; Nightshade 3.0 Private TEE Shards encrypt state and balances inside hardware enclaves.",
+      "Opt-in enterprise/application Private Shards rather than default privacy for standard NEAR transfers (2/10).",
+      "Permissionless PoS L1 with zero protocol KYC.",
+      "Standard RPC endpoints log client IP unless routed externally; TEE shards shield mempool orderflow inside confidential shards."
     ]
   },
   {
@@ -1245,6 +1542,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      6,
+      6,
+      11,
+      1,
+      10,
+      2
+    ],
+    "privacyScore": "36 out of 100",
+    "privacyNote": "Transparent object-based L1 with native protocol-level Confidential Transfers entering public test phases in 2026 (encrypting amounts/balances with compliance support, not yet default on mainnet).",
+    "privacyAnswers": [
+      "Sender addresses and object-ownership graphs are publicly visible on Sui mainnet.",
+      "Recipient addresses are publicly visible on mainnet without default stealth addresses.",
+      "Mainnet balances are plaintext today, with native protocol-level Confidential Transfers (encrypting amounts/balances) in 2026 public testing.",
+      "Not yet enabled by default on mainnet (1/10).",
+      "Permissionless PoS L1 with zero protocol KYC.",
+      "Standard fullnode/RPC broadcast exposes client IP unless routed externally."
     ]
   },
   {
@@ -1294,6 +1609,24 @@
       "UTXO/storage transfer architecture without native on-chain AMM pools leaves minimal toxic MEV or sandwiching incentive (4/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      14,
+      15,
+      16,
+      3,
+      10,
+      3
+    ],
+    "privacyScore": "61 out of 100",
+    "privacyNote": "Native opt-in MimbleWimble Extension Blocks (MWEB) live on mainnet (~485k–491k LTC shielded Dec 2026) providing confidential amounts, CoinJoin cut-through, and stealth addresses, though <1% of supply is shielded.",
+    "privacyAnswers": [
+      "MWEB performs block-level CoinJoin cut-through breaking direct UTXO sender links inside extension blocks; base L1 remains transparent UTXO.",
+      "MWEB stealth addresses hide recipients inside the extension block; base L1 uses standard fresh UTXO rotation.",
+      "MWEB Pedersen commitments cryptographically hide transfer amounts and balances inside the pool (~485k–491k LTC in Dec 2026), while >99% of LTC remains plaintext on L1.",
+      "Strictly opt-in extension block with limited exchange and hardware-wallet adoption (3/10).",
+      "Permissionless PoW network with zero protocol KYC or operator surveillance.",
+      "Supports Tor/I2P P2P routing; standard mempool broadcast without mandatory Dandelion++."
     ]
   },
   {
@@ -1343,6 +1676,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -1392,6 +1743,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      17,
+      2,
+      9,
+      2
+    ],
+    "privacyScore": "38 out of 100",
+    "privacyNote": "Native Confidential Assets (Confidential APT, Proposal 188) live on mainnet using Twisted ElGamal + Bulletproofs to encrypt balances and transfer amounts; sender/receiver addresses remain public and optional compliance auditors exist.",
+    "privacyAnswers": [
+      "Sender account addresses and transaction graph remain publicly visible on-chain even when using Confidential Assets.",
+      "Recipient account addresses remain publicly visible on-chain; no default stealth-address layer.",
+      "Confidential APT encrypts transfer amounts and ConfidentialStore balances natively on mainnet via Twisted ElGamal + Bulletproofs (optional governance-designated auditor keys reduce score slightly).",
+      "Opt-in deposit/withdrawal confidential pool rather than default privacy across all APT transfers (2/10).",
+      "Permissionless Move L1 without protocol KYC, though Confidential Assets include optional compliance-auditor decryption hooks (9/10).",
+      "Public RPC/fullnode broadcast exposes client IP unless routed through an external privacy proxy."
     ]
   },
   {
@@ -1441,6 +1810,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -1490,6 +1877,24 @@
       "UTXO/storage transfer architecture without native on-chain AMM pools leaves minimal toxic MEV or sandwiching incentive (4/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "27 out of 100",
+    "privacyNote": "Transparent UTXO PoW ledger: fresh HD address rotation avoids persistent single-account history and requires zero KYC, but all amounts and UTXO graphs are permanently public.",
+    "privacyAnswers": [
+      "All UTXO inputs and transaction graphs are permanently public on-chain; lack of mature CoinJoin liquidity limits graph unlinkability.",
+      "HD wallets rotate fresh UTXO receive addresses per payment, avoiding a single persistent account address.",
+      "All transfer amounts and UTXO values are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless PoW network with zero protocol KYC or operator surveillance (10/10).",
+      "Standard P2P mempool broadcast without native Dandelion++ or Tor-by-default (2/5)."
     ]
   },
   {
@@ -1539,6 +1944,24 @@
       "Encrypted/shielded transaction payloads or sub-transaction privacy conceal trade amounts and counterparties before execution, neutralizing mempool sandwich MEV (4/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      23,
+      25,
+      25,
+      10,
+      10,
+      4
+    ],
+    "privacyScore": "97 out of 100",
+    "privacyNote": "Mandatory protocol-wide privacy on 100% of transfers (RingCT + Stealth Addresses + Ring Signatures; FCMP++ & Carrot v3 beta stressnet launched Oct 2026) with Dandelion++ and Tor/I2P P2P relay.",
+    "privacyAnswers": [
+      "Ring signatures (size 16 on mainnet today; FCMP++ full-chain membership proofs in v3 beta stressnet since Oct 2026) obscure the real sender across decoy outputs; minor 2-pt deduction for statistical ring heuristics until FCMP++ activates on mainnet.",
+      "Mandatory one-time Stealth Addresses (evolving to Carrot addressing) ensure every payment lands at a unique unlinkable on-chain output.",
+      "Mandatory RingCT Pedersen commitments + Bulletproofs+ cryptographically hide all transfer amounts and wallet balances from every observer.",
+      "100% mandatory by default on every mainnet transaction, maximizing the global anonymity set without opt-in leakage.",
+      "Permissionless PoW network with zero protocol-level KYC, biometrics, or central operator visibility.",
+      "Native Dandelion++ transaction stem-phase propagation plus Tor/I2P node support protect broadcaster IP metadata (minor residual timing exposure)."
     ]
   },
   {
@@ -1588,6 +2011,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Solana's dual independent validator clients (Anza Agave in Rust and Jump Firedancer in C/C++) alongside standard Ed25519/SHA-256 cryptography.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      2,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "22 out of 100",
+    "privacyNote": "Transparent SPL token on Solana: persistent public token accounts and plaintext balances (unlike opt-in Token-2022 Confidential Transfers), with permissionless no-KYC wallets.",
+    "privacyAnswers": [
+      "Persistent public Solana addresses and transaction graphs are fully transparent on-chain.",
+      "Persistent public SPL token accounts expose all incoming transfers.",
+      "Legacy SPL token balances and transfer amounts are plaintext on-chain (minor credit for Solana's Token-2022 ecosystem).",
+      "No default privacy (0/10).",
+      "Permissionless Solana wallets with zero protocol-level KYC (10/10).",
+      "Centralized RPC providers observe client IP metadata unless masked externally (2/5)."
     ]
   },
   {
@@ -1637,6 +2078,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -1686,6 +2145,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -1735,6 +2212,24 @@
       "Hashgraph consensus assigns median consensus timestamps across gossiped events rather than letting a single block leader arbitrarily reorder transactions (4/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      8,
+      2
+    ],
+    "privacyScore": "18 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless wallet creation without protocol KYC, though council/exchange-backed governance and RPC infrastructure increase metadata centralization (8/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -1784,6 +2279,24 @@
       "UTXO/storage transfer architecture without native on-chain AMM pools leaves minimal toxic MEV or sandwiching incentive (4/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -1833,6 +2346,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -1882,6 +2413,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -1931,6 +2480,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses battle-tested EVM/secp256k1 primitives with OP-Stack/Nitro execution client options (`op-geth`, `op-reth`, `nitro`) anchored to Ethereum's multi-client L1.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      8,
+      9,
+      8,
+      1,
+      9,
+      2
+    ],
+    "privacyScore": "37 out of 100",
+    "privacyNote": "Transparent account-based L2/sidechain by default, with access to EVM stealth-address (ERC-5564) and ZK privacy tooling (Railgun / Privacy Pools); centralized sequencer/RPC still sees client metadata.",
+    "privacyAnswers": [
+      "Default accounts and tx graphs are fully public, with opt-in ZK privacy pools (e.g., Railgun on Arbitrum/Polygon, ZK apps on Starknet) available.",
+      "Supports ERC-5564 stealth addresses and opt-in shielded contract receivers; default addresses are persistent and public.",
+      "Default balances and amounts are plaintext on-chain; opt-in ZK privacy contracts can shield balances.",
+      "Strictly opt-in smart-contract privacy; default L2 transfers are fully transparent (1/10).",
+      "Permissionless wallets with no protocol KYC, though single/centralized L2 sequencer endpoints can log transaction origin metadata (9/10).",
+      "Sequencer and RPC endpoints observe user IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -1980,6 +2547,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2029,6 +2614,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      8,
+      2
+    ],
+    "privacyScore": "18 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless wallet creation without protocol KYC, though council/exchange-backed governance and RPC infrastructure increase metadata centralization (8/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2078,6 +2681,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2127,6 +2748,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      13,
+      13,
+      14,
+      2,
+      10,
+      2
+    ],
+    "privacyScore": "54 out of 100",
+    "privacyNote": "Native protocol-level Zcash Sapling shielded transaction library integrated into Tezos smart contracts (opt-in zk-SNARK privacy), though mainstream L1 usage remains small.",
+    "privacyAnswers": [
+      "Protocol-integrated Sapling shielded pools allow zk-SNARK sender unlinkability inside participating contracts, while standard tz1/tz2 accounts are transparent.",
+      "Sapling shielded addresses hide recipients inside shielded contracts; standard L1 addresses are persistent and public.",
+      "Sapling commitments hide amounts and shielded balances inside opt-in contracts, while standard XTZ balances are public.",
+      "Strictly opt-in smart-contract library with very small active shielded anonymity set (2/10).",
+      "Permissionless PoS network with zero protocol KYC or operator visibility.",
+      "Public RPC and baker mempool propagation expose broadcaster IP unless routed externally over Tor/VPN."
     ]
   },
   {
@@ -2176,6 +2815,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Relies primarily on the go-algorand reference implementation alongside standard Ed25519 account signatures and SHA-512/256 hashing — single-client concentration.",
       "Algorand v5.0.0 deployed native Falcon-1024 post-quantum accounts alongside Falcon ledger State Proofs on mainnet — full protocol-level NIST PQC readiness."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2225,6 +2882,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      8,
+      9,
+      8,
+      1,
+      9,
+      2
+    ],
+    "privacyScore": "37 out of 100",
+    "privacyNote": "Transparent account-based L2/sidechain by default, with access to EVM stealth-address (ERC-5564) and ZK privacy tooling (Railgun / Privacy Pools); centralized sequencer/RPC still sees client metadata.",
+    "privacyAnswers": [
+      "Default accounts and tx graphs are fully public, with opt-in ZK privacy pools (e.g., Railgun on Arbitrum/Polygon, ZK apps on Starknet) available.",
+      "Supports ERC-5564 stealth addresses and opt-in shielded contract receivers; default addresses are persistent and public.",
+      "Default balances and amounts are plaintext on-chain; opt-in ZK privacy contracts can shield balances.",
+      "Strictly opt-in smart-contract privacy; default L2 transfers are fully transparent (1/10).",
+      "Permissionless wallets with no protocol KYC, though single/centralized L2 sequencer endpoints can log transaction origin metadata (9/10).",
+      "Sequencer and RPC endpoints observe user IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2274,6 +2949,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2323,6 +3016,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      8,
+      2
+    ],
+    "privacyScore": "18 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless wallet creation without protocol KYC, though council/exchange-backed governance and RPC infrastructure increase metadata centralization (8/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2372,6 +3083,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -2421,6 +3150,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2470,6 +3217,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -2519,6 +3284,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2568,6 +3351,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Solana's dual independent validator clients (Anza Agave in Rust and Jump Firedancer in C/C++) alongside standard Ed25519/SHA-256 cryptography.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      2,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "22 out of 100",
+    "privacyNote": "Transparent SPL token on Solana: persistent public token accounts and plaintext balances (unlike opt-in Token-2022 Confidential Transfers), with permissionless no-KYC wallets.",
+    "privacyAnswers": [
+      "Persistent public Solana addresses and transaction graphs are fully transparent on-chain.",
+      "Persistent public SPL token accounts expose all incoming transfers.",
+      "Legacy SPL token balances and transfer amounts are plaintext on-chain (minor credit for Solana's Token-2022 ecosystem).",
+      "No default privacy (0/10).",
+      "Permissionless Solana wallets with zero protocol-level KYC (10/10).",
+      "Centralized RPC providers observe client IP metadata unless masked externally (2/5)."
     ]
   },
   {
@@ -2617,6 +3418,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      5,
+      1
+    ],
+    "privacyScore": "14 out of 100",
+    "privacyNote": "Transparent public token ledger with centralized issuer/exchange freeze/blacklist controls and heavy KYC/compliance monitoring at mint, redemption, and CEX rails.",
+    "privacyAnswers": [
+      "Persistent public host-chain addresses expose full sender history to chain-analysis firms and issuer compliance monitoring.",
+      "Persistent public recipient addresses expose all incoming balances and transfers.",
+      "All token balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No default privacy (0/10).",
+      "Self-custody transfers don't require on-chain KYC, but centralized issuer/exchange freeze/blacklist keys and mandatory KYC at mint/redemption limit surveillance resistance (5/10).",
+      "Public RPC endpoints and CEX gateways expose IP metadata (1/5)."
     ]
   },
   {
@@ -2666,6 +3485,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -2715,6 +3552,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses battle-tested EVM/secp256k1 primitives with OP-Stack/Nitro execution client options (`op-geth`, `op-reth`, `nitro`) anchored to Ethereum's multi-client L1.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      5,
+      5,
+      2,
+      0,
+      4,
+      1
+    ],
+    "privacyScore": "17 out of 100",
+    "privacyNote": "Transparent ERC-20/OP-Stack ledger tied to Orb iris-biometric World ID verification (ZK proofs decouple iris hash from wallet address partially, but biometric identity onboarding lowers KYC-free privacy).",
+    "privacyAnswers": [
+      "On-chain transfers use transparent persistent EVM addresses; World ID uses ZK proofs to avoid directly publishing iris hashes on-chain.",
+      "Persistent EVM recipient addresses expose full transaction history on-chain.",
+      "All WLD balances and transfer amounts are plaintext on-chain.",
+      "No default transaction privacy on-chain (0/10).",
+      "Orb iris-biometric proof-of-personhood onboarding ties ecosystem participation to centralized hardware attestation (4/10).",
+      "World App centralized RPC/relayer infrastructure logs user IP and device metadata (1/5)."
     ]
   },
   {
@@ -2764,6 +3619,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2813,6 +3686,24 @@
       "Encrypted/shielded transaction payloads or sub-transaction privacy conceal trade amounts and counterparties before execution, neutralizing mempool sandwich MEV (4/4).",
       "Runs primarily on zebrad (Zcash Foundation Rust node, which replaced legacy zcashd) alongside secp256k1 and Pasta (Pallas/Vesta) Halo 2 curves — audited primitives, single dominant node implementation.",
       "Activated post-quantum Bonsai addresses on mainnet on 17 Dec 2026 alongside shielded Orchard pools that avoid exposing raw public keys on-chain."
+    ],
+    "privacyBreakdown": [
+      22,
+      22,
+      23,
+      5,
+      10,
+      3
+    ],
+    "privacyScore": "85 out of 100",
+    "privacyNote": "Halo 2 Orchard zk-SNARK shielded pool (~28–30% of supply / ~4.9M ZEC and ~49% of transactions involving a shielded component by Dec 2026), docked on Default because transparent t-addresses remain opt-in.",
+    "privacyAnswers": [
+      "Orchard Halo 2 zk-SNARK nullifiers completely break sender-to-output graph links inside the shielded pool; docked slightly for transparent-to-shielded (t→z→t) boundary heuristics.",
+      "Unified and Orchard shielded addresses hide recipient identity cryptographically on-chain, though transparent t-addresses remain supported.",
+      "Orchard zk-SNARK notes hide transfer amounts and shielded balances completely (~28–30% of circulating ZEC shielded by Dec 2026).",
+      "Opt-in rather than mandatory: ~70% of circulating supply remains in transparent pools, reducing the effective anonymity set vs. default-private chains.",
+      "Permissionless PoW network with zero protocol KYC or central operator visibility.",
+      "Supports Tor/I2P node routing, though standard light-wallet RPC servers can observe client IP and sync metadata."
     ]
   },
   {
@@ -2862,6 +3753,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2911,6 +3820,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -2960,6 +3887,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -3009,6 +3954,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -3058,6 +4021,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Solana's dual independent validator clients (Anza Agave in Rust and Jump Firedancer in C/C++) alongside standard Ed25519/SHA-256 cryptography.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      2,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "22 out of 100",
+    "privacyNote": "Transparent SPL token on Solana: persistent public token accounts and plaintext balances (unlike opt-in Token-2022 Confidential Transfers), with permissionless no-KYC wallets.",
+    "privacyAnswers": [
+      "Persistent public Solana addresses and transaction graphs are fully transparent on-chain.",
+      "Persistent public SPL token accounts expose all incoming transfers.",
+      "Legacy SPL token balances and transfer amounts are plaintext on-chain (minor credit for Solana's Token-2022 ecosystem).",
+      "No default privacy (0/10).",
+      "Permissionless Solana wallets with zero protocol-level KYC (10/10).",
+      "Centralized RPC providers observe client IP metadata unless masked externally (2/5)."
     ]
   },
   {
@@ -3107,6 +4088,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Uses battle-tested EVM/secp256k1 primitives with OP-Stack/Nitro execution client options (`op-geth`, `op-reth`, `nitro`) anchored to Ethereum's multi-client L1.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -3156,6 +4155,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -3205,6 +4222,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -3254,6 +4289,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses battle-tested EVM/secp256k1 primitives with OP-Stack/Nitro execution client options (`op-geth`, `op-reth`, `nitro`) anchored to Ethereum's multi-client L1.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -3303,6 +4356,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -3352,6 +4423,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Solana's dual independent validator clients (Anza Agave in Rust and Jump Firedancer in C/C++) alongside standard Ed25519/SHA-256 cryptography.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      2,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "22 out of 100",
+    "privacyNote": "Transparent SPL token on Solana: persistent public token accounts and plaintext balances (unlike opt-in Token-2022 Confidential Transfers), with permissionless no-KYC wallets.",
+    "privacyAnswers": [
+      "Persistent public Solana addresses and transaction graphs are fully transparent on-chain.",
+      "Persistent public SPL token accounts expose all incoming transfers.",
+      "Legacy SPL token balances and transfer amounts are plaintext on-chain (minor credit for Solana's Token-2022 ecosystem).",
+      "No default privacy (0/10).",
+      "Permissionless Solana wallets with zero protocol-level KYC (10/10).",
+      "Centralized RPC providers observe client IP metadata unless masked externally (2/5)."
     ]
   },
   {
@@ -3401,6 +4490,24 @@
       "Sei Giga's Sedna encrypted mempool and Autobahn multi-proposer consensus mitigate classic single-leader front-running and sandwich MEV.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      2,
+      0,
+      10,
+      4
+    ],
+    "privacyScore": "24 out of 100",
+    "privacyNote": "Transparent EVM account L1 on finalized state, enhanced with Sei Giga's Sedna private addressed dissemination across proposer lanes to shield pre-inclusion orderflow.",
+    "privacyAnswers": [
+      "Persistent EVM sender addresses and finalized transaction graphs are fully public on-chain.",
+      "Persistent EVM recipient addresses are fully public on-chain.",
+      "All finalized SEI and token balances and transfer amounts are plaintext on-chain.",
+      "No default on-chain transaction privacy (0/10).",
+      "Permissionless PoS L1 with zero protocol KYC (10/10).",
+      "Sei Giga's Sedna private addressed rateless coded dissemination hides pre-inclusion transactions from public mempool snooping (4/5)."
     ]
   },
   {
@@ -3450,6 +4557,24 @@
       "Public Ethereum L1 mempool exposes ZIL DEX trades to PBS/MEV sandwiching and front-running.",
       "Inherits Ethereum's multi-client execution and consensus diversity (Geth, Nethermind, Besu, Reth, Prysm, Lighthouse, Teku, Nimbus).",
       "Relies on classical Ethereum ECDSA (secp256k1) and BLS12-381 signatures; no native post-quantum account signatures yet."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -3499,6 +4624,24 @@
       "UTXO/storage transfer architecture without native on-chain AMM pools leaves minimal toxic MEV or sandwiching incentive (4/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      12,
+      10,
+      7,
+      2,
+      10,
+      2
+    ],
+    "privacyScore": "43 out of 100",
+    "privacyNote": "Opt-in Masternode CoinJoin (PrivateSend) breaks direct UTXO sender/receiver links in fixed denominations, while amounts remain visible in denominations and masternodes can observe mixing sessions.",
+    "privacyAnswers": [
+      "Opt-in multi-round CoinJoin via Masternodes obscures direct sender UTXO links, though coordinating masternodes can observe individual mixing rounds.",
+      "Mixed outputs land at fresh UTXO addresses breaking naive recipient linkage, though fixed denominations leak heuristics.",
+      "No cryptographic amount hiding (RingCT/ZK): transactions use visible fixed denominations on a public UTXO ledger.",
+      "Opt-in mixing feature used by a small fraction of total Dash transactions (2/10).",
+      "Permissionless PoW/Masternode network with zero protocol KYC.",
+      "Standard P2P mempool broadcast without mandatory Dandelion++ or native Tor routing."
     ]
   },
   {
@@ -3548,6 +4691,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -3597,6 +4758,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -3646,6 +4825,24 @@
       "Fixed-price retail payment authorization has no public mempool or AMM slippage pool, preventing blockchain-style sandwich and front-running attacks (4/4).",
       "Uses standard NIST/TLS/HSM cryptography, but runs on a single closed-source proprietary processing codebase with no independent public client verification.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      6,
+      6,
+      8,
+      0,
+      0,
+      0
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Evaluated equally on the 6 privacy items: PayPal hides sender, receiver, and balances from the general public (unlike public blockchains), but enforces mandatory real-name KYC with 100% corporate, banking, and state surveillance.",
+    "privacyAnswers": [
+      "Hidden from the general public (no public block explorer), but PayPal, issuing/acquiring banks, and regulators hold 100% real-name sender identity and full transaction history (6/25).",
+      "Hidden from unrelated third parties, but PayPal, merchants, and payment processors record exact verified recipient/merchant identity on every payment (6/25).",
+      "Account balances and transfer amounts are private from the general public and peers, but 100% visible in plaintext to PayPal, banks, data partners, and authorities (8/25).",
+      "No cryptographic default privacy: a centralized KYC database visible in plaintext to the operator, banks, and regulators does not satisfy protocol-level default privacy (0/10).",
+      "Mandatory real-name government KYC/AML identity binding and full operator/state surveillance — zero permissionless or KYC-free privacy (0/10).",
+      "Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5)."
     ]
   },
   {
@@ -3695,6 +4892,24 @@
       "Fixed-price retail payment authorization has no public mempool or AMM slippage pool, preventing blockchain-style sandwich and front-running attacks (4/4).",
       "Uses standard NIST/TLS/HSM cryptography, but runs on a single closed-source proprietary processing codebase with no independent public client verification.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      6,
+      6,
+      8,
+      0,
+      0,
+      0
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Evaluated equally on the 6 privacy items: Visa hides sender, receiver, and balances from the general public (unlike public blockchains), but enforces mandatory real-name KYC with 100% corporate, banking, and state surveillance.",
+    "privacyAnswers": [
+      "Hidden from the general public (no public block explorer), but Visa, issuing/acquiring banks, and regulators hold 100% real-name sender identity and full transaction history (6/25).",
+      "Hidden from unrelated third parties, but Visa, merchants, and payment processors record exact verified recipient/merchant identity on every payment (6/25).",
+      "Account balances and transfer amounts are private from the general public and peers, but 100% visible in plaintext to Visa, banks, data partners, and authorities (8/25).",
+      "No cryptographic default privacy: a centralized KYC database visible in plaintext to the operator, banks, and regulators does not satisfy protocol-level default privacy (0/10).",
+      "Mandatory real-name government KYC/AML identity binding and full operator/state surveillance — zero permissionless or KYC-free privacy (0/10).",
+      "Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5)."
     ]
   },
   {
@@ -3744,6 +4959,24 @@
       "Fixed-price retail payment authorization has no public mempool or AMM slippage pool, preventing blockchain-style sandwich and front-running attacks (4/4).",
       "Uses standard NIST/TLS/HSM cryptography, but runs on a single closed-source proprietary processing codebase with no independent public client verification.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      6,
+      6,
+      8,
+      0,
+      0,
+      0
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Evaluated equally on the 6 privacy items: Mastercard hides sender, receiver, and balances from the general public (unlike public blockchains), but enforces mandatory real-name KYC with 100% corporate, banking, and state surveillance.",
+    "privacyAnswers": [
+      "Hidden from the general public (no public block explorer), but Mastercard, issuing/acquiring banks, and regulators hold 100% real-name sender identity and full transaction history (6/25).",
+      "Hidden from unrelated third parties, but Mastercard, merchants, and payment processors record exact verified recipient/merchant identity on every payment (6/25).",
+      "Account balances and transfer amounts are private from the general public and peers, but 100% visible in plaintext to Mastercard, banks, data partners, and authorities (8/25).",
+      "No cryptographic default privacy: a centralized KYC database visible in plaintext to the operator, banks, and regulators does not satisfy protocol-level default privacy (0/10).",
+      "Mandatory real-name government KYC/AML identity binding and full operator/state surveillance — zero permissionless or KYC-free privacy (0/10).",
+      "Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5)."
     ]
   },
   {
@@ -3793,6 +5026,24 @@
       "Fixed-price retail payment authorization has no public mempool or AMM slippage pool, preventing blockchain-style sandwich and front-running attacks (4/4).",
       "Uses standard NIST/TLS/HSM cryptography, but runs on a single closed-source proprietary processing codebase with no independent public client verification.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      6,
+      6,
+      8,
+      0,
+      0,
+      0
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Evaluated equally on the 6 privacy items: Skrill hides sender, receiver, and balances from the general public (unlike public blockchains), but enforces mandatory real-name KYC with 100% corporate, banking, and state surveillance.",
+    "privacyAnswers": [
+      "Hidden from the general public (no public block explorer), but Skrill, issuing/acquiring banks, and regulators hold 100% real-name sender identity and full transaction history (6/25).",
+      "Hidden from unrelated third parties, but Skrill, merchants, and payment processors record exact verified recipient/merchant identity on every payment (6/25).",
+      "Account balances and transfer amounts are private from the general public and peers, but 100% visible in plaintext to Skrill, banks, data partners, and authorities (8/25).",
+      "No cryptographic default privacy: a centralized KYC database visible in plaintext to the operator, banks, and regulators does not satisfy protocol-level default privacy (0/10).",
+      "Mandatory real-name government KYC/AML identity binding and full operator/state surveillance — zero permissionless or KYC-free privacy (0/10).",
+      "Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5)."
     ]
   },
   {
@@ -3842,6 +5093,24 @@
       "Fixed-price retail payment authorization has no public mempool or AMM slippage pool, preventing blockchain-style sandwich and front-running attacks (4/4).",
       "Uses standard NIST/TLS/HSM cryptography, but runs on a single closed-source proprietary processing codebase with no independent public client verification.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      6,
+      6,
+      8,
+      0,
+      0,
+      0
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Evaluated equally on the 6 privacy items: American Express hides sender, receiver, and balances from the general public (unlike public blockchains), but enforces mandatory real-name KYC with 100% corporate, banking, and state surveillance.",
+    "privacyAnswers": [
+      "Hidden from the general public (no public block explorer), but American Express, issuing/acquiring banks, and regulators hold 100% real-name sender identity and full transaction history (6/25).",
+      "Hidden from unrelated third parties, but American Express, merchants, and payment processors record exact verified recipient/merchant identity on every payment (6/25).",
+      "Account balances and transfer amounts are private from the general public and peers, but 100% visible in plaintext to American Express, banks, data partners, and authorities (8/25).",
+      "No cryptographic default privacy: a centralized KYC database visible in plaintext to the operator, banks, and regulators does not satisfy protocol-level default privacy (0/10).",
+      "Mandatory real-name government KYC/AML identity binding and full operator/state surveillance — zero permissionless or KYC-free privacy (0/10).",
+      "Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5)."
     ]
   },
   {
@@ -3891,6 +5160,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      8,
+      2
+    ],
+    "privacyScore": "18 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless wallet creation without protocol KYC, though council/exchange-backed governance and RPC infrastructure increase metadata centralization (8/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -3940,6 +5227,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -3989,6 +5294,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -4038,6 +5361,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      5,
+      1
+    ],
+    "privacyScore": "14 out of 100",
+    "privacyNote": "Transparent public token ledger with centralized issuer/exchange freeze/blacklist controls and heavy KYC/compliance monitoring at mint, redemption, and CEX rails.",
+    "privacyAnswers": [
+      "Persistent public host-chain addresses expose full sender history to chain-analysis firms and issuer compliance monitoring.",
+      "Persistent public recipient addresses expose all incoming balances and transfers.",
+      "All token balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No default privacy (0/10).",
+      "Self-custody transfers don't require on-chain KYC, but centralized issuer/exchange freeze/blacklist keys and mandatory KYC at mint/redemption limit surveillance resistance (5/10).",
+      "Public RPC endpoints and CEX gateways expose IP metadata (1/5)."
     ]
   },
   {
@@ -4087,6 +5428,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -4136,6 +5495,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -4185,6 +5562,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -4234,6 +5629,24 @@
       "Encrypted/shielded transaction payloads or sub-transaction privacy conceal trade amounts and counterparties before execution, neutralizing mempool sandwich MEV (4/4).",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      17,
+      17,
+      20,
+      8,
+      2,
+      3
+    ],
+    "privacyScore": "67 out of 100",
+    "privacyNote": "Default Daml sub-transaction privacy hides sender, receiver, and amounts from non-counterparty participants and public observers, docked on permissioned institutional KYC operators.",
+    "privacyAnswers": [
+      "Daml sub-transaction privacy restricts transaction-graph visibility strictly to direct stakeholders of each sub-action, though permissioned counterparties and regulators can audit their domain.",
+      "Only direct recipients and authorized domain participants see recipient details; non-party validators see encrypted views.",
+      "Balances and transfer amounts are hidden by default from all non-counterparty observers and public viewers.",
+      "Sub-transaction privacy is enforced by default at the Daml ledger layer for all applications.",
+      "Permissioned institutional network with regulated KYC participant nodes and legal disclosure obligations (2/10).",
+      "Encrypted domain-scoped messaging avoids public mempool broadcasts, though synchronizer operators observe network metadata."
     ]
   },
   {
@@ -4283,6 +5696,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses battle-tested EVM/secp256k1 primitives with OP-Stack/Nitro execution client options (`op-geth`, `op-reth`, `nitro`) anchored to Ethereum's multi-client L1.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      5,
+      1
+    ],
+    "privacyScore": "14 out of 100",
+    "privacyNote": "Transparent public token ledger with centralized issuer/exchange freeze/blacklist controls and heavy KYC/compliance monitoring at mint, redemption, and CEX rails.",
+    "privacyAnswers": [
+      "Persistent public host-chain addresses expose full sender history to chain-analysis firms and issuer compliance monitoring.",
+      "Persistent public recipient addresses expose all incoming balances and transfers.",
+      "All token balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No default privacy (0/10).",
+      "Self-custody transfers don't require on-chain KYC, but centralized issuer/exchange freeze/blacklist keys and mandatory KYC at mint/redemption limit surveillance resistance (5/10).",
+      "Public RPC endpoints and CEX gateways expose IP metadata (1/5)."
     ]
   },
   {
@@ -4332,6 +5763,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Late-2026 Subtensor upgrades initiated post-quantum key transitions on Bittensor, though full end-to-end NIST PQC migration across all legacy accounts and wallets remains in progress."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -4381,6 +5830,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      8,
+      2
+    ],
+    "privacyScore": "18 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless wallet creation without protocol KYC, though council/exchange-backed governance and RPC infrastructure increase metadata centralization (8/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -4430,6 +5897,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -4479,6 +5964,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      7,
+      8,
+      6,
+      0,
+      9,
+      2
+    ],
+    "privacyScore": "32 out of 100",
+    "privacyNote": "Transparent ERC-20 token on Ethereum: public persistent accounts and plaintext balances by default, with opt-in access to Ethereum's ERC-5564 stealth addresses and Railgun ZK pools.",
+    "privacyAnswers": [
+      "Default ERC-20 transfers expose persistent public sender graphs, with opt-in ZK pool support (e.g. Railgun) on Ethereum.",
+      "Default addresses are persistent and public, with opt-in ERC-5564 stealth-address receiving supported on Ethereum.",
+      "Default token balances and amounts are plaintext on-chain, with opt-in shielding available via Ethereum ZK contracts.",
+      "No default privacy; virtually all ERC-20 transfers are public (0/10).",
+      "Permissionless Ethereum self-custody without protocol KYC (slight 1-pt deduction for token-contract governance exposure).",
+      "Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5)."
     ]
   },
   {
@@ -4528,6 +6031,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      5,
+      1
+    ],
+    "privacyScore": "14 out of 100",
+    "privacyNote": "Transparent public token ledger with centralized issuer/exchange freeze/blacklist controls and heavy KYC/compliance monitoring at mint, redemption, and CEX rails.",
+    "privacyAnswers": [
+      "Persistent public host-chain addresses expose full sender history to chain-analysis firms and issuer compliance monitoring.",
+      "Persistent public recipient addresses expose all incoming balances and transfers.",
+      "All token balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No default privacy (0/10).",
+      "Self-custody transfers don't require on-chain KYC, but centralized issuer/exchange freeze/blacklist keys and mandatory KYC at mint/redemption limit surveillance resistance (5/10).",
+      "Public RPC endpoints and CEX gateways expose IP metadata (1/5)."
     ]
   },
   {
@@ -4577,6 +6098,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      5,
+      1
+    ],
+    "privacyScore": "14 out of 100",
+    "privacyNote": "Transparent public token ledger with centralized issuer/exchange freeze/blacklist controls and heavy KYC/compliance monitoring at mint, redemption, and CEX rails.",
+    "privacyAnswers": [
+      "Persistent public host-chain addresses expose full sender history to chain-analysis firms and issuer compliance monitoring.",
+      "Persistent public recipient addresses expose all incoming balances and transfers.",
+      "All token balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No default privacy (0/10).",
+      "Self-custody transfers don't require on-chain KYC, but centralized issuer/exchange freeze/blacklist keys and mandatory KYC at mint/redemption limit surveillance resistance (5/10).",
+      "Public RPC endpoints and CEX gateways expose IP metadata (1/5)."
     ]
   },
   {
@@ -4626,6 +6165,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses battle-tested EVM/secp256k1 primitives with OP-Stack/Nitro execution client options (`op-geth`, `op-reth`, `nitro`) anchored to Ethereum's multi-client L1.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      8,
+      9,
+      8,
+      1,
+      9,
+      2
+    ],
+    "privacyScore": "37 out of 100",
+    "privacyNote": "Transparent account-based L2/sidechain by default, with access to EVM stealth-address (ERC-5564) and ZK privacy tooling (Railgun / Privacy Pools); centralized sequencer/RPC still sees client metadata.",
+    "privacyAnswers": [
+      "Default accounts and tx graphs are fully public, with opt-in ZK privacy pools (e.g., Railgun on Arbitrum/Polygon, ZK apps on Starknet) available.",
+      "Supports ERC-5564 stealth addresses and opt-in shielded contract receivers; default addresses are persistent and public.",
+      "Default balances and amounts are plaintext on-chain; opt-in ZK privacy contracts can shield balances.",
+      "Strictly opt-in smart-contract privacy; default L2 transfers are fully transparent (1/10).",
+      "Permissionless wallets with no protocol KYC, though single/centralized L2 sequencer endpoints can log transaction origin metadata (9/10).",
+      "Sequencer and RPC endpoints observe user IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -4675,6 +6232,24 @@
       "Public mempool / leader-ordered DEX pools face active searcher sandwiching, toxic arbitrage, and block-builder MEV extraction (1/4).",
       "Benefits from Solana's dual independent validator clients (Anza Agave in Rust and Jump Firedancer in C/C++) alongside standard Ed25519/SHA-256 cryptography.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      2,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "22 out of 100",
+    "privacyNote": "Transparent SPL token on Solana: persistent public token accounts and plaintext balances (unlike opt-in Token-2022 Confidential Transfers), with permissionless no-KYC wallets.",
+    "privacyAnswers": [
+      "Persistent public Solana addresses and transaction graphs are fully transparent on-chain.",
+      "Persistent public SPL token accounts expose all incoming transfers.",
+      "Legacy SPL token balances and transfer amounts are plaintext on-chain (minor credit for Solana's Token-2022 ecosystem).",
+      "No default privacy (0/10).",
+      "Permissionless Solana wallets with zero protocol-level KYC (10/10).",
+      "Centralized RPC providers observe client IP metadata unless masked externally (2/5)."
     ]
   },
   {
@@ -4724,6 +6299,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -4773,6 +6366,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      8,
+      9,
+      8,
+      1,
+      9,
+      2
+    ],
+    "privacyScore": "37 out of 100",
+    "privacyNote": "Transparent account-based L2/sidechain by default, with access to EVM stealth-address (ERC-5564) and ZK privacy tooling (Railgun / Privacy Pools); centralized sequencer/RPC still sees client metadata.",
+    "privacyAnswers": [
+      "Default accounts and tx graphs are fully public, with opt-in ZK privacy pools (e.g., Railgun on Arbitrum/Polygon, ZK apps on Starknet) available.",
+      "Supports ERC-5564 stealth addresses and opt-in shielded contract receivers; default addresses are persistent and public.",
+      "Default balances and amounts are plaintext on-chain; opt-in ZK privacy contracts can shield balances.",
+      "Strictly opt-in smart-contract privacy; default L2 transfers are fully transparent (1/10).",
+      "Permissionless wallets with no protocol KYC, though single/centralized L2 sequencer endpoints can log transaction origin metadata (9/10).",
+      "Sequencer and RPC endpoints observe user IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -4822,6 +6433,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      10,
+      2
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless key generation with zero protocol-level KYC or central identity operator (10/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -4871,6 +6500,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Uses standard, well-audited classical cryptography (secp256k1 / Ed25519 / SHA-2 / Blake2), but relies on a single dominant production node implementation, creating monoculture bug risk.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      8,
+      2
+    ],
+    "privacyScore": "18 out of 100",
+    "privacyNote": "Transparent public account-based ledger: persistent addresses, full transaction graphs, and all balances/amounts are permanently plaintext on-chain; permissionless keys require no protocol KYC.",
+    "privacyAnswers": [
+      "Persistent public account addresses expose full sender history and transaction graphs on-chain.",
+      "Persistent public recipient addresses expose lifetime incoming history on-chain.",
+      "All wallet balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No protocol-level privacy by default (0/10).",
+      "Permissionless wallet creation without protocol KYC, though council/exchange-backed governance and RPC infrastructure increase metadata centralization (8/10).",
+      "Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5)."
     ]
   },
   {
@@ -4920,6 +6567,24 @@
       "Protocol design (eUTXO determinism, frequent batch auctions, or non-AMM focus) significantly dampens classic EVM sandwich front-running.",
       "Runs a single core-team-maintained SCP node codebase with limited external independent client verification.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      3,
+      3,
+      0,
+      0,
+      1,
+      1
+    ],
+    "privacyScore": "8 out of 100",
+    "privacyNote": "Transparent Stellar-derived public ledger combined with mandatory centralized government-ID KYC before mainnet migration — combining public chain visibility with real-name operator identity records.",
+    "privacyAnswers": [
+      "Public Stellar-derived ledger exposes persistent sender addresses and full transaction graphs.",
+      "Public persistent recipient addresses expose lifetime incoming history.",
+      "All PI balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No default transaction privacy (0/10).",
+      "Mandatory centralized government-ID KYC required by Pi Core Team to migrate balances to mainnet (1/10).",
+      "Centralized mobile app and RPC nodes log IP and device telemetry (1/5)."
     ]
   },
   {
@@ -4969,6 +6634,24 @@
       "Moderate ordering-manipulation exposure: private sequencer queues or lower DEX liquidity reduce public mempool generalized front-running, but leader ordering power remains.",
       "Benefits from Ethereum L1's multi-client diversity (Geth, Nethermind, Besu, Erigon/Reth + 5 consensus clients) and battle-tested secp256k1/Keccak-256 primitives.",
       "Relies on classical elliptic-curve or RSA/TLS public-key cryptography (secp256k1, Ed25519, or BLS12-381) without active mainnet NIST PQC signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      4,
+      4,
+      0,
+      0,
+      5,
+      1
+    ],
+    "privacyScore": "14 out of 100",
+    "privacyNote": "Transparent public token ledger with centralized issuer/exchange freeze/blacklist controls and heavy KYC/compliance monitoring at mint, redemption, and CEX rails.",
+    "privacyAnswers": [
+      "Persistent public host-chain addresses expose full sender history to chain-analysis firms and issuer compliance monitoring.",
+      "Persistent public recipient addresses expose all incoming balances and transfers.",
+      "All token balances and transfer amounts are permanently plaintext on-chain (0/25).",
+      "No default privacy (0/10).",
+      "Self-custody transfers don't require on-chain KYC, but centralized issuer/exchange freeze/blacklist keys and mandatory KYC at mint/redemption limit surveillance resistance (5/10).",
+      "Public RPC endpoints and CEX gateways expose IP metadata (1/5)."
     ]
   },
   {
@@ -5018,6 +6701,24 @@
       "Fixed-price retail payment authorization has no public mempool or AMM slippage pool, preventing blockchain-style sandwich and front-running attacks (4/4).",
       "Uses standard TLS/HSM/SM2/RSA enterprise cryptography and open-sourced OceanBase SQL engine, but payment ledger operation remains closed-source and centrally verified by Ant Group.",
       "Relies on classical public-key cryptography (RSA/ECDSA/SM2/TLS) without active public NIST PQC settlement signatures; exposed on a 10–15 year (2030s CRQC) horizon."
+    ],
+    "privacyBreakdown": [
+      6,
+      6,
+      8,
+      0,
+      0,
+      0
+    ],
+    "privacyScore": "20 out of 100",
+    "privacyNote": "Evaluated equally on the 6 privacy items: Alipay hides sender, receiver, and balances from the general public (unlike public blockchains), but enforces mandatory real-name KYC with 100% corporate, banking, and state surveillance.",
+    "privacyAnswers": [
+      "Hidden from the general public (no public block explorer), but Alipay, issuing/acquiring banks, and regulators hold 100% real-name sender identity and full transaction history (6/25).",
+      "Hidden from unrelated third parties, but Alipay, merchants, and payment processors record exact verified recipient/merchant identity on every payment (6/25).",
+      "Account balances and transfer amounts are private from the general public and peers, but 100% visible in plaintext to Alipay, banks, data partners, and authorities (8/25).",
+      "No cryptographic default privacy: a centralized KYC database visible in plaintext to the operator, banks, and regulators does not satisfy protocol-level default privacy (0/10).",
+      "Mandatory real-name government KYC/AML identity binding and full operator/state surveillance — zero permissionless or KYC-free privacy (0/10).",
+      "Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5)."
     ]
   }
 ];
@@ -5032,10 +6733,12 @@
             if (s.includes('unlimited') || s.includes('infinite')) return 1e9;
             if (s.startsWith('not ') || s.includes('not verified') || s.includes('not published') || s.includes('not scored')) return null;
             if (s.includes('n/a')) return null;
-            const nums = (s.match(/\d[\d,]*(?:\.\d+)?/g) || []).map(x => parseFloat(x.replace(/,/g, ''))).filter(Number.isFinite);
-            if (!nums.length) return null;
-            if (/-\s*\d/.test(s)) return Math.max(...nums);
-            return nums[0];
+            const matches = [...s.matchAll(/(\d[\d,]*(?:\.\d+)?)(\+?)/g)]
+                .map(m => ({ v: parseFloat(m[1].replace(/,/g, '')) + (m[2] === '+' ? 1 : 0) }))
+                .filter(x => Number.isFinite(x.v));
+            if (!matches.length) return null;
+            if (/-\s*\d/.test(s)) return Math.max(...matches.map(x => x.v));
+            return matches[0].v;
         }
         function parseFinality(value) {
             if (typeof value !== 'string') return null;
@@ -5086,7 +6789,8 @@
                 finality: parseFinality(item.finality),
                 faultTolerance: parseRange(item.faultTolerance),
                 accessibility: parseRange(item.accessibilityScore),
-                protection: parseProtectedAttacks(item.protectedAgainstAttacks)
+                protection: parseProtectedAttacks(item.protectedAgainstAttacks),
+                privacy: parseProtectedAttacks(item.privacyScore)
             }
         }));
 
@@ -5102,7 +6806,8 @@
             finality: boundsOf('finality'),
             faultTolerance: boundsOf('faultTolerance'),
             accessibility: boundsOf('accessibility'),
-            protection: boundsOf('protection')
+            protection: boundsOf('protection'),
+            privacy: boundsOf('privacy')
         };
 
         // Relative-first (value/max or [min,max] relative) -> weighted score (0–100):
@@ -5151,15 +6856,23 @@
             if (s < safe) return 0.85 * Math.pow(s / safe, 1.4);
             return clamp01(0.85 + 0.15 * Math.sqrt((s - safe) / Math.max(1.0 - safe, 1e-6)));
         }
+        function scorePrivacy(priv) {
+            if (!Number.isFinite(priv) || priv < 0) return 0.15;
+            const p = clamp01(priv / bounds.privacy.max);
+            const std = 0.75 / bounds.privacy.max;
+            if (p < std) return 0.88 * clamp01(p / std);
+            return clamp01(0.88 + 0.12 * Math.sqrt((p - std) / Math.max(1.0 - std, 1e-6)));
+        }
         function calculateScore(item) {
             const m = item._m;
             const tSc = scoreThroughput(m.tps, m.maxTheoreticalTps);
             const fSc = scoreFinality(m.finality);
             const sSc = scoreSecurity(m.protection, m.faultTolerance);
+            const pSc = scorePrivacy(m.privacy);
             const cSc = scoreLowerBetter(m.fees, bounds.fees);
             const eSc = scoreLowerBetter(m.energy, bounds.energy);
             const aSc = Number.isFinite(m.accessibility) ? clamp01(m.accessibility / bounds.accessibility.max) : 0.35;
-            const core = 0.28 * tSc + 0.20 * fSc + 0.26 * sSc + 0.12 * cSc + 0.09 * eSc + 0.05 * aSc;
+            const core = 0.23 * tSc + 0.17 * fSc + 0.22 * sSc + 0.16 * pSc + 0.10 * cSc + 0.07 * eSc + 0.05 * aSc;
             const safetyMult = 0.72 + 0.28 * sSc;
             const availMult = 0.90 + 0.10 * aSc;
             return { ...item, score: 100 * core * safetyMult * availMult };
@@ -5169,7 +6882,7 @@
         const avgScore = processedData.reduce((acc, it) => acc + it.score, 0) / Math.max(processedData.length, 1);
 
         let feedByCode = new Map();
-        let currentSort = { columnIndex: 16, direction: 'desc' };
+        let currentSort = { columnIndex: 17, direction: 'desc' };
 
         function slugify(value) {
             return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -5257,15 +6970,28 @@
                     <div class="th-desc">${escHtml(ans)}</div>
                 </div>`;
             }).join('');
+            const pVec = item.privacyBreakdown || [];
+            const pAns = item.privacyAnswers || [];
+            const totalPriv = pVec.reduce((s, v) => s + v, 0);
+            const privacyCards = PRIVACY_VECTORS.map((pv, i) => {
+                const val = Number.isFinite(pVec[i]) ? pVec[i] : 0;
+                const ratio = pv.max > 0 ? val / pv.max : 0;
+                const tier = ratio >= 0.75 ? 'prot' : (ratio >= 0.35 ? 'mid' : 'vuln');
+                const ans = pAns[i] || pv.desc;
+                return `<div class="threat-item ${tier}">
+                    <div class="th-top"><span>${i + 1}. ${escHtml(pv.name)}</span><span class="th-score ${tier}">${val}/${pv.max}</span></div>
+                    <div class="th-desc">${escHtml(ans)}</div>
+                </div>`;
+            }).join('');
             const accParts = (item.accessibilityBreakdown || []).map((v, i) => `${ACC_PILLARS[i]}: <strong>${v}%</strong>`).join(' · ');
 
             const tr = document.createElement('tr');
             tr.className = 'detail-row';
-            tr.innerHTML = `<td colspan="17" class="detail-cell"><div class="detail-box">
+            tr.innerHTML = `<td colspan="18" class="detail-cell"><div class="detail-box">
                 <div class="detail-head">
                     <div class="detail-title">
                         <span>${escHtml(item.name)}</span>
-                        <span class="detail-sub">Technical Protection: <strong>${totalProt} / 100</strong> · Accessibility: <strong>${escHtml(item.accessibilityScore)}</strong> · <a href="sources/#asset-${slugify(item.name)}">Full source entry →</a></span>
+                        <span class="detail-sub">Protection: <strong>${totalProt} / 100</strong> · Privacy: <strong>${totalPriv} / 100</strong> · Accessibility: <strong>${escHtml(item.accessibilityScore)}</strong> · <a href="sources/#asset-${slugify(item.name)}">Full source entry →</a></span>
                     </div>
                     <button type="button" class="detail-close" onclick="closeAllDetails()">Close ×</button>
                 </div>
@@ -5281,6 +7007,10 @@
                 <div class="atk-group">
                     <div class="atk-label" style="color:#d4d4d8">How ${escHtml(item.name)} Answers the 10 Technical Threats (${totalProt} / 100)</div>
                     <div class="threat-grid">${threatCards}</div>
+                </div>
+                <div class="atk-group" style="margin-top:12px">
+                    <div class="atk-label" style="color:#d4d4d8">How ${escHtml(item.name)} Answers the 6 Privacy Pillars (${totalPriv} / 100)</div>
+                    <div class="threat-grid">${privacyCards}</div>
                 </div>
             </div></td>`;
             return tr;
@@ -5331,7 +7061,8 @@
                     <td class="num" data-sort="${numAttr(m.faultTolerance)}" title="${escAttr(item.faultTolerance)}">${fmtFault(item.faultTolerance)}</td>
                     <td class="num" title="${escAttr(item.validatorsHashrate)}">${fmtValHash(item.validatorsHashrate)}</td>
                     <td class="num" data-sort="${numAttr(m.accessibility)}" title="${escAttr(item.accessibilityScore)}">${fmtNum(m.accessibility)}</td>
-                    <td class="num" data-sort="${numAttr(m.protection)}" title="${escAttr(item.protectedAgainstAttacks + ' — click row for full attack breakdown')}">${fmtProt(item.protectedAgainstAttacks)}</td>
+                    <td class="num" data-sort="${numAttr(m.protection)}" title="${escAttr(item.protectedAgainstAttacks + ' — click row for full breakdown')}">${fmtProt(item.protectedAgainstAttacks)}</td>
+                    <td class="num" data-sort="${numAttr(m.privacy)}" title="${escAttr((item.privacyScore || '') + ' — click row for privacy breakdown')}">${fmtProt(item.privacyScore)}</td>
                     <td class="source" title="${escAttr(sourceUrl)}">${sourceUrl ? `<a href="${sourceUrl}" target="_blank" rel="noopener">${sourceLabel(sourceUrl)}</a>` : '—'}</td>
                     <td class="comment" title="${escAttr(item.comment)}">${escHtml(item.comment || '—')}</td>
                     <td class="price-cell" data-sort="${numAttr(priceValue)}">${priceDisplay}</td>
@@ -5440,7 +7171,7 @@
         } catch (error) {
             console.error(error);
             const tb = document.getElementById('cryptoTableBody');
-            if (tb) tb.innerHTML = '<tr><td colspan="17">Table error: ' + String(error && error.message || error) + '</td></tr>';
+            if (tb) tb.innerHTML = '<tr><td colspan="18">Table error: ' + String(error && error.message || error) + '</td></tr>';
         }
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3347967694449901" crossorigin="anonymous"></script>
