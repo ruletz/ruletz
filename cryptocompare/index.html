@@ -395,7 +395,7 @@
                         <th data-col="14" onclick="sortTable(14)">Price</th>
                         <th data-col="15" onclick="sortTable(15)">Price Discrepancy</th>
                         <th data-col="16" onclick="sortTable(16)">Corrected Price</th>
-                        <th data-col="17" onclick="sortTable(17)" title="Relative 0–100 score: normalized against dataset min/max first (with Protection & Privacy also weighted internally), then weighted with diminishing returns">Score</th>
+                        <th data-col="17" onclick="sortTable(17)" title="Relative 0–100 score: every metric normalized directly against live dataset min/max (with Protection & Privacy weighted internally), then weighted with no diminishing returns">Score</th>
                     </tr>
                 </thead>
                 <tbody id="cryptoTableBody"></tbody>
@@ -6810,23 +6810,14 @@
             privacy: boundsOf('privacy')
         };
 
-        // Relative-first (value/max or [min,max] relative) -> weighted score (0–100):
-        // - Every metric is first normalized relative to the dataset's live min/max
-        //   (Protection is also internally weighted across the 10 attack vectors before value/max).
-        // - Diminishing returns applied on top:
-        //   * TPS heavier on Max Theoretical (65/35); tapers past 300k toward max(5M, datasetMax)
-        //   * Finality tapers under 1s down to dataset min
-        //   * Security tapers beyond safe (70/100 relative to dataset max) + safety multiplier
-        //   * Accessibility weighted lower (5% base + 0.90..1.00 availability multiplier)
+        // Relative-first (value/max or [min,max] relative) -> weighted score (0–100), no diminishing returns:
+        // - Higher-is-better (TPS, Max Theoretical TPS, Fault Tolerance, Protection, Privacy, Accessibility): direct value / max
+        // - Lower-is-better (Finality, Fees, Energy): direct log-relative between live dataset min (1.0) and max (0.0)
+        // - Protection (10 items) and Privacy (6 items) are weighted internally before value / max
         function clamp01(v) { return Math.max(0, Math.min(1, v)); }
         function relTps(v, b) {
             if (!Number.isFinite(v) || v <= 0) return 0;
-            const hi = Math.max(b.max, 5000000);
-            const knee = 300000;
-            if (v <= knee) {
-                return 0.90 * clamp01(v / knee);
-            }
-            return clamp01(0.90 + 0.10 * clamp01((v - knee) / (hi - knee)));
+            return clamp01(v / b.max);
         }
         function scoreThroughput(tps, maxTheo) {
             const live = Number.isFinite(tps) ? tps : maxTheo;
@@ -6834,27 +6825,19 @@
             if (!Number.isFinite(live) || !Number.isFinite(peak)) return 0;
             return clamp01(0.30 * relTps(live, bounds.tps) + 0.70 * relTps(peak, bounds.maxTheoreticalTps));
         }
-        function scoreFinality(finS) {
-            if (!Number.isFinite(finS) || finS <= 0) return 0.20;
-            const mn = bounds.finality.min;
-            const mx = bounds.finality.max;
-            if (finS <= 1.0) {
-                return clamp01(0.92 + 0.08 * clamp01((1.0 - finS) / Math.max(1.0 - mn, 1e-6)));
-            }
-            return clamp01(0.92 * (1.0 - clamp01(Math.log10(finS / 1.0) / Math.log10(mx / 1.0))));
-        }
         function scoreLowerBetter(v, b) {
             if (!Number.isFinite(v) || v < 0) return 0.25;
             if (v <= b.min) return 1.0;
             return clamp01(1.0 - clamp01(Math.log10(v / b.min) / Math.log10(b.max / b.min)));
         }
+        function scoreFinality(finS) {
+            if (!Number.isFinite(finS) || finS <= 0) return 0.20;
+            return scoreLowerBetter(finS, bounds.finality);
+        }
         function scoreSecurity(prot, fault) {
             const p = Number.isFinite(prot) ? clamp01(prot / bounds.protection.max) : 0.35;
             const f = Number.isFinite(fault) ? clamp01(fault / bounds.faultTolerance.max) : 0.25;
-            const s = clamp01(0.85 * p + 0.15 * f);
-            const safe = 0.70 / bounds.protection.max;
-            if (s < safe) return 0.85 * Math.pow(s / safe, 1.4);
-            return clamp01(0.85 + 0.15 * Math.sqrt((s - safe) / Math.max(1.0 - safe, 1e-6)));
+            return clamp01(0.85 * p + 0.15 * f);
         }
         function scorePrivacy(priv) {
             if (!Number.isFinite(priv) || priv < 0) return 0.15;

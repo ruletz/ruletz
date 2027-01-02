@@ -17,7 +17,7 @@ Asset and ticker symbol. Host-chain tokens (ERC-20, SPL, TRC-20, Jettons) inheri
 Demonstrated or maximum recorded network throughput in transactions per second (or stated operational capacity where peak telemetry is unpublished), measuring what the chain can actually handle rather than idle 1-hour demand.
 
 **Max Theoretical TPS**  
-Upper architectural or benchmark throughput ceiling under ideal conditions (sharding, parallel execution, or lab stress tests). Weighted heavier than current peak (70% vs 30%), scaling **linearly (`value / 300,000`)** up to global-demand **300,000 TPS** (0.90) so chains unable to handle global demand are not inflated by a log curve, then tapering with **diminishing returns from 300,000 to 5,000,000 TPS** (0.90 to 1.00).
+Upper architectural or benchmark throughput ceiling under ideal conditions (sharding, parallel execution, or lab stress tests). Weighted heavier than current peak (70% vs 30%) and normalized directly via `value / max` against the live dataset maximum, with no diminishing returns.
 
 **Fees ($)**  
 Typical cost to execute a standard transfer, standardized into **USD per transaction** at 30 Dec 2026 reference prices so all networks share a single unit (percentage-based payment processors are evaluated on a standard $100 transfer baseline, with native gas/fee formulas preserved in tooltips and per-asset notes).
@@ -26,7 +26,7 @@ Typical cost to execute a standard transfer, standardized into **USD per transac
 Electricity consumed per transaction in kilowatt-hours, sourced from CCRI MiCA marginal sustainability disclosures (Dec 2026) and network power estimates.
 
 **Finality (s)**  
-Time in seconds until a transaction is settled/realised. On blockchains, settlement and irreversibility coincide; on fiat card networks, interbank/merchant settlement takes 1–5 business days while chargeback reversals remain open for 120–180 days. Scoring rises steeply down to **1 second** (0.92 at 1 s) and tapers with **diminishing returns under 1 second** (0.92 to 1.00).
+Time in seconds until a transaction is settled/realised. On blockchains, settlement and irreversibility coincide; on fiat card networks, interbank/merchant settlement takes 1–5 business days while chargeback reversals remain open for 120–180 days. Normalized directly relative to the live dataset `[min, max]` (`min → 1.0`, `max → 0.0`), with no diminishing returns.
 
 **Fault Tolerance**  
 Maximum share of adversarial hashpower, stake, or validator quorum the consensus protocol can withstand before safety or liveness breaks (e.g., 51% for PoW, 33% for BFT PoS, 20% of UNL for XRPL).
@@ -38,7 +38,7 @@ Active consensus security base protecting the ledger — total mining hashrate f
 Ecosystem availability across six pillars — Major Exchanges top 25 by volume (25%), Popular Wallets top 20 (20%), Significant DeFi top 30 by TVL or fiat merchant reach (20%), Established Standards (15%), Major Bridge Protocols (10%), and Transaction Cost Parity (10%). Weighted lower in the final score and applied primarily as an availability multiplier (`0.90 + 0.10 × A`).
 
 **Protection (`X out of 100`)**  
-Purely technical protocol security across 10 empirically weighted threat vectors calibrated from Chainalysis/Immunefi loss data, OWASP Smart Contract risks, and NIST FIPS 203–205 post-quantum timelines (with PQC weighted at 2/100). Scoring rises steeply up to the **safe threshold (70/100 → 0.85)** and tapers with **diminishing returns beyond safe** (0.85 to 1.00), paired with a global safety multiplier (`0.72 + 0.28 × S`).
+Purely technical protocol security across 10 empirically weighted threat vectors calibrated from Chainalysis/Immunefi loss data, OWASP Smart Contract risks, and NIST FIPS 203–205 post-quantum timelines (with PQC weighted at 2/100). Normalized directly via `value / max` (paired with `Fault Tolerance / max` and safety multiplier `0.72 + 0.28 × S`), with no diminishing returns.
 
 **Privacy (`X out of 100`)**  
 Common-sense 6-item privacy score applied equally to every crypto and fiat rail: **Sender / Graph Unlinkability (`25`)**, **Receiver / Address Unlinkability (`25`)**, **Amount & Balance Confidentiality (`25`)**, **Default Privacy Enforcement (`10`)**, **KYC-Free & No-Operator Surveillance (`10`)**, and **Network & IP Metadata Obfuscation (`5`)**. Weighted as a core pillar (`16%`) in `Score` via direct relative normalization (`privacy / max(privacy)`), with no diminishing returns.
@@ -59,7 +59,7 @@ Percentage difference between Corrected Price and current market Price (`(Score 
 Experimental relative-valuation indicator scaling current market Price by the asset's Score relative to the dataset average (`Corrected Price = Price × (Score / AvgScore)`). Not financial advice.
 
 **Score (`0–100`)**  
-Relative-first weighted score. Every metric is first normalized strictly relative to the dataset's observed `min` and `max` (`value / max` for higher-is-better metrics; `[min, max]` relative for lower-is-better metrics), with **Protection** and **Privacy** also weighted internally across their respective 10-vector and 6-vector models before `value / max`. Those relative scores are then weighted with diminishing returns (`23%` TPS linear to `300k` then tapering `300k → 5M`, `22%` Security tapering beyond safe `70/100`, `17%` Finality tapering under `1 s`, `16%` Privacy direct relative `value / max`, `10%` Fees in USD, `7%` Energy, `5%` Accessibility) and multiplied by `SafetyMult (0.72 + 0.28 × Security)` and `AvailMult (0.90 + 0.10 × Accessibility)`.
+Relative-first weighted score with **no diminishing returns**. Every metric is first normalized directly against the dataset's live `min` and `max` (`value / max` for higher-is-better metrics; `[min, max]` log-relative for lower-is-better metrics), with **Protection** (10 items) and **Privacy** (6 items) weighted internally before `value / max`. Those relative values are then weighted (`23%` TPS, `22%` Security, `17%` Finality, `16%` Privacy, `10%` Fees in USD, `7%` Energy, `5%` Accessibility) and multiplied by `SafetyMult (0.72 + 0.28 × Security)` and `AvailMult (0.90 + 0.10 × Accessibility)`.
 
 ---
 

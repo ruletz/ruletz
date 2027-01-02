@@ -43,14 +43,14 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <p class="metric-p"><strong>Cryptocurrency</strong><br>Asset and ticker symbol. Host-chain tokens (ERC-20 on Ethereum, SPL on Solana, TRC-20 on TRON, Jettons on TON) inherit their settlement layer's consensus metrics while being evaluated independently on contract controls and accessibility. Meme tokens therefore generally score slightly below their host chain because of token-level protection and accessibility, not because their chain metrics differ. Fraudulent or unverifiable projects are delisted rather than mixed with technical specifications.</p>
 <p class="metric-p"><strong>Request a coin</strong><br>Want a missing coin added? Email <a href="mailto:request@ruletz.com">request@ruletz.com</a>.</p>
 <p class="metric-p"><strong>TPS</strong><br>Demonstrated or maximum recorded network throughput in transactions per second (or stated operational capacity where peak telemetry is unpublished), measuring what the chain can actually handle rather than idle 1-hour demand.</p>
-<p class="metric-p"><strong>Max Theoretical TPS</strong><br>Upper architectural or benchmark throughput ceiling under ideal conditions (sharding, parallel execution, or lab stress tests). Scoring weights Max Theoretical TPS more heavily than current peak (70% vs 30%), scaling <strong>linearly (<code>value / 300,000</code>)</strong> up to global-demand <strong>300,000 TPS</strong> (0.90) so sub-global chains are not inflated by a log curve, then tapering with <strong>diminishing returns from 300,000 to 5,000,000 TPS</strong> (0.90 to 1.00).</p>
+<p class="metric-p"><strong>Max Theoretical TPS</strong><br>Upper architectural or benchmark throughput ceiling under ideal conditions (sharding, parallel execution, or lab stress tests). Scoring weights Max Theoretical TPS more heavily than current peak (70% vs 30%) and normalizes directly via <code>value / max</code> against the live dataset maximum, with no diminishing returns.</p>
 <p class="metric-p"><strong>Fees ($)</strong><br>Typical cost to execute a standard transfer, standardized into <strong>USD per transaction</strong> at 30 Dec 2026 reference prices so all networks share a single unit (percentage-based payment processors are evaluated on a standard $100 transfer baseline, with native gas/fee formulas preserved in tooltips and per-asset notes).</p>
 <p class="metric-p"><strong>Energy (kWh/tx)</strong><br>Electricity consumed per transaction in kilowatt-hours, sourced from CCRI MiCA marginal sustainability disclosures (Dec 2026) and network power estimates.</p>
-<p class="metric-p"><strong>Finality (s)</strong><br>Time in seconds until a transaction is settled/realised. On blockchains, settlement and irreversibility coincide; on fiat card networks, interbank/merchant settlement takes 1–5 business days while chargeback reversals remain open for 120–180 days. Scoring rises steeply as finality approaches <strong>1 second</strong> (0.92 at 1 s) and tapers with <strong>diminishing returns under 1 second</strong> (0.92 to 1.00).</p>
+<p class="metric-p"><strong>Finality (s)</strong><br>Time in seconds until a transaction is settled/realised. On blockchains, settlement and irreversibility coincide; on fiat card networks, interbank/merchant settlement takes 1–5 business days while chargeback reversals remain open for 120–180 days. Normalized directly relative to the live dataset <code>[min, max]</code> (<code>min → 1.0</code>, <code>max → 0.0</code>), with no diminishing returns.</p>
 <p class="metric-p"><strong>Fault Tolerance</strong><br>Maximum share of adversarial hashpower, stake, or validator quorum the consensus protocol can withstand before safety or liveness breaks (e.g., 51% for PoW, 33% for BFT PoS, 20% of UNL for XRPL).</p>
 <p class="metric-p"><strong>Validators / Hashrate</strong><br>Active consensus security base protecting the ledger — total mining hashrate for Proof-of-Work networks, active validator or stake-pool count for Proof-of-Stake chains, or sequencer + L1 settlement for rollups.</p>
 <p class="metric-p"><strong>Accessibility (0.00–1.00)</strong><br>Ecosystem availability across six pillars — Major Exchanges top 25 by volume (25%), Popular Wallets top 20 (20%), Significant DeFi top 30 by TVL or fiat merchant reach (20%), Established Standards (15%), Major Bridge Protocols (10%), and Transaction Cost Parity (10%). Weighted lower in the final score (5% base) and applied as an availability multiplier (<code>0.90 + 0.10 × A</code>).</p>
-<p class="metric-p"><strong>Protection (X out of 100)</strong><br>Purely technical protocol security across 10 empirically weighted threat vectors calibrated from Chainalysis/Immunefi loss data, OWASP Smart Contract risks, and NIST FIPS 203–205 post-quantum timelines (with PQC weighted at 2/100). Scoring rises steeply up to the <strong>safe threshold (70/100 → 0.85)</strong> and tapers with <strong>diminishing returns beyond safe</strong> (0.85 to 1.00), paired with a safety gate multiplier (<code>0.72 + 0.28 × S</code>).</p>
+<p class="metric-p"><strong>Protection (X out of 100)</strong><br>Purely technical protocol security across 10 empirically weighted threat vectors calibrated from Chainalysis/Immunefi loss data, OWASP Smart Contract risks, and NIST FIPS 203–205 post-quantum timelines (with PQC weighted at 2/100). Normalized directly via <code>value / max</code> (paired with <code>Fault Tolerance / max</code> and safety multiplier <code>0.72 + 0.28 × S</code>), with no diminishing returns.</p>
 <details style="margin:8px 0 4px"><summary style="cursor:pointer;font-weight:700">Reference: The 10 Empirically Weighted Technical Threats (100 pts)</summary><ol style="margin:6px 0 0;padding-left:22px"><li><strong>Access Control, Admin Keys &amp; Freeze Resistance (18/100)</strong> — Absence of privileged mint/pause/blacklist/upgrade admin keys or single-operator freeze/censorship power (~40–50% of all crypto losses stem from key &amp; access-control compromises — Chainalysis/Immunefi).</li><li><strong>Smart-Contract / VM &amp; Logic Surface (16/100)</strong> — Simplicity and battle-tested safety of execution logic (~89% of on-chain DeFi code exploits target smart-contract/protocol logic &amp; oracle dependencies — Immunefi/OWASP).</li><li><strong>51% / Majority Consensus Cost (15/100)</strong> — Economic hashpower or staked-capital cost (plus slashing) required to hijack consensus and rewrite ledger state.</li><li><strong>Finality, Double-Spend &amp; Reversal Resistance (14/100)</strong> — Technical irreversibility once settled: deterministic BFT finality or deep PoW work vs. shallow reorg windows or 120–180d chargeback clawbacks.</li><li><strong>Validator / Sequencer Decentralization &amp; Sybil (12/100)</strong> — Permissionless node participation and Nakamoto distribution vs. single L2 sequencers, small PoA/DPoS committees, or single corporate switches.</li><li><strong>Network DoS / Spam, Eclipse/BGP &amp; Uptime (9/100)</strong> — Resilience against P2P flooding, eclipse/routing attacks, zero-fee spam exhaustion, and unplanned mainnet halts.</li><li><strong>Native Settlement vs. Bridge / Custodial Exposure (6/100)</strong> — Direct native L1 settlement vs. reliance on cross-chain lock-and-mint bridges, multisig relayers, or off-chain custodians.</li><li><strong>MEV &amp; Ordering Manipulation Resistance (4/100)</strong> — Resistance to front-running, sandwich attacks, and toxic block-builder ordering extraction.</li><li><strong>Client Diversity &amp; Classical Cryptography (4/100)</strong> — Multiple independent consensus/execution node implementations (mitigating monoculture bugs) and battle-tested classical primitives.</li><li><strong>Post-Quantum Readiness (NIST PQC) (2/100)</strong> — Mainnet post-quantum cryptography readiness. Weighted at 2% (0% of historical losses; CRQC estimated 10–15 yrs out in the 2030s, per NIST FIPS 203–205 transition timeline).</li></ol></details>
 <p class="metric-p"><strong>Privacy (X out of 100)</strong><br>Common-sense 6-item privacy score applied equally to every crypto and fiat rail: <strong>Sender / Graph Unlinkability (25)</strong>, <strong>Receiver / Address Unlinkability (25)</strong>, <strong>Amount &amp; Balance Confidentiality (25)</strong>, <strong>Default Privacy Enforcement (10)</strong>, <strong>KYC-Free &amp; No-Operator Surveillance (10)</strong>, and <strong>Network &amp; IP Metadata Obfuscation (5)</strong>. Weighted as a core pillar (16%) in <code>Score</code> via direct relative normalization (<code>privacy / max(privacy)</code>), with no diminishing returns.</p>
 <details style="margin:8px 0 4px"><summary style="cursor:pointer;font-weight:700">Reference: The 6 Privacy Items (100 pts)</summary><ol style="margin:6px 0 0;padding-left:22px"><li><strong>Sender / Graph Unlinkability (25/100)</strong> — Cryptographic protection of the sender and transaction graph against public and operator chain analysis.</li><li><strong>Receiver / Address Unlinkability (25/100)</strong> — One-time stealth or shielded recipient addresses preventing observers from linking incoming payments.</li><li><strong>Amount &amp; Balance Confidentiality (25/100)</strong> — Cryptographic hiding of transfer amounts and wallet balances from both public observers and network operators.</li><li><strong>Default Privacy Enforcement (10/100)</strong> — Whether privacy is mandatory/on-by-default across all transactions (maximizing the anonymity set) rather than opt-in.</li><li><strong>KYC-Free &amp; No-Operator Surveillance (10/100)</strong> — Permissionless key generation with zero protocol KYC/biometrics and no central operator seeing plaintext identities.</li><li><strong>Network &amp; IP Metadata Obfuscation (5/100)</strong> — Dandelion++, native Tor/I2P P2P broadcast, or private/encrypted mempool dissemination.</li></ol></details>
@@ -59,7 +59,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <p class="metric-p"><strong>Price</strong><br>Live USD market quote (updated from the price feed, falling back to the 30 Dec 2026 reference snapshot; public equity share price for Visa, Mastercard, PayPal, and American Express).</p>
 <p class="metric-p"><strong>Price Discrepancy</strong><br>Percentage difference between Corrected Price and current market Price (<code>(Score / AvgScore) − 1</code>). Not financial advice.</p>
 <p class="metric-p"><strong>Corrected Price</strong><br>Experimental relative-valuation indicator scaling current market Price by the asset's Score relative to the dataset average (<code>Price × (Score / AvgScore)</code>). Not financial advice.</p>
-<p class="metric-p"><strong>Score (0–100)</strong><br>Relative-first weighted score. Every metric is first normalized strictly relative to the dataset's live <code>min</code> and <code>max</code> (<code>value / max</code> for higher-is-better; <code>[min, max]</code> relative for lower-is-better), with <strong>Protection</strong> and <strong>Privacy</strong> also weighted internally across their respective 10-vector and 6-vector models before <code>value / max</code>. Those relative values are then weighted with diminishing returns (23% TPS linear to 300k then tapering 300k → 5M, 22% Security tapering beyond safe 70/100, 17% Finality tapering under 1 s, 16% Privacy direct relative value / max, 10% Fees in USD, 7% Energy, 5% Accessibility) and multiplied by <code>SafetyMult (0.72 + 0.28 × Security)</code> and <code>AvailMult (0.90 + 0.10 × Accessibility)</code>.</p>
+<p class="metric-p"><strong>Score (0–100)</strong><br>Relative-first weighted score. Every metric is first normalized strictly relative to the dataset's live <code>min</code> and <code>max</code> (<code>value / max</code> for higher-is-better; <code>[min, max]</code> relative for lower-is-better), with <strong>Protection</strong> and <strong>Privacy</strong> also weighted internally across their respective 10-vector and 6-vector models before <code>value / max</code>. Those relative values are then weighted directly with no diminishing returns (23% TPS, 22% Security, 17% Finality, 16% Privacy, 10% Fees in USD, 7% Energy, 5% Accessibility) and multiplied by <code>SafetyMult (0.72 + 0.28 × Security)</code> and <code>AvailMult (0.90 + 0.10 × Accessibility)</code>.</p>
 </div>
 <div class="card"><h2>Per-asset sources (94 active assets)</h2><section class="asset-source" id="asset-bitcoin-btc">
 <h3>Bitcoin (BTC)</h3>
@@ -95,7 +95,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (4/5):</strong> Mature native Tor v3 and I2P support in Bitcoin Core and major wallets protects node and broadcast IP metadata (4/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">https://bitcoin.org/bitcoin.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $48,674.00 USD (<a href="https://www.coingecko.com/en/search?query=Bitcoin%20%28BTC%29" target="_blank" rel="noopener">CoinGecko — Bitcoin (BTC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 41.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $48,674.00 USD (<a href="https://www.coingecko.com/en/search?query=Bitcoin%20%28BTC%29" target="_blank" rel="noopener">CoinGecko — Bitcoin (BTC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.6/100.</p>
 </section>
 <section class="asset-source" id="asset-ethereum-eth">
 <h3>Ethereum (ETH)</h3>
@@ -131,7 +131,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Public mempool and centralized RPC providers (Infura/Alchemy) expose IP metadata unless using self-hosted nodes or Tor/VPN.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://ethereum.org/en/whitepaper/" target="_blank" rel="noopener">https://ethereum.org/en/whitepaper/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1,577.79 USD (<a href="https://www.coingecko.com/en/search?query=Ethereum%20%28ETH%29" target="_blank" rel="noopener">CoinGecko — Ethereum (ETH)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 48.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1,577.79 USD (<a href="https://www.coingecko.com/en/search?query=Ethereum%20%28ETH%29" target="_blank" rel="noopener">CoinGecko — Ethereum (ETH)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 45.1/100.</p>
 </section>
 <section class="asset-source" id="asset-xrp">
 <h3>XRP</h3>
@@ -167,7 +167,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://xrpl.org/docs/concepts/consensus-protocol/" target="_blank" rel="noopener">https://xrpl.org/docs/concepts/consensus-protocol/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.7558 USD (<a href="https://www.coingecko.com/en/search?query=XRP" target="_blank" rel="noopener">CoinGecko — XRP</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 52.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.7558 USD (<a href="https://www.coingecko.com/en/search?query=XRP" target="_blank" rel="noopener">CoinGecko — XRP</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 46.4/100.</p>
 </section>
 <section class="asset-source" id="asset-solana-sol">
 <h3>Solana (SOL)</h3>
@@ -203,7 +203,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Centralized RPC providers and leader forwarding expose user IP metadata unless masked externally.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://solana.com/solana-whitepaper.pdf" target="_blank" rel="noopener">https://solana.com/solana-whitepaper.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $60.3100 USD (<a href="https://www.coingecko.com/en/search?query=Solana%20%28SOL%29" target="_blank" rel="noopener">CoinGecko — Solana (SOL)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 61.8/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $60.3100 USD (<a href="https://www.coingecko.com/en/search?query=Solana%20%28SOL%29" target="_blank" rel="noopener">CoinGecko — Solana (SOL)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 54.3/100.</p>
 </section>
 <section class="asset-source" id="asset-binance-coin-bnb">
 <h3>Binance Coin (BNB)</h3>
@@ -239,7 +239,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.bnbchain.org/" target="_blank" rel="noopener">https://docs.bnbchain.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $460.7400 USD (<a href="https://www.coingecko.com/en/search?query=Binance%20Coin%20%28BNB%29" target="_blank" rel="noopener">CoinGecko — Binance Coin (BNB)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $460.7400 USD (<a href="https://www.coingecko.com/en/search?query=Binance%20Coin%20%28BNB%29" target="_blank" rel="noopener">CoinGecko — Binance Coin (BNB)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.3/100.</p>
 </section>
 <section class="asset-source" id="asset-usd-coin-usdc">
 <h3>USD Coin (USDC)</h3>
@@ -275,7 +275,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (1/5):</strong> Public RPC endpoints and CEX gateways expose IP metadata (1/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.circle.com/usdc" target="_blank" rel="noopener">https://www.circle.com/usdc</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.9997 USD (<a href="https://www.coingecko.com/en/search?query=USD%20Coin%20%28USDC%29" target="_blank" rel="noopener">CoinGecko — USD Coin (USDC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 41.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.9997 USD (<a href="https://www.coingecko.com/en/search?query=USD%20Coin%20%28USDC%29" target="_blank" rel="noopener">CoinGecko — USD Coin (USDC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 36.6/100.</p>
 </section>
 <section class="asset-source" id="asset-dogecoin-doge">
 <h3>Dogecoin (DOGE)</h3>
@@ -311,7 +311,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard P2P mempool broadcast without native Dandelion++ or Tor-by-default (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://dogecoin.com/" target="_blank" rel="noopener">https://dogecoin.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.04684 USD (<a href="https://www.coingecko.com/en/search?query=Dogecoin%20%28DOGE%29" target="_blank" rel="noopener">CoinGecko — Dogecoin (DOGE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 42.8/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.04684 USD (<a href="https://www.coingecko.com/en/search?query=Dogecoin%20%28DOGE%29" target="_blank" rel="noopener">CoinGecko — Dogecoin (DOGE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.2/100.</p>
 </section>
 <section class="asset-source" id="asset-cardano-ada">
 <h3>Cardano (ADA)</h3>
@@ -347,7 +347,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard P2P/RPC broadcast without native Dandelion++ or Tor-by-default.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://cardano.org/" target="_blank" rel="noopener">https://cardano.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1249 USD (<a href="https://www.coingecko.com/en/search?query=Cardano%20%28ADA%29" target="_blank" rel="noopener">CoinGecko — Cardano (ADA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 48.7/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1249 USD (<a href="https://www.coingecko.com/en/search?query=Cardano%20%28ADA%29" target="_blank" rel="noopener">CoinGecko — Cardano (ADA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 45.8/100.</p>
 </section>
 <section class="asset-source" id="asset-tron-trx">
 <h3>TRON (TRX)</h3>
@@ -383,7 +383,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://tron.network/static/doc/white_paper_v_2_0.pdf" target="_blank" rel="noopener">https://tron.network/static/doc/white_paper_v_2_0.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.286 USD (<a href="https://www.coingecko.com/en/search?query=TRON%20%28TRX%29" target="_blank" rel="noopener">CoinGecko — TRON (TRX)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 42.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.286 USD (<a href="https://www.coingecko.com/en/search?query=TRON%20%28TRX%29" target="_blank" rel="noopener">CoinGecko — TRON (TRX)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 38.4/100.</p>
 </section>
 <section class="asset-source" id="asset-gram-gram">
 <h3>Gram (GRAM)</h3>
@@ -419,7 +419,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.ton.org/" target="_blank" rel="noopener">https://docs.ton.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.6908 USD (<a href="https://www.coingecko.com/en/search?query=Gram%20%28GRAM%29" target="_blank" rel="noopener">CoinGecko — Gram (GRAM)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 55.4/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.6908 USD (<a href="https://www.coingecko.com/en/search?query=Gram%20%28GRAM%29" target="_blank" rel="noopener">CoinGecko — Gram (GRAM)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 46.6/100.</p>
 </section>
 <section class="asset-source" id="asset-avalanche-avax">
 <h3>Avalanche (AVAX)</h3>
@@ -455,7 +455,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.avax.network/" target="_blank" rel="noopener">https://docs.avax.network/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $5.6200 USD (<a href="https://www.coingecko.com/en/search?query=Avalanche%20%28AVAX%29" target="_blank" rel="noopener">CoinGecko — Avalanche (AVAX)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 57.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $5.6200 USD (<a href="https://www.coingecko.com/en/search?query=Avalanche%20%28AVAX%29" target="_blank" rel="noopener">CoinGecko — Avalanche (AVAX)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 48.5/100.</p>
 </section>
 <section class="asset-source" id="asset-shiba-inu-shib">
 <h3>Shiba Inu (SHIB)</h3>
@@ -491,7 +491,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://shibatoken.com/" target="_blank" rel="noopener">https://shibatoken.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $3.08e-06 USD (<a href="https://www.coingecko.com/en/search?query=Shiba%20Inu%20%28SHIB%29" target="_blank" rel="noopener">CoinGecko — Shiba Inu (SHIB)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $3.08e-06 USD (<a href="https://www.coingecko.com/en/search?query=Shiba%20Inu%20%28SHIB%29" target="_blank" rel="noopener">CoinGecko — Shiba Inu (SHIB)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.9/100.</p>
 </section>
 <section class="asset-source" id="asset-chainlink-link">
 <h3>Chainlink (LINK)</h3>
@@ -527,7 +527,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://chain.link/whitepaper" target="_blank" rel="noopener">https://chain.link/whitepaper</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $7.5500 USD (<a href="https://www.coingecko.com/en/search?query=Chainlink%20%28LINK%29" target="_blank" rel="noopener">CoinGecko — Chainlink (LINK)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.5/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $7.5500 USD (<a href="https://www.coingecko.com/en/search?query=Chainlink%20%28LINK%29" target="_blank" rel="noopener">CoinGecko — Chainlink (LINK)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.4/100.</p>
 </section>
 <section class="asset-source" id="asset-bitcoin-cash-bch">
 <h3>Bitcoin Cash (BCH)</h3>
@@ -563,7 +563,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (3/5):</strong> CashFusion servers run over Tor by default in Electron Cash; base L1 broadcast is standard P2P.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://bitcoincash.org/en/about-bitcoin-cash" target="_blank" rel="noopener">https://bitcoincash.org/en/about-bitcoin-cash</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $184.3800 USD (<a href="https://www.coingecko.com/en/search?query=Bitcoin%20Cash%20%28BCH%29" target="_blank" rel="noopener">CoinGecko — Bitcoin Cash (BCH)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 43.4/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $184.3800 USD (<a href="https://www.coingecko.com/en/search?query=Bitcoin%20Cash%20%28BCH%29" target="_blank" rel="noopener">CoinGecko — Bitcoin Cash (BCH)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.0/100.</p>
 </section>
 <section class="asset-source" id="asset-polkadot-dot">
 <h3>Polkadot (DOT)</h3>
@@ -599,7 +599,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://polkadot.network/PolkaDotPaper.pdf" target="_blank" rel="noopener">https://polkadot.network/PolkaDotPaper.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.5405 USD (<a href="https://www.coingecko.com/en/search?query=Polkadot%20%28DOT%29" target="_blank" rel="noopener">CoinGecko — Polkadot (DOT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 64.5/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.5405 USD (<a href="https://www.coingecko.com/en/search?query=Polkadot%20%28DOT%29" target="_blank" rel="noopener">CoinGecko — Polkadot (DOT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 53.7/100.</p>
 </section>
 <section class="asset-source" id="asset-near-protocol-near">
 <h3>NEAR Protocol (NEAR)</h3>
@@ -635,7 +635,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard RPC endpoints log client IP unless routed externally; TEE shards shield mempool orderflow inside confidential shards.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.near.org/" target="_blank" rel="noopener">https://docs.near.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.4700 USD (<a href="https://www.coingecko.com/en/search?query=NEAR%20Protocol%20%28NEAR%29" target="_blank" rel="noopener">CoinGecko — NEAR Protocol (NEAR)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 68.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.4700 USD (<a href="https://www.coingecko.com/en/search?query=NEAR%20Protocol%20%28NEAR%29" target="_blank" rel="noopener">CoinGecko — NEAR Protocol (NEAR)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 62.9/100.</p>
 </section>
 <section class="asset-source" id="asset-sui-sui">
 <h3>Sui (SUI)</h3>
@@ -671,7 +671,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard fullnode/RPC broadcast exposes client IP unless routed externally.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.sui.io/" target="_blank" rel="noopener">https://docs.sui.io/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.562 USD (<a href="https://www.coingecko.com/en/search?query=Sui%20%28SUI%29" target="_blank" rel="noopener">CoinGecko — Sui (SUI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 69.5/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.562 USD (<a href="https://www.coingecko.com/en/search?query=Sui%20%28SUI%29" target="_blank" rel="noopener">CoinGecko — Sui (SUI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 54.3/100.</p>
 </section>
 <section class="asset-source" id="asset-litecoin-ltc">
 <h3>Litecoin (LTC)</h3>
@@ -707,7 +707,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (3/5):</strong> Supports Tor/I2P P2P routing; standard mempool broadcast without mandatory Dandelion++.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://litecoin.org/" target="_blank" rel="noopener">https://litecoin.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $39.9500 USD (<a href="https://www.coingecko.com/en/search?query=Litecoin%20%28LTC%29" target="_blank" rel="noopener">CoinGecko — Litecoin (LTC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 48.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $39.9500 USD (<a href="https://www.coingecko.com/en/search?query=Litecoin%20%28LTC%29" target="_blank" rel="noopener">CoinGecko — Litecoin (LTC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 46.0/100.</p>
 </section>
 <section class="asset-source" id="asset-uniswap-uni">
 <h3>Uniswap (UNI)</h3>
@@ -743,7 +743,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://uniswap.org/whitepaper.pdf" target="_blank" rel="noopener">https://uniswap.org/whitepaper.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $4.6600 USD (<a href="https://www.coingecko.com/en/search?query=Uniswap%20%28UNI%29" target="_blank" rel="noopener">CoinGecko — Uniswap (UNI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $4.6600 USD (<a href="https://www.coingecko.com/en/search?query=Uniswap%20%28UNI%29" target="_blank" rel="noopener">CoinGecko — Uniswap (UNI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.2/100.</p>
 </section>
 <section class="asset-source" id="asset-aptos-apt">
 <h3>Aptos (APT)</h3>
@@ -779,7 +779,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Public RPC/fullnode broadcast exposes client IP unless routed through an external privacy proxy.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://aptos.dev/" target="_blank" rel="noopener">https://aptos.dev/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.3335 USD (<a href="https://www.coingecko.com/en/search?query=Aptos%20%28APT%29" target="_blank" rel="noopener">CoinGecko — Aptos (APT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 70.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.3335 USD (<a href="https://www.coingecko.com/en/search?query=Aptos%20%28APT%29" target="_blank" rel="noopener">CoinGecko — Aptos (APT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 64.8/100.</p>
 </section>
 <section class="asset-source" id="asset-internet-computer-icp">
 <h3>Internet Computer (ICP)</h3>
@@ -815,7 +815,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://internetcomputer.org/docs/current/developer-docs/" target="_blank" rel="noopener">https://internetcomputer.org/docs/current/developer-docs/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1.4300 USD (<a href="https://www.coingecko.com/en/search?query=Internet%20Computer%20%28ICP%29" target="_blank" rel="noopener">CoinGecko — Internet Computer (ICP)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 61.6/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1.4300 USD (<a href="https://www.coingecko.com/en/search?query=Internet%20Computer%20%28ICP%29" target="_blank" rel="noopener">CoinGecko — Internet Computer (ICP)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 49.1/100.</p>
 </section>
 <section class="asset-source" id="asset-kaspa-kas">
 <h3>Kaspa (KAS)</h3>
@@ -851,7 +851,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard P2P mempool broadcast without native Dandelion++ or Tor-by-default (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://kaspa.org/" target="_blank" rel="noopener">https://kaspa.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02152 USD (<a href="https://www.coingecko.com/en/search?query=Kaspa%20%28KAS%29" target="_blank" rel="noopener">CoinGecko — Kaspa (KAS)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 56.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02152 USD (<a href="https://www.coingecko.com/en/search?query=Kaspa%20%28KAS%29" target="_blank" rel="noopener">CoinGecko — Kaspa (KAS)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 50.6/100.</p>
 </section>
 <section class="asset-source" id="asset-monero-xmr">
 <h3>Monero (XMR)</h3>
@@ -887,7 +887,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (4/5):</strong> Native Dandelion++ transaction stem-phase propagation plus Tor/I2P node support protect broadcaster IP metadata (minor residual timing exposure).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.getmonero.org/" target="_blank" rel="noopener">https://docs.getmonero.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $403.5100 USD (<a href="https://www.coingecko.com/en/search?query=Monero%20%28XMR%29" target="_blank" rel="noopener">CoinGecko — Monero (XMR)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 51.8/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $403.5100 USD (<a href="https://www.coingecko.com/en/search?query=Monero%20%28XMR%29" target="_blank" rel="noopener">CoinGecko — Monero (XMR)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 49.2/100.</p>
 </section>
 <section class="asset-source" id="asset-render-render">
 <h3>Render (RENDER)</h3>
@@ -923,7 +923,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Centralized RPC providers observe client IP metadata unless masked externally (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://know.rendernetwork.com/" target="_blank" rel="noopener">https://know.rendernetwork.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1.0080 USD (<a href="https://www.coingecko.com/en/search?query=Render%20%28RENDER%29" target="_blank" rel="noopener">CoinGecko — Render (RENDER)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 54.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1.0080 USD (<a href="https://www.coingecko.com/en/search?query=Render%20%28RENDER%29" target="_blank" rel="noopener">CoinGecko — Render (RENDER)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 48.6/100.</p>
 </section>
 <section class="asset-source" id="asset-ethereum-classic-etc">
 <h3>Ethereum Classic (ETC)</h3>
@@ -959,7 +959,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://ethereumclassic.org/" target="_blank" rel="noopener">https://ethereumclassic.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $4.6900 USD (<a href="https://www.coingecko.com/en/search?query=Ethereum%20Classic%20%28ETC%29" target="_blank" rel="noopener">CoinGecko — Ethereum Classic (ETC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 32.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $4.6900 USD (<a href="https://www.coingecko.com/en/search?query=Ethereum%20Classic%20%28ETC%29" target="_blank" rel="noopener">CoinGecko — Ethereum Classic (ETC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 29.0/100.</p>
 </section>
 <section class="asset-source" id="asset-stacks-stx">
 <h3>Stacks (STX)</h3>
@@ -995,7 +995,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.stacks.co/" target="_blank" rel="noopener">https://docs.stacks.co/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1768 USD (<a href="https://www.coingecko.com/en/search?query=Stacks%20%28STX%29" target="_blank" rel="noopener">CoinGecko — Stacks (STX)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1768 USD (<a href="https://www.coingecko.com/en/search?query=Stacks%20%28STX%29" target="_blank" rel="noopener">CoinGecko — Stacks (STX)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 39.4/100.</p>
 </section>
 <section class="asset-source" id="asset-hedera-hbar">
 <h3>Hedera (HBAR)</h3>
@@ -1031,7 +1031,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.hedera.com/" target="_blank" rel="noopener">https://docs.hedera.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.04509 USD (<a href="https://www.coingecko.com/en/search?query=Hedera%20%28HBAR%29" target="_blank" rel="noopener">CoinGecko — Hedera (HBAR)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 50.6/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.04509 USD (<a href="https://www.coingecko.com/en/search?query=Hedera%20%28HBAR%29" target="_blank" rel="noopener">CoinGecko — Hedera (HBAR)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.6/100.</p>
 </section>
 <section class="asset-source" id="asset-arweave-ar">
 <h3>Arweave (AR)</h3>
@@ -1067,7 +1067,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.arweave.org/yellow-paper.pdf" target="_blank" rel="noopener">https://www.arweave.org/yellow-paper.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.1600 USD (<a href="https://www.coingecko.com/en/search?query=Arweave%20%28AR%29" target="_blank" rel="noopener">CoinGecko — Arweave (AR)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 43.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.1600 USD (<a href="https://www.coingecko.com/en/search?query=Arweave%20%28AR%29" target="_blank" rel="noopener">CoinGecko — Arweave (AR)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 39.1/100.</p>
 </section>
 <section class="asset-source" id="asset-aave-aave">
 <h3>Aave (AAVE)</h3>
@@ -1103,7 +1103,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://aave.com/docs/" target="_blank" rel="noopener">https://aave.com/docs/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $93.3200 USD (<a href="https://www.coingecko.com/en/search?query=Aave%20%28AAVE%29" target="_blank" rel="noopener">CoinGecko — Aave (AAVE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.5/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $93.3200 USD (<a href="https://www.coingecko.com/en/search?query=Aave%20%28AAVE%29" target="_blank" rel="noopener">CoinGecko — Aave (AAVE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.4/100.</p>
 </section>
 <section class="asset-source" id="asset-filecoin-fil">
 <h3>Filecoin (FIL)</h3>
@@ -1139,7 +1139,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://filecoin.io/filecoin.pdf" target="_blank" rel="noopener">https://filecoin.io/filecoin.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.4463 USD (<a href="https://www.coingecko.com/en/search?query=Filecoin%20%28FIL%29" target="_blank" rel="noopener">CoinGecko — Filecoin (FIL)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 45.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.4463 USD (<a href="https://www.coingecko.com/en/search?query=Filecoin%20%28FIL%29" target="_blank" rel="noopener">CoinGecko — Filecoin (FIL)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.1/100.</p>
 </section>
 <section class="asset-source" id="asset-optimism-op">
 <h3>Optimism (OP)</h3>
@@ -1175,7 +1175,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Sequencer and RPC endpoints observe user IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.optimism.io/" target="_blank" rel="noopener">https://docs.optimism.io/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.06454 USD (<a href="https://www.coingecko.com/en/search?query=Optimism%20%28OP%29" target="_blank" rel="noopener">CoinGecko — Optimism (OP)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.06454 USD (<a href="https://www.coingecko.com/en/search?query=Optimism%20%28OP%29" target="_blank" rel="noopener">CoinGecko — Optimism (OP)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.8/100.</p>
 </section>
 <section class="asset-source" id="asset-sonic-s">
 <h3>Sonic (S)</h3>
@@ -1211,7 +1211,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.soniclabs.com/whitepaper" target="_blank" rel="noopener">https://www.soniclabs.com/whitepaper</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02591 USD (<a href="https://www.coingecko.com/en/search?query=Sonic%20%28S%29" target="_blank" rel="noopener">CoinGecko — Sonic (S)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 61.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02591 USD (<a href="https://www.coingecko.com/en/search?query=Sonic%20%28S%29" target="_blank" rel="noopener">CoinGecko — Sonic (S)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 48.9/100.</p>
 </section>
 <section class="asset-source" id="asset-vechain-vet">
 <h3>VeChain (VET)</h3>
@@ -1247,7 +1247,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.vechain.org/" target="_blank" rel="noopener">https://docs.vechain.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.00425 USD (<a href="https://www.coingecko.com/en/search?query=VeChain%20%28VET%29" target="_blank" rel="noopener">CoinGecko — VeChain (VET)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 41.6/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.00425 USD (<a href="https://www.coingecko.com/en/search?query=VeChain%20%28VET%29" target="_blank" rel="noopener">CoinGecko — VeChain (VET)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 37.6/100.</p>
 </section>
 <section class="asset-source" id="asset-cosmos-atom">
 <h3>Cosmos (ATOM)</h3>
@@ -1283,7 +1283,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.cosmos.network/" target="_blank" rel="noopener">https://docs.cosmos.network/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.9141 USD (<a href="https://www.coingecko.com/en/search?query=Cosmos%20%28ATOM%29" target="_blank" rel="noopener">CoinGecko — Cosmos (ATOM)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 51.6/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.9141 USD (<a href="https://www.coingecko.com/en/search?query=Cosmos%20%28ATOM%29" target="_blank" rel="noopener">CoinGecko — Cosmos (ATOM)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 46.1/100.</p>
 </section>
 <section class="asset-source" id="asset-tezos-xtz">
 <h3>Tezos (XTZ)</h3>
@@ -1319,7 +1319,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Public RPC and baker mempool propagation expose broadcaster IP unless routed externally over Tor/VPN.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.tezos.com/" target="_blank" rel="noopener">https://docs.tezos.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1851 USD (<a href="https://www.coingecko.com/en/search?query=Tezos%20%28XTZ%29" target="_blank" rel="noopener">CoinGecko — Tezos (XTZ)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 56.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1851 USD (<a href="https://www.coingecko.com/en/search?query=Tezos%20%28XTZ%29" target="_blank" rel="noopener">CoinGecko — Tezos (XTZ)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 51.4/100.</p>
 </section>
 <section class="asset-source" id="asset-algorand-algo">
 <h3>Algorand (ALGO)</h3>
@@ -1355,7 +1355,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://developer.algorand.org/docs/" target="_blank" rel="noopener">https://developer.algorand.org/docs/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1173 USD (<a href="https://www.coingecko.com/en/search?query=Algorand%20%28ALGO%29" target="_blank" rel="noopener">CoinGecko — Algorand (ALGO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 53.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1173 USD (<a href="https://www.coingecko.com/en/search?query=Algorand%20%28ALGO%29" target="_blank" rel="noopener">CoinGecko — Algorand (ALGO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 49.3/100.</p>
 </section>
 <section class="asset-source" id="asset-polygon-pol">
 <h3>Polygon (POL)</h3>
@@ -1391,7 +1391,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Sequencer and RPC endpoints observe user IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.polygon.technology/pos/overview" target="_blank" rel="noopener">https://docs.polygon.technology/pos/overview</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.05601 USD (<a href="https://www.coingecko.com/en/search?query=Polygon%20%28POL%29" target="_blank" rel="noopener">CoinGecko — Polygon (POL)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 51.6/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.05601 USD (<a href="https://www.coingecko.com/en/search?query=Polygon%20%28POL%29" target="_blank" rel="noopener">CoinGecko — Polygon (POL)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 45.0/100.</p>
 </section>
 <section class="asset-source" id="asset-immutable-x-imx">
 <h3>Immutable X (IMX)</h3>
@@ -1427,7 +1427,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.immutable.com/" target="_blank" rel="noopener">https://docs.immutable.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.06969 USD (<a href="https://www.coingecko.com/en/search?query=Immutable%20X%20%28IMX%29" target="_blank" rel="noopener">CoinGecko — Immutable X (IMX)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 48.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.06969 USD (<a href="https://www.coingecko.com/en/search?query=Immutable%20X%20%28IMX%29" target="_blank" rel="noopener">CoinGecko — Immutable X (IMX)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.2/100.</p>
 </section>
 <section class="asset-source" id="asset-pancakeswap-cake">
 <h3>PancakeSwap (CAKE)</h3>
@@ -1463,7 +1463,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.pancakeswap.finance/" target="_blank" rel="noopener">https://docs.pancakeswap.finance/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1.5100 USD (<a href="https://www.coingecko.com/en/search?query=PancakeSwap%20%28CAKE%29" target="_blank" rel="noopener">CoinGecko — PancakeSwap (CAKE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 42.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1.5100 USD (<a href="https://www.coingecko.com/en/search?query=PancakeSwap%20%28CAKE%29" target="_blank" rel="noopener">CoinGecko — PancakeSwap (CAKE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 38.4/100.</p>
 </section>
 <section class="asset-source" id="asset-pepe-pepe">
 <h3>Pepe (PEPE)</h3>
@@ -1499,7 +1499,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.coingecko.com/en/coins/pepe" target="_blank" rel="noopener">https://www.coingecko.com/en/coins/pepe</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $3.85e-06 USD (<a href="https://www.coingecko.com/en/search?query=Pepe%20%28PEPE%29" target="_blank" rel="noopener">CoinGecko — Pepe (PEPE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $3.85e-06 USD (<a href="https://www.coingecko.com/en/search?query=Pepe%20%28PEPE%29" target="_blank" rel="noopener">CoinGecko — Pepe (PEPE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.9/100.</p>
 </section>
 <section class="asset-source" id="asset-bittorrent-btt">
 <h3>BitTorrent (BTT)</h3>
@@ -1535,7 +1535,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.bittorrent.com/" target="_blank" rel="noopener">https://www.bittorrent.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $3.923e-07 USD (<a href="https://www.coingecko.com/en/search?query=BitTorrent%20%28BTT%29" target="_blank" rel="noopener">CoinGecko — BitTorrent (BTT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 35.8/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $3.923e-07 USD (<a href="https://www.coingecko.com/en/search?query=BitTorrent%20%28BTT%29" target="_blank" rel="noopener">CoinGecko — BitTorrent (BTT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 33.1/100.</p>
 </section>
 <section class="asset-source" id="asset-maker-mkr">
 <h3>Maker (MKR)</h3>
@@ -1571,7 +1571,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://sky.money/" target="_blank" rel="noopener">https://sky.money/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $998.1200 USD (<a href="https://www.coingecko.com/en/search?query=Maker%20%28MKR%29" target="_blank" rel="noopener">CoinGecko — Maker (MKR)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $998.1200 USD (<a href="https://www.coingecko.com/en/search?query=Maker%20%28MKR%29" target="_blank" rel="noopener">CoinGecko — Maker (MKR)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.0/100.</p>
 </section>
 <section class="asset-source" id="asset-theta-network-theta">
 <h3>Theta Network (THETA)</h3>
@@ -1607,7 +1607,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.thetatoken.org/whitepaper" target="_blank" rel="noopener">https://www.thetatoken.org/whitepaper</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1053 USD (<a href="https://www.coingecko.com/en/search?query=Theta%20Network%20%28THETA%29" target="_blank" rel="noopener">CoinGecko — Theta Network (THETA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 43.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1053 USD (<a href="https://www.coingecko.com/en/search?query=Theta%20Network%20%28THETA%29" target="_blank" rel="noopener">CoinGecko — Theta Network (THETA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 39.2/100.</p>
 </section>
 <section class="asset-source" id="asset-helium-hnt">
 <h3>Helium (HNT)</h3>
@@ -1643,7 +1643,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Centralized RPC providers observe client IP metadata unless masked externally (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.helium.com/" target="_blank" rel="noopener">https://docs.helium.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1669 USD (<a href="https://www.coingecko.com/en/search?query=Helium%20%28HNT%29" target="_blank" rel="noopener">CoinGecko — Helium (HNT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 53.8/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1669 USD (<a href="https://www.coingecko.com/en/search?query=Helium%20%28HNT%29" target="_blank" rel="noopener">CoinGecko — Helium (HNT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 47.5/100.</p>
 </section>
 <section class="asset-source" id="asset-kucoin-token-kcs">
 <h3>KuCoin Token (KCS)</h3>
@@ -1679,7 +1679,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (1/5):</strong> Public RPC endpoints and CEX gateways expose IP metadata (1/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.kcc.io/" target="_blank" rel="noopener">https://docs.kcc.io/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.8200 USD (<a href="https://www.coingecko.com/en/search?query=KuCoin%20Token%20%28KCS%29" target="_blank" rel="noopener">CoinGecko — KuCoin Token (KCS)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 38.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.8200 USD (<a href="https://www.coingecko.com/en/search?query=KuCoin%20Token%20%28KCS%29" target="_blank" rel="noopener">CoinGecko — KuCoin Token (KCS)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 35.7/100.</p>
 </section>
 <section class="asset-source" id="asset-lido-dao-ldo">
 <h3>Lido DAO (LDO)</h3>
@@ -1715,7 +1715,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.lido.fi/" target="_blank" rel="noopener">https://docs.lido.fi/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.2251 USD (<a href="https://www.coingecko.com/en/search?query=Lido%20DAO%20%28LDO%29" target="_blank" rel="noopener">CoinGecko — Lido DAO (LDO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.2251 USD (<a href="https://www.coingecko.com/en/search?query=Lido%20DAO%20%28LDO%29" target="_blank" rel="noopener">CoinGecko — Lido DAO (LDO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.0/100.</p>
 </section>
 <section class="asset-source" id="asset-worldcoin-wld">
 <h3>Worldcoin (WLD)</h3>
@@ -1751,7 +1751,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (1/5):</strong> World App centralized RPC/relayer infrastructure logs user IP and device metadata (1/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://worldcoin.org/whitepaper" target="_blank" rel="noopener">https://worldcoin.org/whitepaper</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.2533 USD (<a href="https://www.coingecko.com/en/search?query=Worldcoin%20%28WLD%29" target="_blank" rel="noopener">CoinGecko — Worldcoin (WLD)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 35.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.2533 USD (<a href="https://www.coingecko.com/en/search?query=Worldcoin%20%28WLD%29" target="_blank" rel="noopener">CoinGecko — Worldcoin (WLD)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 32.8/100.</p>
 </section>
 <section class="asset-source" id="asset-iota-miota">
 <h3>IOTA (MIOTA)</h3>
@@ -1787,7 +1787,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.iota.org/" target="_blank" rel="noopener">https://docs.iota.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02311 USD (<a href="https://www.coingecko.com/en/search?query=IOTA%20%28MIOTA%29" target="_blank" rel="noopener">CoinGecko — IOTA (MIOTA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 53.6/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02311 USD (<a href="https://www.coingecko.com/en/search?query=IOTA%20%28MIOTA%29" target="_blank" rel="noopener">CoinGecko — IOTA (MIOTA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 46.6/100.</p>
 </section>
 <section class="asset-source" id="asset-zcash-zec">
 <h3>Zcash (ZEC)</h3>
@@ -1823,7 +1823,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (3/5):</strong> Supports Tor/I2P node routing, though standard light-wallet RPC servers can observe client IP and sync metadata.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://z.cash/" target="_blank" rel="noopener">https://z.cash/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $952.7800 USD (<a href="https://www.coingecko.com/en/search?query=Zcash%20%28ZEC%29" target="_blank" rel="noopener">CoinGecko — Zcash (ZEC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 48.6/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $952.7800 USD (<a href="https://www.coingecko.com/en/search?query=Zcash%20%28ZEC%29" target="_blank" rel="noopener">CoinGecko — Zcash (ZEC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 45.1/100.</p>
 </section>
 <section class="asset-source" id="asset-eos-eos">
 <h3>EOS (EOS)</h3>
@@ -1859,7 +1859,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://github.com/EOSIO/Documentation/blob/master/TechnicalWhitePaper.md" target="_blank" rel="noopener">https://github.com/EOSIO/Documentation/blob/master/TechnicalWhitePaper.md</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.05512 USD (<a href="https://www.coingecko.com/en/search?query=EOS%20%28EOS%29" target="_blank" rel="noopener">CoinGecko — EOS (EOS)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 45.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.05512 USD (<a href="https://www.coingecko.com/en/search?query=EOS%20%28EOS%29" target="_blank" rel="noopener">CoinGecko — EOS (EOS)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 41.9/100.</p>
 </section>
 <section class="asset-source" id="asset-neo-neo">
 <h3>NEO (NEO)</h3>
@@ -1895,7 +1895,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.neo.org/docs/en-us/basic/whitepaper.html" target="_blank" rel="noopener">https://docs.neo.org/docs/en-us/basic/whitepaper.html</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1.3700 USD (<a href="https://www.coingecko.com/en/search?query=NEO%20%28NEO%29" target="_blank" rel="noopener">CoinGecko — NEO (NEO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 43.5/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1.3700 USD (<a href="https://www.coingecko.com/en/search?query=NEO%20%28NEO%29" target="_blank" rel="noopener">CoinGecko — NEO (NEO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 39.6/100.</p>
 </section>
 <section class="asset-source" id="asset-terra-luna">
 <h3>Terra (LUNA)</h3>
@@ -1931,7 +1931,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://terra.money/Terra_White_paper.pdf" target="_blank" rel="noopener">https://terra.money/Terra_White_paper.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02707 USD (<a href="https://www.coingecko.com/en/search?query=Terra%20%28LUNA%29" target="_blank" rel="noopener">CoinGecko — Terra (LUNA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 47.5/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02707 USD (<a href="https://www.coingecko.com/en/search?query=Terra%20%28LUNA%29" target="_blank" rel="noopener">CoinGecko — Terra (LUNA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 41.8/100.</p>
 </section>
 <section class="asset-source" id="asset-turbo-turbo">
 <h3>Turbo (TURBO)</h3>
@@ -1967,7 +1967,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://turbotoken.io/whitepaper" target="_blank" rel="noopener">https://turbotoken.io/whitepaper</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.0004537 USD (<a href="https://www.coingecko.com/en/search?query=Turbo%20%28TURBO%29" target="_blank" rel="noopener">CoinGecko — Turbo (TURBO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 43.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.0004537 USD (<a href="https://www.coingecko.com/en/search?query=Turbo%20%28TURBO%29" target="_blank" rel="noopener">CoinGecko — Turbo (TURBO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.2/100.</p>
 </section>
 <section class="asset-source" id="asset-goatseus-maximus-goat">
 <h3>Goatseus Maximus (GOAT)</h3>
@@ -2003,7 +2003,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Centralized RPC providers observe client IP metadata unless masked externally (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://goatchan.xyz/" target="_blank" rel="noopener">https://goatchan.xyz/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.009962 USD (<a href="https://www.coingecko.com/en/search?query=Goatseus%20Maximus%20%28GOAT%29" target="_blank" rel="noopener">CoinGecko — Goatseus Maximus (GOAT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 56.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.009962 USD (<a href="https://www.coingecko.com/en/search?query=Goatseus%20Maximus%20%28GOAT%29" target="_blank" rel="noopener">CoinGecko — Goatseus Maximus (GOAT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 49.1/100.</p>
 </section>
 <section class="asset-source" id="asset-artificial-inu-ai">
 <h3>Artificial Inu (AI)</h3>
@@ -2039,7 +2039,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://artificialinu.com/" target="_blank" rel="noopener">https://artificialinu.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02732 USD (<a href="https://www.coingecko.com/en/search?query=Artificial%20Inu%20%28AI%29" target="_blank" rel="noopener">CoinGecko — Artificial Inu (AI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 32.7/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02732 USD (<a href="https://www.coingecko.com/en/search?query=Artificial%20Inu%20%28AI%29" target="_blank" rel="noopener">CoinGecko — Artificial Inu (AI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 30.9/100.</p>
 </section>
 <section class="asset-source" id="asset-fetch-ai-fet">
 <h3>Fetch.ai (FET)</h3>
@@ -2075,7 +2075,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://network.fetch.ai/docs/" target="_blank" rel="noopener">https://network.fetch.ai/docs/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.07558 USD (<a href="https://www.coingecko.com/en/search?query=Fetch.ai%20%28FET%29" target="_blank" rel="noopener">CoinGecko — Fetch.ai (FET)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 50.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.07558 USD (<a href="https://www.coingecko.com/en/search?query=Fetch.ai%20%28FET%29" target="_blank" rel="noopener">CoinGecko — Fetch.ai (FET)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.6/100.</p>
 </section>
 <section class="asset-source" id="asset-singularitynet-agix">
 <h3>SingularityNET (AGIX)</h3>
@@ -2111,7 +2111,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://singularitynet.io/" target="_blank" rel="noopener">https://singularitynet.io/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.008704 USD (<a href="https://www.coingecko.com/en/search?query=SingularityNET%20%28AGIX%29" target="_blank" rel="noopener">CoinGecko — SingularityNET (AGIX)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 33.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.008704 USD (<a href="https://www.coingecko.com/en/search?query=SingularityNET%20%28AGIX%29" target="_blank" rel="noopener">CoinGecko — SingularityNET (AGIX)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 30.3/100.</p>
 </section>
 <section class="asset-source" id="asset-the-graph-grt">
 <h3>The Graph (GRT)</h3>
@@ -2147,7 +2147,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://thegraph.com/docs/" target="_blank" rel="noopener">https://thegraph.com/docs/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.01343 USD (<a href="https://www.coingecko.com/en/search?query=The%20Graph%20%28GRT%29" target="_blank" rel="noopener">CoinGecko — The Graph (GRT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.7/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.01343 USD (<a href="https://www.coingecko.com/en/search?query=The%20Graph%20%28GRT%29" target="_blank" rel="noopener">CoinGecko — The Graph (GRT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 37.2/100.</p>
 </section>
 <section class="asset-source" id="asset-ocean-protocol-ocean">
 <h3>Ocean Protocol (OCEAN)</h3>
@@ -2183,7 +2183,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.oceanprotocol.com/" target="_blank" rel="noopener">https://docs.oceanprotocol.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1204 USD (<a href="https://www.coingecko.com/en/search?query=Ocean%20Protocol%20%28OCEAN%29" target="_blank" rel="noopener">CoinGecko — Ocean Protocol (OCEAN)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 42.6/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1204 USD (<a href="https://www.coingecko.com/en/search?query=Ocean%20Protocol%20%28OCEAN%29" target="_blank" rel="noopener">CoinGecko — Ocean Protocol (OCEAN)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 38.8/100.</p>
 </section>
 <section class="asset-source" id="asset-bonk-bonk">
 <h3>Bonk (BONK)</h3>
@@ -2219,7 +2219,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Centralized RPC providers observe client IP metadata unless masked externally (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://bonkcoin.com/BONK-Paper.pdf" target="_blank" rel="noopener">https://bonkcoin.com/BONK-Paper.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.01e-06 USD (<a href="https://www.coingecko.com/en/search?query=Bonk%20%28BONK%29" target="_blank" rel="noopener">CoinGecko — Bonk (BONK)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 57.7/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.01e-06 USD (<a href="https://www.coingecko.com/en/search?query=Bonk%20%28BONK%29" target="_blank" rel="noopener">CoinGecko — Bonk (BONK)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 50.4/100.</p>
 </section>
 <section class="asset-source" id="asset-sei-sei">
 <h3>Sei (SEI)</h3>
@@ -2255,7 +2255,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (4/5):</strong> Sei Giga&#x27;s Sedna private addressed rateless coded dissemination hides pre-inclusion transactions from public mempool snooping (4/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.sei.io/" target="_blank" rel="noopener">https://docs.sei.io/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02989 USD (<a href="https://www.coingecko.com/en/search?query=Sei%20%28SEI%29" target="_blank" rel="noopener">CoinGecko — Sei (SEI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 63.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02989 USD (<a href="https://www.coingecko.com/en/search?query=Sei%20%28SEI%29" target="_blank" rel="noopener">CoinGecko — Sei (SEI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 52.8/100.</p>
 </section>
 <section class="asset-source" id="asset-zilliqa-zil">
 <h3>Zilliqa (ZIL)</h3>
@@ -2291,7 +2291,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.zilliqa.com/whitepaper.pdf" target="_blank" rel="noopener">https://docs.zilliqa.com/whitepaper.pdf</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.0009908 USD (<a href="https://www.coingecko.com/en/search?query=Zilliqa%20%28ZIL%29" target="_blank" rel="noopener">CoinGecko — Zilliqa (ZIL)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 42.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.0009908 USD (<a href="https://www.coingecko.com/en/search?query=Zilliqa%20%28ZIL%29" target="_blank" rel="noopener">CoinGecko — Zilliqa (ZIL)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 37.9/100.</p>
 </section>
 <section class="asset-source" id="asset-dash-dash">
 <h3>Dash (DASH)</h3>
@@ -2327,7 +2327,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard P2P mempool broadcast without mandatory Dandelion++ or native Tor routing.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.dash.org/en/stable/introduction/about.html" target="_blank" rel="noopener">https://docs.dash.org/en/stable/introduction/about.html</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $32.7400 USD (<a href="https://www.coingecko.com/en/search?query=Dash%20%28DASH%29" target="_blank" rel="noopener">CoinGecko — Dash (DASH)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 53.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $32.7400 USD (<a href="https://www.coingecko.com/en/search?query=Dash%20%28DASH%29" target="_blank" rel="noopener">CoinGecko — Dash (DASH)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 50.2/100.</p>
 </section>
 <section class="asset-source" id="asset-radix-xrd">
 <h3>Radix (XRD)</h3>
@@ -2363,7 +2363,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.radixdlt.com/whitepapers" target="_blank" rel="noopener">https://www.radixdlt.com/whitepapers</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.0003819 USD (<a href="https://www.coingecko.com/en/search?query=Radix%20%28XRD%29" target="_blank" rel="noopener">CoinGecko — Radix (XRD)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 61.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.0003819 USD (<a href="https://www.coingecko.com/en/search?query=Radix%20%28XRD%29" target="_blank" rel="noopener">CoinGecko — Radix (XRD)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 53.9/100.</p>
 </section>
 <section class="asset-source" id="asset-dogs-dogs">
 <h3>DOGS (DOGS)</h3>
@@ -2399,7 +2399,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br>No public whitepaper URL (N/A).</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.254e-05 USD (<a href="https://www.coingecko.com/en/search?query=DOGS%20%28DOGS%29" target="_blank" rel="noopener">CoinGecko — DOGS (DOGS)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 54.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $2.254e-05 USD (<a href="https://www.coingecko.com/en/search?query=DOGS%20%28DOGS%29" target="_blank" rel="noopener">CoinGecko — DOGS (DOGS)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 45.6/100.</p>
 </section>
 <section class="asset-source" id="asset-paypal">
 <h3>PayPal</h3>
@@ -2435,7 +2435,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (0/5):</strong> Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.paypal.com/us/legalhub/buyer-protection" target="_blank" rel="noopener">https://www.paypal.com/us/legalhub/buyer-protection</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $56.4900 USD (<a href="https://finance.yahoo.com/quote/PYPL/" target="_blank" rel="noopener">Yahoo Finance — PYPL</a> (equity quote snapshot, 30 Dec 2026)). Score (0–100): 26.7/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $56.4900 USD (<a href="https://finance.yahoo.com/quote/PYPL/" target="_blank" rel="noopener">Yahoo Finance — PYPL</a> (equity quote snapshot, 30 Dec 2026)). Score (0–100): 26.3/100.</p>
 </section>
 <section class="asset-source" id="asset-visa">
 <h3>Visa</h3>
@@ -2471,7 +2471,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (0/5):</strong> Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://usa.visa.com/support/small-business/dispute-resolution.html" target="_blank" rel="noopener">https://usa.visa.com/support/small-business/dispute-resolution.html</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $446.8900 USD (<a href="https://finance.yahoo.com/quote/V/" target="_blank" rel="noopener">Yahoo Finance — V</a> (equity quote snapshot, 30 Dec 2026)). Score (0–100): 24.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $446.8900 USD (<a href="https://finance.yahoo.com/quote/V/" target="_blank" rel="noopener">Yahoo Finance — V</a> (equity quote snapshot, 30 Dec 2026)). Score (0–100): 21.6/100.</p>
 </section>
 <section class="asset-source" id="asset-mastercard">
 <h3>Mastercard</h3>
@@ -2507,7 +2507,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (0/5):</strong> Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.mastercard.us/en-us/business/overview/safety-and-security/chargeback-guide.html" target="_blank" rel="noopener">https://www.mastercard.us/en-us/business/overview/safety-and-security/chargeback-guide.html</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $683.1800 USD (<a href="https://finance.yahoo.com/quote/MA/" target="_blank" rel="noopener">Yahoo Finance — MA</a> (equity quote snapshot, 30 Dec 2026)). Score (0–100): 25.5/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $683.1800 USD (<a href="https://finance.yahoo.com/quote/MA/" target="_blank" rel="noopener">Yahoo Finance — MA</a> (equity quote snapshot, 30 Dec 2026)). Score (0–100): 21.8/100.</p>
 </section>
 <section class="asset-source" id="asset-skrill">
 <h3>Skrill</h3>
@@ -2543,7 +2543,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (0/5):</strong> Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.skrill.com/en/footer/terms-conditions/skrillaccounttermsofuse/" target="_blank" rel="noopener">https://www.skrill.com/en/footer/terms-conditions/skrillaccounttermsofuse/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: N/A (privately held subsidiary of Paysafe (no standalone public stock quote; N/A)). Score (0–100): 25.6/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: N/A (privately held subsidiary of Paysafe (no standalone public stock quote; N/A)). Score (0–100): 25.1/100.</p>
 </section>
 <section class="asset-source" id="asset-alipay">
 <h3>Alipay</h3>
@@ -2579,7 +2579,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (0/5):</strong> Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://global.alipay.com/docs/ac/platform/overview" target="_blank" rel="noopener">https://global.alipay.com/docs/ac/platform/overview</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: N/A (privately held Ant Group). Score (0–100): 45.7/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: N/A (privately held Ant Group). Score (0–100): 40.9/100.</p>
 </section>
 <section class="asset-source" id="asset-american-express">
 <h3>American Express</h3>
@@ -2615,7 +2615,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (0/5):</strong> Client IP addresses, device fingerprints, geolocation, and merchant SKU telemetry are logged by the operator on every transaction (0/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.americanexpress.com/us/merchant/disputes.html" target="_blank" rel="noopener">https://www.americanexpress.com/us/merchant/disputes.html</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $305.8600 USD (<a href="https://finance.yahoo.com/quote/AXP/" target="_blank" rel="noopener">Yahoo Finance — AXP</a> (equity quote snapshot, 30 Dec 2026)). Score (0–100): 15.4/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $305.8600 USD (<a href="https://finance.yahoo.com/quote/AXP/" target="_blank" rel="noopener">Yahoo Finance — AXP</a> (equity quote snapshot, 30 Dec 2026)). Score (0–100): 15.8/100.</p>
 </section>
 <section class="asset-source" id="asset-vtho-vethor-token">
 <h3>VTHO (VeThor Token)</h3>
@@ -2651,7 +2651,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.vechain.org/" target="_blank" rel="noopener">https://docs.vechain.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.0003878 USD (<a href="https://www.coingecko.com/en/search?query=VTHO%20%28VeThor%20Token%29" target="_blank" rel="noopener">CoinGecko — VTHO (VeThor Token)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 41.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.0003878 USD (<a href="https://www.coingecko.com/en/search?query=VTHO%20%28VeThor%20Token%29" target="_blank" rel="noopener">CoinGecko — VTHO (VeThor Token)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 37.3/100.</p>
 </section>
 <section class="asset-source" id="asset-monad-mon">
 <h3>Monad (MON)</h3>
@@ -2687,7 +2687,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.monad.xyz/" target="_blank" rel="noopener">https://docs.monad.xyz/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.009351 USD (<a href="https://www.coingecko.com/en/search?query=Monad%20%28MON%29" target="_blank" rel="noopener">CoinGecko — Monad (MON)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 54.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.009351 USD (<a href="https://www.coingecko.com/en/search?query=Monad%20%28MON%29" target="_blank" rel="noopener">CoinGecko — Monad (MON)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 48.5/100.</p>
 </section>
 <section class="asset-source" id="asset-polyhedra-network-zkj">
 <h3>Polyhedra Network (ZKJ)</h3>
@@ -2723,7 +2723,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.polyhedra.network/expchain" target="_blank" rel="noopener">https://docs.polyhedra.network/expchain</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.001681 USD (<a href="https://www.coingecko.com/en/search?query=Polyhedra%20Network%20%28ZKJ%29" target="_blank" rel="noopener">CoinGecko — Polyhedra Network (ZKJ)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 39.8/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.001681 USD (<a href="https://www.coingecko.com/en/search?query=Polyhedra%20Network%20%28ZKJ%29" target="_blank" rel="noopener">CoinGecko — Polyhedra Network (ZKJ)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 35.5/100.</p>
 </section>
 <section class="asset-source" id="asset-tether-usdt">
 <h3>Tether (USDT)</h3>
@@ -2759,7 +2759,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (1/5):</strong> Public RPC endpoints and CEX gateways expose IP metadata (1/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://tether.to/en/transparency/" target="_blank" rel="noopener">https://tether.to/en/transparency/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.9992 USD (<a href="https://www.coingecko.com/en/search?query=Tether%20%28USDT%29" target="_blank" rel="noopener">CoinGecko — Tether (USDT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 41.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.9992 USD (<a href="https://www.coingecko.com/en/search?query=Tether%20%28USDT%29" target="_blank" rel="noopener">CoinGecko — Tether (USDT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 36.6/100.</p>
 </section>
 <section class="asset-source" id="asset-stellar-xlm">
 <h3>Stellar (XLM)</h3>
@@ -2795,7 +2795,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://developers.stellar.org/docs/" target="_blank" rel="noopener">https://developers.stellar.org/docs/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1102 USD (<a href="https://www.coingecko.com/en/search?query=Stellar%20%28XLM%29" target="_blank" rel="noopener">CoinGecko — Stellar (XLM)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 54.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1102 USD (<a href="https://www.coingecko.com/en/search?query=Stellar%20%28XLM%29" target="_blank" rel="noopener">CoinGecko — Stellar (XLM)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 48.7/100.</p>
 </section>
 <section class="asset-source" id="asset-hyperliquid-hype">
 <h3>Hyperliquid (HYPE)</h3>
@@ -2831,7 +2831,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://hyperliquid.gitbook.io/hyperliquid-docs/" target="_blank" rel="noopener">https://hyperliquid.gitbook.io/hyperliquid-docs/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $65.6700 USD (<a href="https://www.coingecko.com/en/search?query=Hyperliquid%20%28HYPE%29" target="_blank" rel="noopener">CoinGecko — Hyperliquid (HYPE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 61.8/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $65.6700 USD (<a href="https://www.coingecko.com/en/search?query=Hyperliquid%20%28HYPE%29" target="_blank" rel="noopener">CoinGecko — Hyperliquid (HYPE)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 50.8/100.</p>
 </section>
 <section class="asset-source" id="asset-dai-dai">
 <h3>Dai (DAI)</h3>
@@ -2867,7 +2867,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://sky.money/" target="_blank" rel="noopener">https://sky.money/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1 USD (<a href="https://www.coingecko.com/en/search?query=Dai%20%28DAI%29" target="_blank" rel="noopener">CoinGecko — Dai (DAI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.5/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $1 USD (<a href="https://www.coingecko.com/en/search?query=Dai%20%28DAI%29" target="_blank" rel="noopener">CoinGecko — Dai (DAI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.1/100.</p>
 </section>
 <section class="asset-source" id="asset-canton-cc">
 <h3>Canton (CC)</h3>
@@ -2903,7 +2903,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (3/5):</strong> Encrypted domain-scoped messaging avoids public mempool broadcasts, though synchronizer operators observe network metadata.</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.canton.network/" target="_blank" rel="noopener">https://docs.canton.network/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1013 USD (<a href="https://www.coingecko.com/en/search?query=Canton%20%28CC%29" target="_blank" rel="noopener">CoinGecko — Canton (CC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 49.8/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1013 USD (<a href="https://www.coingecko.com/en/search?query=Canton%20%28CC%29" target="_blank" rel="noopener">CoinGecko — Canton (CC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.7/100.</p>
 </section>
 <section class="asset-source" id="asset-okb-okb">
 <h3>OKB (OKB)</h3>
@@ -2939,7 +2939,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (1/5):</strong> Public RPC endpoints and CEX gateways expose IP metadata (1/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer" target="_blank" rel="noopener">https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $87.4200 USD (<a href="https://www.coingecko.com/en/search?query=OKB%20%28OKB%29" target="_blank" rel="noopener">CoinGecko — OKB (OKB)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 37.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $87.4200 USD (<a href="https://www.coingecko.com/en/search?query=OKB%20%28OKB%29" target="_blank" rel="noopener">CoinGecko — OKB (OKB)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 33.9/100.</p>
 </section>
 <section class="asset-source" id="asset-bittensor-tao">
 <h3>Bittensor (TAO)</h3>
@@ -2975,7 +2975,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.bittensor.com/" target="_blank" rel="noopener">https://docs.bittensor.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $155.2900 USD (<a href="https://www.coingecko.com/en/search?query=Bittensor%20%28TAO%29" target="_blank" rel="noopener">CoinGecko — Bittensor (TAO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.6/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $155.2900 USD (<a href="https://www.coingecko.com/en/search?query=Bittensor%20%28TAO%29" target="_blank" rel="noopener">CoinGecko — Bittensor (TAO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 36.9/100.</p>
 </section>
 <section class="asset-source" id="asset-cronos-cro">
 <h3>Cronos (CRO)</h3>
@@ -3011,7 +3011,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://whitepaper.cronos.org/" target="_blank" rel="noopener">https://whitepaper.cronos.org/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.03161 USD (<a href="https://www.coingecko.com/en/search?query=Cronos%20%28CRO%29" target="_blank" rel="noopener">CoinGecko — Cronos (CRO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 50.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.03161 USD (<a href="https://www.coingecko.com/en/search?query=Cronos%20%28CRO%29" target="_blank" rel="noopener">CoinGecko — Cronos (CRO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 43.9/100.</p>
 </section>
 <section class="asset-source" id="asset-quant-qnt">
 <h3>Quant (QNT)</h3>
@@ -3047,7 +3047,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://quant.network/" target="_blank" rel="noopener">https://quant.network/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $114.2200 USD (<a href="https://www.coingecko.com/en/search?query=Quant%20%28QNT%29" target="_blank" rel="noopener">CoinGecko — Quant (QNT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 42.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $114.2200 USD (<a href="https://www.coingecko.com/en/search?query=Quant%20%28QNT%29" target="_blank" rel="noopener">CoinGecko — Quant (QNT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 39.0/100.</p>
 </section>
 <section class="asset-source" id="asset-ethena-ena">
 <h3>Ethena (ENA)</h3>
@@ -3083,7 +3083,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard Ethereum RPC endpoints expose IP metadata unless using self-hosted nodes or Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.ethena.fi/overview/ena" target="_blank" rel="noopener">https://docs.ethena.fi/overview/ena</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1258 USD (<a href="https://www.coingecko.com/en/search?query=Ethena%20%28ENA%29" target="_blank" rel="noopener">CoinGecko — Ethena (ENA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 44.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1258 USD (<a href="https://www.coingecko.com/en/search?query=Ethena%20%28ENA%29" target="_blank" rel="noopener">CoinGecko — Ethena (ENA)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 39.9/100.</p>
 </section>
 <section class="asset-source" id="asset-ethena-usde-usde">
 <h3>Ethena USDe (USDe)</h3>
@@ -3119,7 +3119,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (1/5):</strong> Public RPC endpoints and CEX gateways expose IP metadata (1/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.ethena.fi/" target="_blank" rel="noopener">https://docs.ethena.fi/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.9995 USD (<a href="https://www.coingecko.com/en/search?query=Ethena%20USDe%20%28USDe%29" target="_blank" rel="noopener">CoinGecko — Ethena USDe (USDe)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.2/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.9995 USD (<a href="https://www.coingecko.com/en/search?query=Ethena%20USDe%20%28USDe%29" target="_blank" rel="noopener">CoinGecko — Ethena USDe (USDe)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 35.4/100.</p>
 </section>
 <section class="asset-source" id="asset-ondo-ondo">
 <h3>Ondo (ONDO)</h3>
@@ -3155,7 +3155,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (1/5):</strong> Public RPC endpoints and CEX gateways expose IP metadata (1/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.ondo.foundation/ondo-token" target="_blank" rel="noopener">https://docs.ondo.foundation/ondo-token</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1469 USD (<a href="https://www.coingecko.com/en/search?query=Ondo%20%28ONDO%29" target="_blank" rel="noopener">CoinGecko — Ondo (ONDO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 40.7/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1469 USD (<a href="https://www.coingecko.com/en/search?query=Ondo%20%28ONDO%29" target="_blank" rel="noopener">CoinGecko — Ondo (ONDO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 36.4/100.</p>
 </section>
 <section class="asset-source" id="asset-arbitrum-arb">
 <h3>Arbitrum (ARB)</h3>
@@ -3191,7 +3191,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Sequencer and RPC endpoints observe user IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.arbitrum.io/" target="_blank" rel="noopener">https://docs.arbitrum.io/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.09774 USD (<a href="https://www.coingecko.com/en/search?query=Arbitrum%20%28ARB%29" target="_blank" rel="noopener">CoinGecko — Arbitrum (ARB)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 42.4/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.09774 USD (<a href="https://www.coingecko.com/en/search?query=Arbitrum%20%28ARB%29" target="_blank" rel="noopener">CoinGecko — Arbitrum (ARB)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 38.9/100.</p>
 </section>
 <section class="asset-source" id="asset-jupiter-jup">
 <h3>Jupiter (JUP)</h3>
@@ -3227,7 +3227,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Centralized RPC providers observe client IP metadata unless masked externally (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.jup.ag/" target="_blank" rel="noopener">https://docs.jup.ag/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1951 USD (<a href="https://www.coingecko.com/en/search?query=Jupiter%20%28JUP%29" target="_blank" rel="noopener">CoinGecko — Jupiter (JUP)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 56.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1951 USD (<a href="https://www.coingecko.com/en/search?query=Jupiter%20%28JUP%29" target="_blank" rel="noopener">CoinGecko — Jupiter (JUP)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 49.6/100.</p>
 </section>
 <section class="asset-source" id="asset-mantle-mnt">
 <h3>Mantle (MNT)</h3>
@@ -3263,7 +3263,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.mantle.xyz/" target="_blank" rel="noopener">https://docs.mantle.xyz/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1807 USD (<a href="https://www.coingecko.com/en/search?query=Mantle%20%28MNT%29" target="_blank" rel="noopener">CoinGecko — Mantle (MNT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 45.5/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.1807 USD (<a href="https://www.coingecko.com/en/search?query=Mantle%20%28MNT%29" target="_blank" rel="noopener">CoinGecko — Mantle (MNT)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 41.8/100.</p>
 </section>
 <section class="asset-source" id="asset-starknet-strk">
 <h3>Starknet (STRK)</h3>
@@ -3299,7 +3299,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Sequencer and RPC endpoints observe user IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.starknet.io/" target="_blank" rel="noopener">https://docs.starknet.io/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.07162 USD (<a href="https://www.coingecko.com/en/search?query=Starknet%20%28STRK%29" target="_blank" rel="noopener">CoinGecko — Starknet (STRK)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 37.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.07162 USD (<a href="https://www.coingecko.com/en/search?query=Starknet%20%28STRK%29" target="_blank" rel="noopener">CoinGecko — Starknet (STRK)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 34.2/100.</p>
 </section>
 <section class="asset-source" id="asset-injective-inj">
 <h3>Injective (INJ)</h3>
@@ -3335,7 +3335,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.injective.network/" target="_blank" rel="noopener">https://docs.injective.network/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $5.0900 USD (<a href="https://www.coingecko.com/en/search?query=Injective%20%28INJ%29" target="_blank" rel="noopener">CoinGecko — Injective (INJ)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 52.1/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $5.0900 USD (<a href="https://www.coingecko.com/en/search?query=Injective%20%28INJ%29" target="_blank" rel="noopener">CoinGecko — Injective (INJ)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 46.2/100.</p>
 </section>
 <section class="asset-source" id="asset-xdc-network-xdc">
 <h3>XDC Network (XDC)</h3>
@@ -3371,7 +3371,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (2/5):</strong> Standard public RPC and validator mempool broadcast expose client IP metadata unless routed over Tor/VPN (2/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://docs.xdc.community/" target="_blank" rel="noopener">https://docs.xdc.community/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02302 USD (<a href="https://www.coingecko.com/en/search?query=XDC%20Network%20%28XDC%29" target="_blank" rel="noopener">CoinGecko — XDC Network (XDC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 47.9/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.02302 USD (<a href="https://www.coingecko.com/en/search?query=XDC%20Network%20%28XDC%29" target="_blank" rel="noopener">CoinGecko — XDC Network (XDC)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 43.5/100.</p>
 </section>
 <section class="asset-source" id="asset-pi-network-pi">
 <h3>Pi Network (PI)</h3>
@@ -3407,7 +3407,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (1/5):</strong> Centralized mobile app and RPC nodes log IP and device telemetry (1/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://minepi.com/white-paper/" target="_blank" rel="noopener">https://minepi.com/white-paper/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.05528 USD (<a href="https://www.coingecko.com/en/search?query=Pi%20Network%20%28PI%29" target="_blank" rel="noopener">CoinGecko — Pi Network (PI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 35.0/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $0.05528 USD (<a href="https://www.coingecko.com/en/search?query=Pi%20Network%20%28PI%29" target="_blank" rel="noopener">CoinGecko — Pi Network (PI)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 33.4/100.</p>
 </section>
 <section class="asset-source" id="asset-leo-token-leo">
 <h3>LEO Token (LEO)</h3>
@@ -3443,7 +3443,7 @@ td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6),
 <li><strong>Network &amp; IP Metadata Obfuscation (1/5):</strong> Public RPC endpoints and CEX gateways expose IP metadata (1/5).</li>
 </ol>
 <p class="metric-p"><strong>Primary Source</strong><br><a href="https://www.bitfinex.com/" target="_blank" rel="noopener">https://www.bitfinex.com/</a>.</p>
-<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $8.9500 USD (<a href="https://www.coingecko.com/en/search?query=LEO%20Token%20%28LEO%29" target="_blank" rel="noopener">CoinGecko — LEO Token (LEO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 38.3/100.</p>
+<p class="metric-p"><strong>Price, Price Discrepancy, Corrected Price &amp; Score</strong><br>Reference price: $8.9500 USD (<a href="https://www.coingecko.com/en/search?query=LEO%20Token%20%28LEO%29" target="_blank" rel="noopener">CoinGecko — LEO Token (LEO)</a> (30 Dec 2026 snapshot, updated live via price feed)). Score (0–100): 34.2/100.</p>
 </section></div>
 <div class="card" id="delisted-assets"><h2>Delisted / Excluded Assets</h2><p class="muted">Excluded from the technical comparison table because fraud and unverifiable claims are distinct from protocol specifications.</p><section class="asset-source" id="asset-whiterock-white">
 <h3>WhiteRock (WHITE) — Delisted</h3>
