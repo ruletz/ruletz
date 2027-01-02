@@ -6858,10 +6858,7 @@
         }
         function scorePrivacy(priv) {
             if (!Number.isFinite(priv) || priv < 0) return 0.15;
-            const p = clamp01(priv / bounds.privacy.max);
-            const std = 0.75 / bounds.privacy.max;
-            if (p < std) return 0.88 * clamp01(p / std);
-            return clamp01(0.88 + 0.12 * Math.sqrt((p - std) / Math.max(1.0 - std, 1e-6)));
+            return clamp01(priv / bounds.privacy.max);
         }
         function calculateScore(item) {
             const m = item._m;
