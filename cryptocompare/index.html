@@ -6918,6 +6918,24 @@
             if (Math.abs(v) >= 1) return v.toLocaleString('en-US', { maximumFractionDigits: 2 });
             return String(Number(v.toPrecision(3)));
         }
+        function hasPlus(raw) {
+            if (typeof raw !== 'string') return false;
+            const s = raw.trim().toLowerCase();
+            const matches = [...s.matchAll(/(\d[\d,]*(?:\.\d+)?)(\+?)/g)];
+            if (!matches.length) return false;
+            if (/-\s*\d/.test(s)) {
+                let best = matches[0];
+                for (const m of matches) {
+                    if (parseFloat(m[1].replace(/,/g, '')) >= parseFloat(best[1].replace(/,/g, ''))) best = m;
+                }
+                return best[2] === '+';
+            }
+            return matches[0][2] === '+';
+        }
+        function fmtRange(v, raw) {
+            if (v === null || v === undefined || !Number.isFinite(v)) return '—';
+            return hasPlus(raw) ? fmtNum(v - 1) + '+' : fmtNum(v);
+        }
         function fmtFee(v) {
             if (typeof v === 'string') v = parseFees(v);
             if (v === null || v === undefined || !Number.isFinite(v)) return '—';
@@ -7053,8 +7071,8 @@
                 return `<tr class="asset-row" data-slug="${slugify(item.name)}" data-search="${escAttr(searchText)}">
                     <td class="logo"><img src="${item.logo || ''}" alt="${escAttr(item.name)} logo" width="22" height="22" decoding="async" onerror="this.style.visibility='hidden'"></td>
                     <td class="name"><span class="chev" aria-hidden="true">▸</span><a href="sources/#asset-${slugify(item.name)}">${escHtml(item.name || 'Unknown')}</a>${flagBadge}</td>
-                    <td class="num" data-sort="${numAttr(m.tps)}" title="${escAttr(item.tps)}">${fmtNum(m.tps)}</td>
-                    <td class="num" data-sort="${numAttr(m.maxTheoreticalTps)}" title="${escAttr(item.maxTheoreticalTps)}">${fmtNum(m.maxTheoreticalTps)}</td>
+                    <td class="num" data-sort="${numAttr(m.tps)}" title="${escAttr(item.tps)}">${fmtRange(m.tps, item.tps)}</td>
+                    <td class="num" data-sort="${numAttr(m.maxTheoreticalTps)}" title="${escAttr(item.maxTheoreticalTps)}">${fmtRange(m.maxTheoreticalTps, item.maxTheoreticalTps)}</td>
                     <td class="num" data-sort="${numAttr(m.fees)}" title="${escAttr(item.fees)}">${fmtFee(item.fees)}</td>
                     <td class="num" data-sort="${numAttr(m.energy)}" title="${escAttr(item.energy)}">${fmtNum(m.energy)}</td>
                     <td class="num" data-sort="${numAttr(m.finality)}" title="${escAttr(item.finality)}">${fmtNum(m.finality)}</td>
